@@ -7,6 +7,54 @@
     " " : {
       "shouldTranslate" : false
     },
+    "League" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lega"
+          }
+        }
+      }
+    },
+    "No league yet" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore de ligue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessuna lega"
+          }
+        }
+      }
+    },
+    "Real players at your level. Win to climb the leagues." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De vrais joueurs à votre niveau. Gagnez pour monter de ligue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giocatori veri al tuo livello. Vinci per salire di lega."
+          }
+        }
+      }
+    },
     "·" : {
       "shouldTranslate" : false
     },

@@ -1,13 +1,13 @@
 import ScopaRewards
 import SwiftUI
 
-/// The way into the album, from the lobby: a pill rather than a panel.
+/// The way into the album, from the lobby: a door across the width, like the ways to play.
 ///
-/// It was a full-width row with a sentence in it, one more slab on a lobby that already
-/// had too many to tap. A pill that hugs what it says is the right weight for a place you
-/// visit rather than a way to play. It still changes shape rather than a number: with packs
-/// waiting it is gold and says so, with none it is quiet glass with how far the deck has
-/// been collected. Both are one line, so the lobby does not jump when a game finishes.
+/// It was a pill under the wordmark, sized to what it said, and it read as a caption rather
+/// than something to press. It is a row with an Open pill now, under the day's goals that
+/// fill it. It still changes shape rather than a number: with packs waiting it is gilded and
+/// says so, with none it is quiet glass with how far the deck has been collected. Both are
+/// the same height, so the lobby does not jump when a game finishes.
 ///
 /// The red count is on `albumNews` rather than on `waiting`: it is there to say *this is
 /// new*, and once the album has been opened the packs are still there but the news is not.
@@ -22,39 +22,25 @@ struct AlbumDoor: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 10 * lift) {
-                PackArt(tier: book.nextTier, width: 20 * lift, alive: waiting > 0)
-                    .environment(\.cardTheme, book.openVolume.theme)
-                    .opacity(waiting > 0 ? 1 : 0.6)
-                    .grayscale(waiting > 0 ? 0 : 0.75)
-                    .overlay(alignment: .topTrailing) { badge }
-                    .frame(width: 26 * lift, height: 28 * lift)
-                Text(waiting > 0
-                     ? LocalizedStringKey("^[\(waiting) pack](inflect: true) to open")
-                     : LocalizedStringKey("The album"))
-                    .font(.system(size: 15 * lift, weight: waiting > 0 ? .bold : .semibold))
-                    .foregroundStyle(waiting > 0 ? Palette.ink : Palette.onTable)
-                    .lineLimit(1)
-                // The volume's number once there is more than one, so 12/40 is not read as
-                // twelve cards short of where the player was yesterday.
-                Text(verbatim: (book.openVolume == .riviera ? "" : "\(book.openVolume.numeral) · ")
-                     + "\(book.openAlbum.found)/\(Album.size)")
-                    .font(.system(size: 13 * lift, weight: .semibold))
-                    .monospacedDigit()
-                    .foregroundStyle(waiting > 0 ? Palette.ink.opacity(0.7) : Palette.onTableSoft)
+            HStack(spacing: 12 * lift) {
+                pack
+                VStack(alignment: .leading, spacing: 4 * lift) {
+                    Text("The album")
+                        .font(.system(size: 16 * lift, weight: .bold))
+                        .foregroundStyle(Palette.onTable)
+                        .lineLimit(1)
+                    detail
+                }
+                Spacer(minLength: 6 * lift)
                 progress
+                PlayPill(title: "Open", symbol: "book.fill")
             }
-            .padding(.leading, 12 * lift)
-            .padding(.trailing, 14 * lift)
-            .padding(.vertical, 7 * lift)
-            .background {
-                if waiting > 0 { Capsule().fill(Palette.goldSheen) }
-            }
-            .glassCapsule()
-            .contentShape(.capsule)
+            .padding(.horizontal, 14 * lift)
+            .padding(.vertical, 12 * lift)
+            .glassPanel(radius: GlassRadius.panel, tint: waiting > 0 ? Palette.goldDeep.opacity(0.45) : nil)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
         .animation(.spring(duration: 0.4, bounce: 0.2), value: waiting)
         .accessibilityLabel(Text("The album"))
         .accessibilityValue(waiting > 0
@@ -62,8 +48,38 @@ struct AlbumDoor: View {
                             : Text("\(book.openAlbum.found) of \(Album.size) cards found"))
     }
 
-    /// The unread count. Red rather than gold: gold is the tile, and a badge the same
-    /// colour as what it sits on is not a badge.
+    private var pack: some View {
+        PackArt(tier: book.nextTier, width: 22 * lift, alive: waiting > 0)
+            .environment(\.cardTheme, book.openVolume.theme)
+            .opacity(waiting > 0 ? 1 : 0.75)
+            .grayscale(waiting > 0 ? 0 : 0.6)
+            .overlay(alignment: .topTrailing) { badge }
+            .frame(width: 30 * lift, height: 34 * lift)
+    }
+
+    /// The packs waiting, in gold; or the volume open and how much of it is found. The
+    /// volume's number once there is more than one, so 12/40 is not read as twelve cards
+    /// short of where the player was yesterday.
+    @ViewBuilder private var detail: some View {
+        if waiting > 0 {
+            Text("^[\(waiting) pack](inflect: true) to open")
+                .font(.system(size: 11.5 * lift, weight: .semibold))
+                .foregroundStyle(Palette.goldLight)
+                .lineLimit(1)
+        } else {
+            let volume = book.openVolume
+            Text(verbatim: (volume == .riviera ? "" : "\(volume.numeral) · ")
+                 + "\(volume.title) · \(book.openAlbum.found)/\(Album.size)")
+                .font(.system(size: 11.5 * lift, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(Palette.onTableSoft)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+    }
+
+    /// The unread count. Red rather than gold: gold is the pill, and a badge the same
+    /// colour as what it sits beside is not a badge.
     @ViewBuilder private var badge: some View {
         if book.albumNews > 0 {
             Text(verbatim: "\(book.albumNews)")
@@ -78,7 +94,7 @@ struct AlbumDoor: View {
                         .fill(Palette.terracotta)
                         .overlay { Capsule().strokeBorder(Palette.cream.opacity(0.9), lineWidth: 1.2) }
                 }
-                .offset(x: 2 * lift, y: -3 * lift)
+                .offset(x: 6 * lift, y: -4 * lift)
                 .transition(.scale(scale: 0.4).combined(with: .opacity))
         }
     }
@@ -88,14 +104,13 @@ struct AlbumDoor: View {
     private var progress: some View {
         ZStack {
             Circle()
-                .strokeBorder((waiting > 0 ? Palette.ink : Palette.onTableSoft).opacity(0.25),
-                              lineWidth: 3 * lift)
+                .strokeBorder(Palette.onTableSoft.opacity(0.25), lineWidth: 3 * lift)
             Circle()
                 .trim(from: 0, to: max(book.openAlbum.fraction, 0.02))
-                .stroke(waiting > 0 ? Palette.ink.opacity(0.85) : Palette.goldLight,
-                        style: StrokeStyle(lineWidth: 3 * lift, lineCap: .round))
+                .stroke(Palette.goldLight, style: StrokeStyle(lineWidth: 3 * lift, lineCap: .round))
                 .rotationEffect(.degrees(-90))
         }
-        .frame(width: 18 * lift, height: 18 * lift)
+        .frame(width: 20 * lift, height: 20 * lift)
+        .accessibilityHidden(true)
     }
 }

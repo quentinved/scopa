@@ -30,10 +30,10 @@ struct OnlineSheet: View {
     @Environment(\.tableFelt) private var felt
 
     var body: some View {
-        SheetScaffold(title: "Ranked", subtitle: "Real people, for the league. Or a casual table, for nothing.",
+        SheetScaffold(title: "Online", subtitle: "Real people, for the league. Or a casual table, for nothing.",
                       close: { dismiss() }) {
             VStack(alignment: .leading, spacing: 20) {
-                // Where you stand comes before how to play: the door is called Ranked, and
+                // Where you stand comes before how to play: the door wears the medal, and
                 // the league is what somebody opening it has come to look at.
                 VStack(spacing: 10) {
                     LeaguePanel(store: store)
@@ -139,7 +139,7 @@ struct OnlineSheet: View {
 
     private var modePicker: some View {
         GlassSegments(options: [Mode.ranked, .casual], selection: $mode,
-                      title: { $0 == .ranked ? "Ranked" : "Casual" }, isEnabled: !isBusy)
+                      title: { $0 == .ranked ? "League" : "Casual" }, isEnabled: !isBusy)
     }
 
     /// The shape of a game played alone, then the small print both shapes share. The league

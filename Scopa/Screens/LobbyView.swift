@@ -5,9 +5,8 @@ import ScopaRewards
 
 /// The front door: who you are, what is on today, and the ways to sit down.
 ///
-/// The identity row stays at the top and the rest scrolls. Under the goals, ranked and the
-/// campaign take the width, and the quick game — or the game saved on this phone — shares
-/// the row under them with friends.
+/// The identity row stays at the top and the rest scrolls. Under the wordmark come the ways
+/// to play, the league first, then the day's goals, the album and the day's board.
 struct LobbyView: View {
     @Bindable var store: TableStore
     let ads: AdsStore
@@ -342,8 +341,9 @@ struct LobbyView: View {
     private var column: some View {
         VStack(spacing: 0 * lift) {
             masthead.padding(.top, room.top(lift))
-            goals.padding(.top, room.after(lift))
-            doors.padding(.top, 10 * lift)
+            doors.padding(.top, room.after(lift))
+            goals.padding(.top, 10 * lift)
+            albumDoor.padding(.top, 10 * lift)
             ladderPeek.padding(.top, 10 * lift)
         }
         .padding(.horizontal, 20 * lift)
@@ -369,8 +369,9 @@ struct LobbyView: View {
                 masthead.frame(maxWidth: .infinity)
                 ScrollView {
                     VStack(spacing: 12 * lift) {
-                        goals
                         doors
+                        goals
+                        albumDoor
                         ladderPeek
                     }
                     .padding(.vertical, 12 * lift)
@@ -520,18 +521,13 @@ struct LobbyView: View {
     /// The crest and the wordmark, with the wheel on one side and the no-ads purchase on the
     /// other, each under its own name. The rules are in Settings, and behind the table's "?".
     private var masthead: some View {
-        VStack(spacing: stage.isWide ? 8 * lift : room.under(lift)) {
-            HStack(spacing: stage.isWide ? 6 * lift : room.coinGap(lift)) {
-                wheelCoin.frame(maxWidth: .infinity)
-                BrandLockup(stacked: stage.isWide, growth: stage.isWide ? 0 : room.growth)
-                noAdsButton.frame(maxWidth: .infinity)
-            }
-            // A grown lockup leaves the coins less of the row, so they move out into the margin.
-            .padding(.horizontal, stage.isWide ? 0 : -room.bleed(lift))
-            // The album rides under the wordmark: it is where you stand rather than a way to
-            // play, and a pill here costs the column one line instead of a slab of its own.
-            albumStrip
+        HStack(spacing: stage.isWide ? 6 * lift : room.coinGap(lift)) {
+            wheelCoin.frame(maxWidth: .infinity)
+            BrandLockup(stacked: stage.isWide, growth: stage.isWide ? 0 : room.growth)
+            noAdsButton.frame(maxWidth: .infinity)
         }
+        // A grown lockup leaves the coins less of the row, so they move out into the margin.
+        .padding(.horizontal, stage.isWide ? 0 : -room.bleed(lift))
     }
 
     // MARK: The goals
@@ -657,9 +653,9 @@ struct LobbyView: View {
     ///
     /// A pack used to arrive as a line of small print on the end-of-game summary and then
     /// wait, unmentioned, behind a row in Settings — so the one reward the game hands out
-    /// for simply playing was the one nobody found. It is a door now, and it wears a count
-    /// of what is unopened until the album has been looked at.
-    private var albumStrip: some View {
+    /// for simply playing was the one nobody found. It is a door now, under the goals that
+    /// fill it, and it wears a count of what is unopened until the album has been looked at.
+    private var albumDoor: some View {
         AlbumDoor(book: store.albumBook) { showsAlbum = true }
     }
 

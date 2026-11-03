@@ -400,15 +400,17 @@ private struct RoadMotif: View {
 
 /// "Play" on a gold pill, at the end of each of the three ways to play. A chevron there read
 /// as "more about this", so the league looked like a stats card rather than a game to sit at.
-/// The door around it is the button; this only says what it does.
+/// The door around it is the button; this only says what it does. The album's says Open.
 struct PlayPill: View {
     @Environment(\.lift) private var lift
+    var title: LocalizedStringKey = "Play"
+    var symbol = "play.fill"
 
     var body: some View {
         HStack(spacing: 5 * lift) {
-            Image(systemName: "play.fill")
+            Image(systemName: symbol)
                 .font(.system(size: 10 * lift, weight: .bold))
-            Text("Play")
+            Text(title)
                 .textCase(.uppercase)
                 .font(.system(size: 12 * lift, weight: .heavy))
                 .tracking(0.8)
@@ -428,7 +430,9 @@ struct PlayPill: View {
 ///
 /// It was a small square in a row of three, under a plate beneath the wordmark that said the
 /// grade a second time. The league is what keeps a player coming back past the first week,
-/// so it has the width now, and the plate has folded into it.
+/// so it has the width now, and the plate has folded into it. It is called Online on the
+/// door: "ranked" is a word from other games, and this one is played by people who never
+/// learnt it.
 struct RankedHero: View {
     @Environment(\.lift) private var lift
     @Environment(\.locale) private var locale
@@ -468,16 +472,16 @@ struct RankedHero: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text("Ranked"))
+        .accessibilityLabel(Text("Online"))
         .accessibilityValue(Text(verbatim: played
                                  ? rank?.standing.leagueTitle(locale: locale) ?? ""
-                                 : String(localized: "Unranked", locale: locale)))
+                                 : String(localized: "No league yet", locale: locale)))
         .animation(.easeInOut(duration: 0.3), value: league)
     }
 
     private var heading: some View {
         HStack(spacing: 8 * lift) {
-            Text("Ranked")
+            Text("Online")
                 .font(.system(size: 19 * lift, weight: .bold))
                 .foregroundStyle(Palette.onTable)
                 .lineLimit(1)
@@ -524,8 +528,8 @@ struct RankedHero: View {
 
     private var unranked: some View {
         VStack(alignment: .leading, spacing: 4 * lift) {
-            grade(String(localized: "Unranked", locale: locale))
-            Text("One ranked game and the ladder has you")
+            grade(String(localized: "No league yet", locale: locale))
+            Text("Real players at your level. Win to climb the leagues.")
                 .font(.system(size: 11.5 * lift, weight: .medium))
                 .foregroundStyle(Palette.onTableSoft)
                 .lineLimit(2)

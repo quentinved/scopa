@@ -17,10 +17,8 @@ struct MastheadRoom: Equatable {
     /// Over the lockup. The fan leans up out of its frame, so most of the snug figure is the
     /// fan's own; the rest is the air between it and the chips.
     func top(_ lift: CGFloat) -> CGFloat { (12 + 16 * growth) * lift }
-    /// Between the lockup and the album pill under it.
-    func under(_ lift: CGFloat) -> CGFloat { (10 + 5 * growth) * lift }
-    /// Between the album pill and the day's goals, where the header ends.
-    func after(_ lift: CGFloat) -> CGFloat { (12 + 10 * growth) * lift }
+    /// Between the lockup and the first door, where the header ends.
+    func after(_ lift: CGFloat) -> CGFloat { (14 + 12 * growth) * lift }
     /// How far the coins either side of a grown lockup reach into the column's margins, and
     /// how close they stand to it. Together they keep each coin the width it had beside the
     /// snug lockup, which is what "Sans pub" needs to be read whole.
@@ -30,7 +28,7 @@ struct MastheadRoom: Equatable {
     /// Everything that grows, at a given growth.
     private static func elastic(_ growth: CGFloat, lift: CGFloat) -> CGFloat {
         let room = MastheadRoom(growth: growth)
-        return room.top(lift) + BrandLockup.rowHeight(growth: growth) * lift + room.under(lift) + room.after(lift)
+        return room.top(lift) + BrandLockup.rowHeight(growth: growth) * lift + room.after(lift)
     }
 
     /// Grows into, or gives back, what the column leaves of the height on screen. `column`
