@@ -435,7 +435,9 @@ struct RankedHero: View {
     let rank: Ladder.RankAnswer?
     let open: () -> Void
 
-    private var played: Bool { (rank?.games ?? 0) > 0 }
+    /// A new season answers no games, but the league it kept is still there in the rating:
+    /// read on games alone, a Gran Maestro opened the month as unranked.
+    private var played: Bool { (rank?.games ?? 0) > 0 || (rank?.rating ?? 0) > 0 }
     /// Nil until a ranked game has actually been played: an unranked door must not wear
     /// bronze, which is a grade somebody earned.
     private var league: Int? { played ? rank?.standing.league : nil }

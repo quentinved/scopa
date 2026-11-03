@@ -28452,6 +28452,22 @@
         }
       }
     },
+    "You stand at Gran Maestro. Every point still counts on its board before it pays out." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous êtes Gran Maestro. Chaque point compte encore au classement avant les récompenses."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei Gran Maestro. Ogni punto conta ancora in classifica prima dei premi."
+          }
+        }
+      }
+    },
     "You swept the table" : {
       "localizations" : {
         "fr" : {

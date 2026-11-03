@@ -1,4 +1,5 @@
 import Foundation
+import ScopaCore
 import ScopaRewards
 
 /// What each reminder says, in the game's language. The kinds that can come round on
@@ -53,6 +54,11 @@ enum ReminderCopy {
 
     private static func season(days: Int, league: Int, division: Int, _ say: Voice) -> Words {
         let title = days <= 1 ? say("Last day of the season") : say("Two days left in the season")
+        // Gran Maestro has nothing above it to climb to, only its board.
+        if league == League.granMaestro.rawValue {
+            return Words(title: title,
+                         body: say("You stand at Gran Maestro. Every point still counts on its board before it pays out."))
+        }
         let standing = leagueTitle(league, division, say)
         return Words(title: title, body: say("You stand at \(standing). Room for one more climb before it pays out."))
     }
