@@ -31749,6 +31749,70 @@
         }
       }
     },
+    "The top %lld with %lld points or more wear the laurel, and take +%lld denari when the season ends." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les %1$lld premiers avec %2$lld points ou plus portent le laurier, et touchent +%3$lld deniers à la fin de la saison."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I primi %1$lld con almeno %2$lld punti portano l'alloro, e a fine stagione ricevono +%3$lld denari."
+          }
+        }
+      }
+    },
+    "%lld to go" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora %lld"
+          }
+        }
+      }
+    },
+    "Campioni: top %lld at %lld pts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campioni : top %1$lld à %2$lld pts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campioni: top %1$lld a %2$lld punti"
+          }
+        }
+      }
+    },
+    "%lld more to be Campione" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld pour être Campione"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora %lld per essere Campione"
+          }
+        }
+      }
+    },
     "On top of the season's pay, for finishing it as a Campione." : {
       "localizations" : {
         "fr" : {

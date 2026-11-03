@@ -2390,7 +2390,7 @@ final class TableStore {
     /// answer, as for the season's.
     func grandSeasonBoard() async -> Ladder.SeasonBoard? {
         #if DEBUG
-        if DebugLaunch.showsSeasonBoard { return .grandSample }
+        if DebugLaunch.showsSeasonBoard { return DebugLaunch.grandBoardIsEarly ? .grandEarlySample : .grandSample }
         #endif
         guard Ladder.isOn else { return nil }
         do {

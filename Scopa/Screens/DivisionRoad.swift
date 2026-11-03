@@ -126,7 +126,7 @@ struct DivisionPoints: View {
 }
 
 /// Gran Maestro in plain numbers: its points and its place in the house voice, then the
-/// laurel for a Campione, or what a place in the top ten still wants to be one.
+/// laurel for a Campione, or the way to the Campioni's band on the board.
 struct GrandPoints: View {
     @Environment(\.lift) private var lift
     @Environment(\.locale) private var locale
@@ -167,9 +167,13 @@ struct GrandPoints: View {
         .minimumScaleFactor(0.8)
     }
 
-    /// A place in the top ten without the points for the title yet: how many more it wants.
+    /// The Campioni's band on the board, from here: what a place in it still wants, or what it
+    /// takes to be in it. A place on a board, never a league above this one.
     private var wanted: String? {
-        guard let place, place <= Ranking.campioni, points < Ranking.campionePoints else { return nil }
-        return String(localized: "\(Ranking.campionePoints - points) more for Campione", locale: locale)
+        guard let place, place <= Ranking.campioni else {
+            return String(localized: "Campioni: top \(Ranking.campioni) at \(Ranking.campionePoints) pts", locale: locale)
+        }
+        guard points < Ranking.campionePoints else { return nil }
+        return String(localized: "\(Ranking.campionePoints - points) more to be Campione", locale: locale)
     }
 }

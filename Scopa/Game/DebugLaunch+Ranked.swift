@@ -35,6 +35,16 @@ extension DebugLaunch {
         nil
         #endif
     }
+
+    /// `-seasonEarly` fills Gran Maestro's board as a season's first days do: a few players,
+    /// none of them with the points for Campione yet.
+    static var grandBoardIsEarly: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-seasonEarly")
+        #else
+        false
+        #endif
+    }
 }
 
 #if DEBUG
