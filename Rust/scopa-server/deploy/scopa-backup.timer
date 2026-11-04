@@ -1,0 +1,11 @@
+# /etc/systemd/system/scopa-backup.timer
+[Unit]
+Description=Scopa nightly backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

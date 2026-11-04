@@ -1,0 +1,14 @@
+
+  :root { color-scheme: light; }
+  body { margin: 0; background: #0E3B2E; color: #FCF8EE;
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 30rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: .01em; }
+  p { color: rgba(252,248,238,.78); margin: 0 0 1.5rem; }
+  .code { display: inline-block; font: 700 2.6rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+          letter-spacing: .22em; padding: 1.1rem 1.4rem 1.1rem 1.6rem; margin: .5rem 0 1.75rem;
+          border-radius: 1rem; background: rgba(252,248,238,.08);
+          border: 1px solid rgba(212,175,90,.45); color: #E8C877; }
+  a.get { display: inline-block; background: #C4622D; color: #FCF8EE; text-decoration: none;
+          font-weight: 600; padding: .85rem 1.6rem; border-radius: 999px; }
+  small { display: block; margin-top: 2.5rem; color: rgba(252,248,238,.5); font-size: .82rem; }

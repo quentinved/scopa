@@ -1,0 +1,13 @@
+# The proxy on a spare name, to prove it before cutover. Deploy by hand:
+#   cd Server/proxy
+#   npx wrangler@4 secret put PROXY_SECRET     # the same value as the box's SCOPA_PROXY_SECRET
+#   npx wrangler@4 deploy                      # prints https://scopa-proxy.<you>.workers.dev
+# This never touches the live Worker (`scopa-ladder`): different name, no bindings.
+name = "scopa-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+# The Rust server's public host, behind Cloudflare. A placeholder until the domain is decided.
+NEW_HOST = "scopa.example.com"

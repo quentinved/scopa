@@ -1,0 +1,12 @@
+[package]
+name = "scopa-rules"
+description = "Scopa's rules, bots, coach and review: a bit-exact port of the iPhone app's ScopaCore."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["float_roundtrip"] }

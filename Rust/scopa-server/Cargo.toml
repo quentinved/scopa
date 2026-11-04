@@ -1,0 +1,40 @@
+[package]
+name = "scopa-server"
+description = "Scopa's game server: the ladder, the tables and the ranked queue, in one binary on one box."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "scopa_server"
+
+[[bin]]
+name = "scopa-server"
+path = "src/main.rs"
+
+[dependencies]
+scopa-rules = { path = "../scopa-rules" }
+scopa-wire = { path = "../scopa-wire" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros", "derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+ring = "0.17"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+toml = "0.8"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+getrandom = "0.3"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["test-util"] }
+tokio-tungstenite = "0.29"

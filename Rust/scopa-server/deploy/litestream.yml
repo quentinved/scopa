@@ -1,0 +1,17 @@
+# /etc/litestream.yml: the WAL streamed to OCI Object Storage, S3-compatible, inside the
+# free 20 GB. Credentials come from /etc/scopa/litestream.env as LITESTREAM_ACCESS_KEY_ID
+# and LITESTREAM_SECRET_ACCESS_KEY (an OCI "Customer Secret Key"); nothing secret is here.
+# Fill in the three placeholders: the bucket, the tenancy's Object Storage namespace, the region.
+dbs:
+  - path: /var/lib/scopa/scopa.db
+    replicas:
+      - type: s3
+        bucket: scopa-backups
+        path: scopa
+        endpoint: https://NAMESPACE.compat.objectstorage.REGION.oraclecloud.com
+        region: REGION
+        force-path-style: true
+        # A snapshot a day, the WAL between them, a month of both.
+        snapshot-interval: 24h
+        retention: 720h
+        sync-interval: 10s

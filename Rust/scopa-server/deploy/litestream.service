@@ -1,0 +1,21 @@
+# /etc/systemd/system/litestream.service: Litestream as the scopa user, so it can read the
+# database and write its own files beside it, and nothing else.
+[Unit]
+Description=Litestream replication of the Scopa database
+After=network-online.target scopa-server.service
+Wants=network-online.target
+
+[Service]
+User=scopa
+Group=scopa
+ExecStart=/usr/bin/litestream replicate -config /etc/litestream.yml
+EnvironmentFile=/etc/scopa/litestream.env
+Restart=always
+RestartSec=5
+ProtectSystem=strict
+ReadWritePaths=/var/lib/scopa
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,35 @@
+# /etc/caddy/Caddyfile: TLS in front of scopa-server, behind Cloudflare.
+#
+# Replace scopa.example.com with the real domain. Cloudflare proxies it (orange cloud) with
+# SSL mode "Full (strict)", and the certificate below is a Cloudflare Origin Certificate
+# (SSL/TLS → Origin Server → Create), which only Cloudflare trusts and which lasts 15 years.
+# To let Caddy fetch a public certificate itself instead (for example while the record is
+# still grey-clouded), delete the `tls` line.
+{
+	servers {
+		# Only Cloudflare reaches this box (the OCI security list says so), so the address it
+		# names in CF-Connecting-IP is the phone's. https://www.cloudflare.com/ips/
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+scopa.example.com {
+	tls /etc/caddy/cloudflare-origin.pem /etc/caddy/cloudflare-origin.key
+
+	# Table sockets are upgraded and passed through as they are; nothing else to say for them.
+	# The server listens on loopback only, and /metrics on another loopback port entirely.
+	reverse_proxy 127.0.0.1:8080 {
+		header_up X-Real-IP {client_ip}
+	}
+
+	encode zstd gzip
+
+	# Fourteen days of access logs, which carry addresses (Docs/MultiplayerServer.md §10.12).
+	log {
+		output file /var/log/caddy/scopa.log {
+			roll_keep_for 336h
+		}
+		format json
+	}
+}

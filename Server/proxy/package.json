@@ -1,0 +1,10 @@
+{
+  "name": "scopa-proxy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "deploy": "wrangler deploy",
+    "cutover": "wrangler deploy --config wrangler.cutover.toml"
+  }
+}

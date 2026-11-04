@@ -1,0 +1,56 @@
+# /etc/systemd/system/scopa-server.service
+[Unit]
+Description=Scopa game server
+Documentation=file:///etc/scopa/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scopa
+Group=scopa
+ExecStart=/usr/local/bin/scopa-server --config /etc/scopa/scopa.toml serve
+# The box's own values; everything else is in /etc/scopa/scopa.toml.
+Environment=SCOPA_DATABASE=/var/lib/scopa/scopa.db
+Environment=RUST_LOG=info
+# Secrets (SCOPA_PROXY_SECRET), kept out of the repository and out of scopa.toml.
+EnvironmentFile=-/etc/scopa/scopa.env
+StateDirectory=scopa
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/scopa
+Restart=always
+RestartSec=2
+# SIGTERM stops taking requests; open tables are kept in the database and come back on start.
+TimeoutStopSec=20
+LimitNOFILE=65536
+
+# Hardening: the server needs its state directory, the network, and nothing else.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

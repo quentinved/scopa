@@ -1,0 +1,16 @@
+# /etc/systemd/system/scopa-backup.service: one nightly copy, see scopa-backup.timer.
+[Unit]
+Description=Scopa nightly backup (VACUUM INTO, zstd, 30 days kept)
+After=scopa-server.service
+
+[Service]
+Type=oneshot
+User=scopa
+Group=scopa
+ExecStart=/usr/local/lib/scopa/scopa-backup.sh
+Nice=10
+IOSchedulingClass=idle
+ProtectSystem=strict
+ReadWritePaths=/var/lib/scopa
+PrivateTmp=yes
+NoNewPrivileges=yes

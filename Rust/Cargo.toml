@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["scopa-rules", "scopa-wire", "scopa-server"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+base64 = "0.22"
+flate2 = "1"
+
+# The search plays thousands of positions per move; even the test build wants it optimised.
+[profile.dev.package.scopa-rules]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = true
+codegen-units = 1

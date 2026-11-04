@@ -1,0 +1,21 @@
+# The proxy under the live Worker's name: deploying this IS the cutover, so only by hand and
+# only after the steps in README.md ("Cutover"). Deploy with:
+#   npx wrangler@4 deploy --config wrangler.cutover.toml
+# and undo with `npx wrangler@4 rollback` (the old Worker comes back as it was; D1 is never
+# touched by this script).
+name = "scopa-ladder"
+main = "src/cutover.ts"
+compatibility_date = "2026-06-01"
+
+[vars]
+NEW_HOST = "scopa.example.com"
+
+# The live Worker's own history, unchanged: no new tag, so nothing is created or deleted. The
+# two classes are still exported (see src/cutover.ts) but nothing binds them.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["RankedQueue"]

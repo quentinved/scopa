@@ -1,0 +1,94 @@
+# scopa-server's settings. Every key is optional and these are the defaults, so this file and
+# an empty one start the same server. The environment wins over the file:
+#   SCOPA_LISTEN, SCOPA_METRICS_LISTEN, SCOPA_DATABASE, SCOPA_PUBLIC_URL, SCOPA_PROXY_SECRET,
+#   SCOPA_LOG_FORMAT, SCOPA_BUNDLE_ID, SCOPA_MAX_SIGNATURE_AGE_SECONDS
+# and RUST_LOG picks what is logged (default "info").
+#
+# Keys marked DECIDE are the open questions of Docs/MultiplayerServer.md §10, set to that
+# document's recommendation. Decide each before going live.
+
+# Caddy sits in front and terminates TLS, so the server only listens on loopback.
+listen = "127.0.0.1:8080"
+# Prometheus text at /metrics. Loopback only; empty turns it off.
+metrics_listen = "127.0.0.1:9090"
+# One SQLite file in WAL mode. The box's unit sets SCOPA_DATABASE=/var/lib/scopa/scopa.db.
+database = "scopa.db"
+# DECIDE: the domain (§10.5). Invitation links are built on it. Recommended: a subdomain of
+# yours behind Cloudflare, e.g. scopa.<your domain>. Never the box's own address.
+public_url = "https://scopa.example.com"
+# The Worker's host, which 1.4 and 1.5 have hardcoded. The proxy Worker forwards it in
+# X-Forwarded-Host, and links for those builds are built on it.
+legacy_hosts = ["scopa-ladder.quentin-vedrenne.workers.dev"]
+# Shared with the proxy Worker (its PROXY_SECRET), which sends it as X-Scopa-Proxy; only then
+# is its X-Client-IP believed. Put it in /etc/scopa/scopa.env as SCOPA_PROXY_SECRET, not here.
+proxy_secret = ""
+# "json" for journald, "pretty" for a terminal.
+log_format = "json"
+
+[game_center]
+# Only signatures made for this app are accepted.
+bundle_id = "com.quentinvedrenne.scopa"
+# As the Worker's MAX_SIGNATURE_AGE_SECONDS: an older signature is refused.
+max_signature_age_seconds = 3600.0
+# Apple's certificate is fetched once per URL and kept this long.
+certificate_cache_hours = 24
+
+[links]
+# The association file at /.well-known/apple-app-site-association: team id, then bundle id.
+apple_app_ids = ["7WBNUC3KR9.com.quentinvedrenne.scopa"]
+# DECIDE: the invitation page's App Store button (§6 Links), e.g.
+# "https://apps.apple.com/app/id6810455597". Empty, the page says it is on the App Store.
+app_store_url = ""
+# The Play listing, once Android ships. Empty leaves it off the page.
+play_store_url = ""
+# /.well-known/assetlinks.json, for Android App Links on /j/*.
+android_package = "com.quentinvedrenne.scopa"
+# DECIDE: the release key's SHA-256 fingerprint(s), "AB:CD:…". Empty serves an empty list.
+android_cert_sha256 = []
+
+[rooms]
+# As room.ts: a table lives twelve hours at most, and is swept thirty minutes after the last
+# person left, checked every ten.
+lifetime_hours = 12
+empty_grace_minutes = 30
+sweep_minutes = 10
+# Frames up are at most 64 KB, and a socket may send 40 a second averaged over 5 s, as the
+# Worker allowed. The design's 5 a second is for hosted tables (M3), whose guests send moves.
+max_message_bytes = 65536
+messages_per_second = 40
+# The app pings every 25 s, so a socket silent for 90 s is a phone that walked out of signal.
+idle_timeout_seconds = 90
+# Past this many open tables, opening one answers 503.
+max_rooms = 5000
+
+[queue]
+# As rankedline.ts: a search that stops polling for 8 s is gone; a pairing is kept 30 s.
+stale_ms = 8000
+paired_ms = 30000
+
+[clients]
+# The oldest builds let in, by the build number in X-Scopa-Client (1.6 on). Below it, HTTP
+# answers 426 {"error":"update"} and sockets close with 4026. 0 lets everything in; builds
+# that send no header (1.5 and older) are always let in, since they cannot show the card.
+minimum_ios_build = 0
+minimum_android_build = 0
+
+# Ranked as the server will host it, from M5. Parsed now so this file is final.
+[ranked]
+# DECIDE: the idle limit (§10.8). With no clock, the server plays for a seat after this long...
+idle_limit_seconds = 60
+# ...and after this many in a row, the bot covers the seat until a move or a join arrives.
+idle_turns_before_bot = 3
+# A human gone this soon after the first deal calls the game off (EarlyExit's 120 s).
+early_leave_window_seconds = 120
+# DECIDE: the early-leave cap (§10.7). This many a day are free; after that a leave is a loss.
+free_early_leaves_per_day = 3
+
+# The Palio, the platforms' monthly tug-of-war, from M6. Parsed now so this file is final.
+[palio]
+# DECIDE: the names (§10.11). Two contrade, iOS's side first; no platform is ever named.
+sides = ["Mela", "Verde"]
+# Under this many counted games in a month the board says "too early to call".
+minimum_games = 30
+# Counted games a day between the same two accounts, against farming.
+games_per_pair_per_day = 3
