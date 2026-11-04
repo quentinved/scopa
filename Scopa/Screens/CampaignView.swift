@@ -9,6 +9,7 @@ import ScopaRewards
 /// when the stars just won are struck and the next table's road is drawn in, once.
 struct CampaignView: View {
     @Environment(TableStore.self) private var store
+    @Environment(PurseStore.self) private var purse
     @Environment(\.dismiss) private var dismiss
 
     @State private var selected: CampaignStage?
@@ -28,6 +29,8 @@ struct CampaignView: View {
     @State private var practisesAfterLesson: HouseRule?
     /// The lives sheet, from the header's hearts or a table's card once they have run out.
     @State private var showsLives = DebugLaunch.livesSheet != nil
+    /// Which half of the header's pill opened it.
+    @State private var livesFocus: LivesSheet.Focus = DebugLaunch.livesSheet == .boosters ? .boosters : .lives
     /// A quick game to deal once the lives sheet is gone, as the map closes.
     @State private var quickAfterLives = false
 
@@ -65,7 +68,7 @@ struct CampaignView: View {
                 .coversBanner()
             }
             .sheet(isPresented: $showsLives, onDismiss: quickGameAfterLives) {
-                LivesSheet(lives: lives) { quickAfterLives = true }
+                LivesSheet(lives: lives, boosters: store.boosters, focus: livesFocus) { quickAfterLives = true }
             }
             .task { showDebugLesson() }
             .environment(\.practiseRule) { practise($0) }
@@ -138,7 +141,10 @@ struct CampaignView: View {
     /// The lives and the board, in the header beside the close button.
     private var headerButtons: some View {
         HStack(spacing: 8) {
-            LivesPill(lives: lives, open: openLives)
+            LivesPill(lives: lives, boosters: purse.isReady ? store.boosters.total(in: purse.purse) : nil) {
+                livesFocus = $0
+                showsLives = true
+            }
             boardButton
         }
     }
@@ -193,6 +199,7 @@ struct CampaignView: View {
     }
 
     private func openLives() {
+        livesFocus = .lives
         showsLives = true
     }
 

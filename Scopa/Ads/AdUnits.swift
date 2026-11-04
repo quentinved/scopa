@@ -13,6 +13,8 @@ enum RewardedSlot: String, CaseIterable {
     case keepRun
     /// A campaign life: the one a loss took, or one more when they have run out.
     case life
+    /// A campaign booster, one of the kind asked for, from the map's lives sheet.
+    case booster
 }
 
 /// The AdMob identifiers. Unit ids are not secrets: they ship inside the app.
@@ -34,8 +36,9 @@ enum AdUnits {
             case .dailyCard: "ca-app-pub-6919645046065024/5329328154"
             case .tryOn: "ca-app-pub-6919645046065024/8464039215"
             case .keepRun: "ca-app-pub-6919645046065024/5200590785"
-            // Waits for a unit of its own from the AdMob console; the denari's until then.
+            // These two wait for units of their own from the AdMob console; the denari's until then.
             case .life: "ca-app-pub-6919645046065024/1742283428"
+            case .booster: "ca-app-pub-6919645046065024/1742283428"
             }
         }
     }

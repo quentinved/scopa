@@ -4,6 +4,22 @@
     "" : {
       "shouldTranslate" : false
     },
+    "%lld denari from your purse, which holds %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld deniers de votre bourse, qui en contient %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld denari dal borsellino, che ne contiene %lld"
+          }
+        }
+      }
+    },
     "3 scope" : {
       "localizations" : {
         "fr" : {
@@ -151,6 +167,22 @@
         }
       }
     },
+    "A campaign game left before the end counts as lost and takes a life, leaving you %lld of %lld. They grow back on their own, one every 20 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie de campagne quittée avant la fin compte comme perdue et coûte une vie : il vous en restera %lld sur %lld. Elles reviennent d'elles-mêmes, une toutes les 20 minutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita della campagna lasciata prima della fine conta come persa e costa una vita: ne avrai %lld su %lld. Tornano da sole, una ogni 20 minuti."
+          }
+        }
+      }
+    },
     "A card of its own rank must still be taken first. Then the round is counted." : {
       "localizations" : {
         "fr" : {
@@ -195,6 +227,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una carta prende ciò che fa quindici con lei, oltre alle prese di sempre. Questa ha pulito il tavolo."
+          }
+        }
+      }
+    },
+    "A game lost on the road takes a life. A win never does." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie perdue en route coûte une vie. Une victoire, jamais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita persa per strada costa una vita. Una vittoria, mai."
           }
         }
       }
@@ -278,6 +326,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Di nuovo dove Hugo ti ha dato la prima carta. A casa sua gioca fino a 51, come ogni genovese."
+          }
+        }
+      }
+    },
+    "Beat a region's boss" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battre le boss d'une région"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batti il boss di una regione"
+          }
+        }
+      }
+    },
+    "Boosters" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuti"
+          }
+        }
+      }
+    },
+    "Boosters: %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus : %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuti: %lld"
           }
         }
       }
@@ -397,6 +493,22 @@
         }
       }
     },
+    "Full" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Au complet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piene"
+          }
+        }
+      }
+    },
     "Genoa's game: take what makes 15, aces sweep, weak hands score" : {
       "localizations" : {
         "fr" : {
@@ -462,6 +574,22 @@
         }
       }
     },
+    "How lives work" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment marchent les vies"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come funzionano le vite"
+          }
+        }
+      }
+    },
     "If the four cards laid face up make 15 or 30, the dealer takes them: a scopa, or two." : {
       "localizations" : {
         "fr" : {
@@ -474,6 +602,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se le quattro carte scoperte fanno 15 o 30, il mazziere le prende: una scopa, o due."
+          }
+        }
+      }
+    },
+    "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each. More cost a few denari, or a short video, from the hearts on the map." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les parties de campagne, Annuler reprend votre dernier coup, Conseil montre la meilleure carte à jouer, et Coup d'œil retourne les prochaines cartes du talon. Vous commencez avec trois de chaque. Les suivants coûtent quelques deniers, ou une courte vidéo, depuis les cœurs sur la carte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nelle partite di campagna, Annulla ritira la tua ultima giocata, Consiglio mostra la carta migliore da giocare, e Sbirciata scopre le prossime carte del mazzo. Ne hai tre di ciascuno per cominciare. Gli altri costano qualche denaro, o un breve video, dai cuori sulla mappa."
+          }
+        }
+      }
+    },
+    "Its last table fills all five, however many were left." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sa dernière table remplit les cinq, quel que soit le compte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sua ultima tavola le riempie tutte e cinque, quante che ne restino."
           }
         }
       }
@@ -523,6 +683,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lega"
+          }
+        }
+      }
+    },
+    "Leaving a game once it is dealt counts as a loss, and so does closing Scopa on it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter une partie une fois les cartes distribuées compte comme une défaite, tout comme fermer Scopa en pleine partie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lasciare una partita una volta date le carte conta come una sconfitta, e così anche chiudere Scopa a metà."
+          }
+        }
+      }
+    },
+    "Liguria's tables teach the game, and never take one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les tables de Ligurie enseignent le jeu et n'en prennent jamais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tavole della Liguria insegnano il gioco e non ne tolgono mai."
+          }
+        }
+      }
+    },
+    "Lost one? The game's summary offers a video to win it back." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une vie perdue ? Le bilan de la partie propose une vidéo pour la récupérer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persa una vita? Il riepilogo della partita offre un video per riaverla."
+          }
+        }
+      }
+    },
+    "More lives" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de vies"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre vite"
           }
         }
       }
@@ -624,6 +848,38 @@
         }
       }
     },
+    "One grows back every 20 minutes, even with Scopa closed." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une revient toutes les 20 minutes, même Scopa fermé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne torna una ogni 20 minuti, anche con Scopa chiusa."
+          }
+        }
+      }
+    },
+    "One life back for each video, as often as you like." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une vie rendue par vidéo, autant de fois que vous voulez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una vita per ogni video, tutte le volte che vuoi."
+          }
+        }
+      }
+    },
     "Online, up top" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -641,6 +897,22 @@
         }
       }
     },
+    "Or simply wait" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou patientez"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure aspetta e basta"
+          }
+        }
+      }
+    },
     "Play your ace: it sweeps" : {
       "localizations" : {
         "fr" : {
@@ -653,6 +925,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gioca il tuo asso: piglia tutto"
+          }
+        }
+      }
+    },
+    "Ready for the road. Each game lost on it takes one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prêt pour la route. Chaque partie perdue en coûte une."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto per la strada. Ogni partita persa ne costa una."
           }
         }
       }
@@ -702,6 +990,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sestri ha una Baia delle Favole e una del Silenzio. Una smazzata, e acqua in bocca."
+          }
+        }
+      }
+    },
+    "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video brings one back whenever you like. Tap the hearts on the map for every way to get more." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagne se joue maintenant avec cinq vies. Une défaite en coûte une, une victoire jamais, et la Liguria reste toujours gratuite. Une vie revient toutes les vingt minutes, battre un boss les remplit toutes, et une courte vidéo en rend une quand vous voulez. Touchez les cœurs sur la carte pour voir toutes les façons d'en avoir plus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagna ora si gioca con cinque vite. Una sconfitta ne costa una, una vittoria mai, e la Liguria è sempre gratis. Ne torna una ogni venti minuti, battere un boss le riempie tutte, e un breve video te ne ridà una quando vuoi. Tocca i cuori sulla mappa per tutti i modi di averne di più."
           }
         }
       }
@@ -804,6 +1108,38 @@
         }
       }
     },
+    "Three tricks for a hard table. They wait in the tray over your hand at campaign tables, for your own turn." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois astuces pour une table coriace. Elles attendent au-dessus de votre main aux tables de la campagne, pour votre tour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tre trucchi per una tavola dura. Ti aspettano sopra la mano alle tavole della campagna, per il tuo turno."
+          }
+        }
+      }
+    },
+    "Watch a video" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regarder une vidéo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un video"
+          }
+        }
+      }
+    },
     "With what it takes, it makes fifteen: at Cirulla that is a take." : {
       "localizations" : {
         "fr" : {
@@ -880,6 +1216,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'accuso è tra le tue scope, e la piccola si conta come la napola."
+          }
+        }
+      }
+    },
+    "Your purse" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre bourse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo borsellino"
           }
         }
       }

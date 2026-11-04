@@ -51,12 +51,12 @@ enum Booster: String, CaseIterable, Identifiable {
     var ledgerPrefix: String { "booster/\(rawValue)/" }
 }
 
-/// How many boosters this player has: three of each as a gift, plus every one bought, less
-/// every one used.
+/// How many boosters this player has: three of each as a gift, plus every one bought or won
+/// for a video, less every one used.
 ///
-/// The purchases are read off the purse's ledger, the uses are counted on this phone. A
-/// booster bought here and used on another device is still counted here, which is the
-/// player's way round and not the house's.
+/// The purchases are read off the purse's ledger, the videos and the uses are counted on this
+/// phone. A booster bought here and used on another device is still counted here, which is
+/// the player's way round and not the house's.
 @MainActor
 @Observable
 final class BoosterBook {
@@ -64,14 +64,18 @@ final class BoosterBook {
     static let starter = 3
 
     private(set) var used: [Booster: Int]
+    /// Won for a video, which pays no denari and so leaves nothing in the ledger.
+    private(set) var given: [Booster: Int]
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         used = Dictionary(uniqueKeysWithValues: Booster.allCases.map { ($0, defaults.integer(forKey: Self.key($0))) })
+        given = Dictionary(uniqueKeysWithValues: Booster.allCases.map { ($0, defaults.integer(forKey: Self.givenKey($0))) })
     }
 
     private static func key(_ kind: Booster) -> String { "booster.used.\(kind.rawValue)" }
+    private static func givenKey(_ kind: Booster) -> String { "booster.given.\(kind.rawValue)" }
 
     func bought(_ kind: Booster, in purse: Purse) -> Int {
         let prefix = kind.ledgerPrefix
@@ -79,7 +83,19 @@ final class BoosterBook {
     }
 
     func count(of kind: Booster, in purse: Purse) -> Int {
-        max(Self.starter + bought(kind, in: purse) - (used[kind] ?? 0), 0)
+        max(Self.starter + bought(kind, in: purse) + (given[kind] ?? 0) - (used[kind] ?? 0), 0)
+    }
+
+    /// All three kinds together, for the map's header.
+    func total(in purse: Purse) -> Int {
+        Booster.allCases.reduce(0) { $0 + count(of: $1, in: purse) }
+    }
+
+    /// One more, for a video watched to the end.
+    func give(_ kind: Booster) {
+        let count = (given[kind] ?? 0) + 1
+        given[kind] = count
+        defaults.set(count, forKey: Self.givenKey(kind))
     }
 
     func use(_ kind: Booster) {

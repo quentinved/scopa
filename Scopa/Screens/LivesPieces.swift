@@ -32,39 +32,71 @@ struct HeartRow: View {
     }
 }
 
-/// The map header's count: a heart, how many, and how long until the next one.
+/// The map header's kit: the hearts, how many and how long until the next one, and beside
+/// them how many boosters are waiting. One capsule, two doors into the same sheet.
 struct LivesPill: View {
     let lives: CampaignLives
-    let open: () -> Void
+    /// All three kinds together. Nil until the purse they are counted against has been read.
+    let boosters: Int?
+    let open: (LivesSheet.Focus) -> Void
 
     var body: some View {
+        HStack(spacing: 0) {
+            half(.lives) { hearts }
+                .accessibilityLabel(Text("Lives: \(lives.count) of \(CampaignLives.most)"))
+            if let boosters {
+                Rectangle()
+                    .fill(Palette.gold.opacity(0.30))
+                    .frame(width: 1, height: 18)
+                half(.boosters) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "wand.and.stars")
+                            .foregroundStyle(Palette.goldLight)
+                        Text(verbatim: "\(boosters)")
+                            .contentTransition(.numericText(value: Double(boosters)))
+                    }
+                }
+                .accessibilityLabel(Text("Boosters: \(boosters)"))
+            }
+        }
+        .font(.system(size: 13, weight: .bold))
+        .monospacedDigit()
+        .foregroundStyle(Palette.onTable)
+        .frame(height: 34)
+        .glass(.riviera(), in: .capsule)
+        .overlay { Capsule().strokeBorder(Palette.gold.opacity(0.30), lineWidth: 1) }
+        // The title beside it gives way first: a countdown cut short reads as a glitch.
+        .layoutPriority(1)
+        .animation(.snappy, value: lives.count)
+        .animation(.snappy, value: boosters)
+    }
+
+    private var hearts: some View {
+        HStack(spacing: 4) {
+            Image(systemName: lives.isOut ? "heart" : "heart.fill")
+                .foregroundStyle(LivesPalette.heart)
+                .contentTransition(.symbolEffect(.replace))
+            Text(verbatim: "\(lives.count)")
+                .contentTransition(.numericText(value: Double(lives.count)))
+            if let next = lives.nextLife {
+                LifeCountdown(until: next)
+                    .foregroundStyle(Palette.onTableSoft)
+            }
+        }
+    }
+
+    private func half(_ focus: LivesSheet.Focus, @ViewBuilder _ label: () -> some View) -> some View {
         Button {
             Audio.shared.play(.tap)
-            open()
+            open(focus)
         } label: {
-            HStack(spacing: 5) {
-                Image(systemName: lives.isOut ? "heart" : "heart.fill")
-                    .foregroundStyle(LivesPalette.heart)
-                    .contentTransition(.symbolEffect(.replace))
-                Text(verbatim: "\(lives.count)")
-                    .contentTransition(.numericText(value: Double(lives.count)))
-                if let next = lives.nextLife {
-                    LifeCountdown(until: next)
-                        .foregroundStyle(Palette.onTableSoft)
-                }
-            }
-            .font(.system(size: 13, weight: .bold))
-            .monospacedDigit()
-            .foregroundStyle(Palette.onTable)
-            .padding(.horizontal, 11)
-            .frame(height: 34)
-            .glass(.riviera(), in: .capsule)
-            .overlay { Capsule().strokeBorder(Palette.gold.opacity(0.30), lineWidth: 1) }
-            .contentShape(.capsule)
+            label()
+                .fixedSize()
+                .padding(.horizontal, 8)
+                .frame(maxHeight: .infinity)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .animation(.snappy, value: lives.count)
-        .accessibilityLabel(Text("Lives: \(lives.count) of \(CampaignLives.most)"))
     }
 }
 

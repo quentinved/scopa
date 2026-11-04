@@ -32,6 +32,8 @@ enum CampaignPayout {
     /// the last is neither.
     private static func settleLives(_ outcome: CampaignBook.Outcome, lost: Bool, game: UUID,
                                     lives: CampaignLives) {
+        // Over, so closing the app on its summary is no longer walking out of it.
+        lives.release()
         if lost {
             lives.spend(for: game, at: outcome.stage)
         } else if outcome.won, outcome.stage.isFinale {

@@ -7,8 +7,9 @@ import ScopaRewards
 /// boss beaten fills them all, and a video brings back the one a loss took.
 ///
 /// Two numbers in `UserDefaults`: the count as last written and when it was. What has grown
-/// back since is worked out from the clock, so nothing has to run while the app is shut. On
-/// this phone only, like a torneo's run: a sitting, not a record.
+/// back since is worked out from the clock, so nothing has to run while the app is shut. A
+/// third, while a game is under way, is the table it is at, so closing the app on a game is
+/// charged like leaving it. On this phone only, like a torneo's run: a sitting, not a record.
 @MainActor
 @Observable
 final class CampaignLives {
@@ -41,12 +42,16 @@ final class CampaignLives {
     private let defaults: UserDefaults
     private static let countKey = "campaign.lives.count"
     private static let sinceKey = "campaign.lives.since"
+    /// The stage number of a game dealt and not yet settled or left. Still there at launch,
+    /// the app was closed on it: a walk-out by another door.
+    private static let stakeKey = "campaign.lives.stake"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         let written = defaults.object(forKey: Self.countKey) as? Int
         stored = min(max(written ?? Self.most, 0), Self.most)
         since = (defaults.object(forKey: Self.sinceKey) as? Date) ?? .now
+        chargeClosedGame()
     }
 
     // MARK: Reading
@@ -128,6 +133,25 @@ final class CampaignLives {
 
     /// The summary's offer is answered, or its table left.
     func forgetLoss() { loss = nil }
+
+    /// A game dealt at `stage`, which closing the app on now costs what the X would.
+    func stake(at stage: CampaignStage) {
+        guard Self.costs(at: stage) else { return }
+        defaults.set(stage.number, forKey: Self.stakeKey)
+    }
+
+    /// The game at stake is over, or left by a door that charged it already or never does.
+    func release() { defaults.removeObject(forKey: Self.stakeKey) }
+
+    /// A game the app was closed on is a game walked out of. No offer follows: there was
+    /// no summary to make it on.
+    private func chargeClosedGame() {
+        guard let number = defaults.object(forKey: Self.stakeKey) as? Int else { return }
+        release()
+        guard let stage = Campaign.stage(number: number) else { return }
+        spend(for: UUID(), at: stage)
+        loss = nil
+    }
 
     /// Counts what has grown back into `stored`, so the next change starts from the truth.
     private func settle() {

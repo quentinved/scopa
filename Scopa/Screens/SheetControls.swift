@@ -237,6 +237,10 @@ struct SheetScaffold<Content: View, Bottom: View>: View {
                 Text(title)
                     .font(.display(30))
                     .foregroundStyle(Palette.onTable)
+                    // Beside header buttons a name broken over two lines reads as a fault,
+                    // so it gives up a little size instead.
+                    .lineLimit(accessory == nil ? nil : 1)
+                    .minimumScaleFactor(accessory == nil ? 1 : 0.75)
                 Spacer(minLength: 0)
                 if let accessory { accessory }
                 if let close { closeButton(close) }

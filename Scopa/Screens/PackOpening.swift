@@ -470,12 +470,6 @@ struct PackOpening: View {
 
     private var tally: some View {
         VStack(spacing: 0) {
-            // Top right, where the shop's bar keeps it. Not before the tally: the purse is
-            // paid the moment the pack is drawn, and would give away a spare before its card.
-            if let purse {
-                PurseChip(purse: purse)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
             // Measured so the haul can sit in the middle of what is left when a pack was
             // three cards and no bonuses, and still scroll when it finished a suit.
             GeometryReader { proxy in
@@ -581,9 +575,11 @@ struct PackOpening: View {
                      value: Album.deckBonus, tint: Palette.goldLight, note: prizeNote)
             }
             OroTally(gilt: opening.gilt)
-            if opening.denari.isCredit {
-                line(String(localized: "Into the purse", locale: locale), value: opening.denari,
-                     tint: Palette.onTable)
+            // The balance only here, at the tally: the purse is paid the moment the pack is
+            // drawn, and shown any sooner would give a spare away before its card.
+            if opening.denari.isCredit || purse != nil {
+                PackPursePlate(paid: opening.denari, purse: purse)
+                    .padding(.top, 6)
             }
         }
     }

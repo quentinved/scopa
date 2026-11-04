@@ -32,7 +32,8 @@ import ScopaCore
 /// in memory only; `-lives 0` with `-campaignCard 7` shows a table's card out of lives. Out of
 /// Liguria, since its tables never ask for one. `-livesSheet` opens the lives sheet over the
 /// map; `-livesSheet bags` opens it with the bags of denari out, in sample euros, for a purse
-/// set short with `-purse 20` (`-denari 500` for the plain refill). `-lifeOffer` puts the
+/// set short with `-purse 20` (`-denari 500` for the plain refill); `-livesSheet boosters`
+/// opens it scrolled down to the boosters. `-lifeOffer` puts the
 /// summary's keep-a-life offer up over the table `-campaignPlay 9` deals, without a loss.
 ///
 /// Boosters (`DebugLaunch+Boosters`), at a table `-campaignPlay 61` deals. `-boosters 0` leaves

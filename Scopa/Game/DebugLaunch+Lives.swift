@@ -12,15 +12,20 @@ extension DebugLaunch {
         #endif
     }
 
-    enum LivesSheetShown { case plain, bags }
+    enum LivesSheetShown { case plain, bags, boosters }
 
     /// `-livesSheet` opens the lives sheet over the map; `-livesSheet bags` with the bags of
-    /// denari already out, priced in sample euros, for a purse set short with `-purse 20`.
+    /// denari already out, priced in sample euros, for a purse set short with `-purse 20`;
+    /// `-livesSheet boosters` scrolled down to the boosters, as their half of the pill opens it.
     static var livesSheet: LivesSheetShown? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
         guard let index = arguments.firstIndex(of: "-livesSheet") else { return nil }
-        return arguments[safe: index + 1] == "bags" ? .bags : .plain
+        switch arguments[safe: index + 1] {
+        case "bags": return .bags
+        case "boosters": return .boosters
+        default: return .plain
+        }
         #else
         nil
         #endif

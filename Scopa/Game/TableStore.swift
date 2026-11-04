@@ -2748,7 +2748,9 @@ final class TableStore {
                          turnClock: stage.clock, targetScore: stage.target, primiera: stage.primiera,
                          house: stage.house, headStart: stage.headStart, openHands: stage.openHands,
                          strength: stage.strength(game: game))
-        if route == .table { campaignStage = stage }
+        guard route == .table else { return }
+        campaignStage = stage
+        campaignLives.stake(at: stage)
     }
 
     // MARK: The first game
@@ -3609,6 +3611,8 @@ final class TableStore {
         rankedSearch = nil
         duoSearch = nil
         duoLeaderLeft = false
+        // Whatever took this table away settled its life already, or never owed one.
+        if campaignStage != nil { campaignLives.release() }
         campaignStage = nil
         practice = nil
         scatouch = nil
