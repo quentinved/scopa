@@ -3,7 +3,7 @@
   "welcome": { "key": "gift/welcome", "packs": ["reliquia", "reliquia", "forziere", "forziere"] },
   "releases": [
     {
-      "version": "1.5.1",
+      "version": "1.6",
       "notes": [
         {
           "art": "journey",
@@ -18,13 +18,15 @@
         },
         {
           "art": "lives",
+          "only": "ios",
           "title": "Five lives",
-          "body": "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video keeps the one you just lost. Out of lives? Fill them up for a few denari, or play a quick game while they come back."
+          "body": "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video brings one back whenever you like. Tap the hearts on the map for every way to get more."
         },
         {
           "art": "boosters",
+          "only": "ios",
           "title": "Three boosters",
-          "body": "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each, and more cost a few denari."
+          "body": "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each. More cost a few denari, or a short video, from the hearts on the map."
         },
         {
           "art": "postcard",

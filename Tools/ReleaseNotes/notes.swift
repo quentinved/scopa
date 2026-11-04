@@ -9,13 +9,13 @@ import Foundation
 // Never mention the passphrases, and leave the rating prompt out.
 
 let releaseNotes: [String: [String: String]] = [
-    "1.5.1": [
+    "1.6": [
         "en-US": """
         Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, three boosters, and a puzzle a day.
 
         • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
-        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
-        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss, or watch a short video, and they come back sooner.
+        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck. More for a few denari, or free for a short video.
         • A puzzle a day on the back of today's deal, where the obvious move loses.
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
@@ -28,8 +28,8 @@ let releaseNotes: [String: [String: String]] = [
         Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, three boosters, and a puzzle a day.
 
         • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
-        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
-        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss, or watch a short video, and they come back sooner.
+        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck. More for a few denari, or free for a short video.
         • A puzzle a day on the back of today's deal, where the obvious move loses.
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
@@ -42,8 +42,8 @@ let releaseNotes: [String: [String: String]] = [
         Merci de jouer à Scopa Bella ! Soixante nouvelles tables de campagne avec un boss au bout de chaque région, des vies, trois bonus, et une énigme par jour.
 
         • Dix nouvelles régions après la Lombardia, de l'Émilie-Romagne au Mont Blanc, puis retour à Gênes pour son jeu à elle, la Cirulla. Chacune se termine par un boss : Nonna Pina, Fra Leone, Nessuno, et même la Bora. Des tables dures, d'autres faciles, et quelques-unes loufoques.
-        • Cinq vies dans la campagne : une défaite en coûte une, une victoire jamais, et une vie revient toutes les vingt minutes. Battez un boss et elles reviennent toutes.
-        • Trois bonus pour les parties de campagne : Annuler votre dernier coup, un Conseil pour la meilleure carte, un Coup d'œil au talon.
+        • Cinq vies dans la campagne : une défaite en coûte une, une victoire jamais, et une vie revient toutes les vingt minutes. Un boss battu ou une courte vidéo les fait revenir plus vite.
+        • Trois bonus pour les parties de campagne : Annuler votre dernier coup, un Conseil pour la meilleure carte, un Coup d'œil au talon. D'autres pour quelques deniers, ou gratuits contre une courte vidéo.
         • Une énigme par jour au dos de la donne du jour, où le coup évident perd.
         • Des cartes postales pour les parties qui méritent d'être racontées, et un widget pour votre écran d'accueil.
         • La Cirulla, le jeu de Gênes, aussi à vos propres tables.
@@ -56,8 +56,8 @@ let releaseNotes: [String: [String: String]] = [
         Grazie di giocare a Scopa Bella! Sessanta nuovi tavoli di campagna con un boss alla fine di ogni regione, le vite, tre aiuti, e un enigma al giorno.
 
         • Dieci nuove regioni dopo la Lombardia, dall'Emilia-Romagna al Monte Bianco, e poi di nuovo a Genova per il suo gioco, la Cirulla. Ognuna finisce con un boss: Nonna Pina, Fra Leone, Nessuno, perfino la Bora. Tavoli duri, altri facili, e qualcuno proprio sciocco.
-        • Cinque vite nella campagna: una sconfitta ne costa una, una vittoria mai, e ne torna una ogni venti minuti. Batti un boss e tornano tutte.
-        • Tre aiuti per le partite di campagna: Annulla l'ultima giocata, un Consiglio per la carta migliore, una Sbirciata al mazzo.
+        • Cinque vite nella campagna: una sconfitta ne costa una, una vittoria mai, e ne torna una ogni venti minuti. Un boss battuto o un breve video le fanno tornare prima.
+        • Tre aiuti per le partite di campagna: Annulla l'ultima giocata, un Consiglio per la carta migliore, una Sbirciata al mazzo. Altri per qualche denaro, o gratis con un breve video.
         • Un enigma al giorno sul retro della smazzata del giorno, dove la mossa ovvia perde.
         • Cartoline per le partite da raccontare, e un widget per la tua schermata Home.
         • La Cirulla, il gioco di Genova, anche ai tuoi tavoli.
