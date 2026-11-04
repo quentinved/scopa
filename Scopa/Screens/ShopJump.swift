@@ -8,9 +8,10 @@ enum ShopJump: String, CaseIterable, Identifiable {
     var id: Self { self }
 
     /// The section a `-shelf` name lies in. A shelf inside a section is only there to scroll
-    /// to once the lazy page has built its section.
+    /// to once the lazy page has built its section. A song's name is its row.
     static func holding(_ shelf: String) -> ShopJump? {
         ShopJump(rawValue: shelf) ?? ["tapis": .table, "cardEdge": .cards][shelf]
+            ?? Song(rawValue: shelf).map { _ in .songs }
     }
 
     var title: LocalizedStringKey {

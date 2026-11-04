@@ -237,6 +237,9 @@ struct TableScreen: View {
     /// take in reasonable time.
     var body: some View {
         curtained(reacting(canvas))
+            // The cloth lit for the hour, worked out as the table comes up and again on each
+            // return to the app. See `TableHour`.
+            .followsTheHour()
     }
 
     private var canvas: some View {

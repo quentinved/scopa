@@ -82,6 +82,16 @@ struct ShopShelf<Content: View>: View {
     }
 }
 
+/// The section holding the shelf first, so the shelf itself has been built when it is asked for.
+@MainActor
+private func land(on shelf: String, with reader: ScrollViewProxy) async {
+    if let section = ShopJump.holding(shelf)?.rawValue, section != shelf {
+        reader.scrollTo(section, anchor: .top)
+        try? await Task.sleep(for: .milliseconds(300))
+    }
+    reader.scrollTo(shelf, anchor: .top)
+}
+
 extension View {
     /// Scrolls to the shelf or section named by `-shelf`, for a screenshot. Inert without the flag.
     func scrollsToDebugShelf() -> some View {
@@ -89,11 +99,12 @@ extension View {
             task {
                 guard let shelf = DebugLaunch.shelf else { return }
                 try? await Task.sleep(for: .milliseconds(400))
-                if let section = ShopJump.holding(shelf)?.rawValue, section != shelf {
-                    reader.scrollTo(section, anchor: .top)
-                    try? await Task.sleep(for: .milliseconds(300))
-                }
-                reader.scrollTo(shelf, anchor: .top)
+                await land(on: shelf, with: reader)
+                // Twice, once the sheet is up and the shelves near it drawn: the shop is a lazy
+                // stack, which only knows the height of what it has drawn, so a first jump to
+                // a far shelf lands a section out.
+                try? await Task.sleep(for: .milliseconds(1500))
+                await land(on: shelf, with: reader)
             }
         }
     }

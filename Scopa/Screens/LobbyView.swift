@@ -102,7 +102,9 @@ struct LobbyView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .environment(\.lift, lift)
-        .background { TableGround() }
+        // The same room as the table, so the same hour. Only this ground: a sheet opened
+        // from the lobby keeps its daylight.
+        .background { TableGround().followsTheHour() }
         .overlay { seasonOverlay }
         // The season outranks the week: both landing at once is rare, and the season is the
         // one that only comes round every few weeks.

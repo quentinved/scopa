@@ -17,6 +17,8 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
     case barcarola
     case serenata
     case tarantella
+    /// An osteria song for St Martin's summer, the week of sun November keeps back.
+    case caldarroste
     case mergellina
     /// A mazurka from the town that named faience. The Maiolica album's prize.
     case faenza
@@ -38,6 +40,7 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
         case .barcarola: .barcarola
         case .serenata: .serenata
         case .tarantella: .tarantella
+        case .caldarroste: .caldarroste
         case .mergellina: .mergellina
         case .faenza: .faenza
         }
@@ -56,6 +59,7 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
         case .barcarola: "A boat song with a wooden flute"
         case .serenata: "A mandolin serenade"
         case .tarantella: "A tarantella with tambourine"
+        case .caldarroste: "An osteria song for St Martin's summer"
         case .mergellina: "A Neapolitan song, the whole band"
         case .faenza: "A Romagna mazurka, the whole band"
         }
@@ -70,6 +74,7 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
         case .barcarola: "A boat song and a wooden flute. Row gently"
         case .serenata: "A mandolin under a window. Fingers crossed"
         case .tarantella: "Tambourine, accordion, mandolin. Try sitting still"
+        case .caldarroste: "St Martin's summer. Coat off, chestnuts on"
         case .mergellina: "Naples, the whole band, full volume"
         case .faenza: "A mazurka from Romagna. Mind the crockery"
         }
@@ -79,7 +84,7 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
         switch self {
         case .lungomare, .tavolo, .pomeriggio, .piazza: .comune
         case .barcarola, .serenata: .raro
-        case .tarantella: .prezioso
+        case .tarantella, .caldarroste: .prezioso
         case .mergellina, .faenza: .leggendario
         }
     }
@@ -90,7 +95,7 @@ enum Song: String, CaseIterable, Codable, Sendable, Identifiable {
         case .lungomare, .tavolo: nil
         case .pomeriggio, .piazza: 150
         case .barcarola, .serenata: 260
-        case .tarantella: 500
+        case .tarantella, .caldarroste: 500
         case .mergellina: 950
         // Earned rather than bought: the zero price lets the ledger record it as owned.
         case .faenza: .zero

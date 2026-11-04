@@ -1,5 +1,5 @@
-"""The table songs the shop sells: six loops for the bed under a game, two of each of the
-cheaper grades, one prezioso and one leggendario.
+"""The table songs the shop sells: seven loops for the bed under a game, two of each of the
+cheaper grades but the leggendario, of which there is one.
 
 Every song keeps to the notes of A minor and C major, the house key, so a scopa, a
 settebello or a win still fits over whichever one is playing. The dearer the song, the more
@@ -315,6 +315,101 @@ def tarantella() -> np.ndarray:
     return _render(stems, places, bars, decay=1.8, damping=4800.0)
 
 
+CALDARROSTE_CHORDS = [AM, DM, G7, C, F, DM, E7, AM,
+                      C, AM, F, G7, C, F, DM, E7]
+
+# The accordion's half, in A minor: each phrase climbing its chord and stepping back down,
+# the way a song from the next table goes when the wine is new.
+CALDARROSTE_VERSE = [
+    (0, 0, 69, 1), (0, 1, 72, 1), (0, 2, 76, 1.5), (0, 3.5, 74, 0.5),
+    (1, 0, 77, 2), (1, 2, 74, 1), (1, 3, 72, 1),
+    (2, 0, 71, 1.5), (2, 1.5, 74, 0.5), (2, 2, 77, 1), (2, 3, 74, 1),
+    (3, 0, 76, 3), (3, 3, 72, 1),
+    (4, 0, 65, 1), (4, 1, 69, 1), (4, 2, 72, 1.5), (4, 3.5, 74, 0.5),
+    (5, 0, 77, 2), (5, 2, 76, 1), (5, 3, 74, 1),
+    (6, 0, 71, 1), (6, 1, 68, 1), (6, 2, 71, 1), (6, 3, 74, 1),
+    (7, 0, 72, 1.5), (7, 1.5, 71, 0.5), (7, 2, 69, 2),
+]
+
+# The mandolin's half, in C: the week of sun November keeps back for St Martin.
+CALDARROSTE_REFRAIN = [
+    (8, 0, 79, 2), (8, 2, 76, 1), (8, 3, 79, 1),
+    (9, 0, 81, 3), (9, 3, 76, 1),
+    (10, 0, 77, 1.5), (10, 1.5, 79, 0.5), (10, 2, 81, 1), (10, 3, 84, 1),
+    (11, 0, 83, 2), (11, 2, 79, 2),
+    (12, 0, 84, 1.5), (12, 1.5, 83, 0.5), (12, 2, 81, 1), (12, 3, 79, 1),
+    (13, 0, 77, 2), (13, 2, 81, 1), (13, 3, 77, 1),
+    (14, 0, 74, 1.5), (14, 1.5, 76, 0.5), (14, 2, 77, 1), (14, 3, 74, 1),
+    (15, 0, 71, 2), (15, 2, 68, 1), (15, 3, 71, 1),
+]
+
+# The flute under the mandolin, two notes to the bar on the chord.
+CALDARROSTE_FLUTE = [
+    (8, 0, 64, 2), (8, 2, 67, 2), (9, 0, 72, 2), (9, 2, 69, 2),
+    (10, 0, 69, 2), (10, 2, 72, 2), (11, 0, 71, 2), (11, 2, 74, 2),
+    (12, 0, 76, 2), (12, 2, 72, 2), (13, 0, 72, 2), (13, 2, 69, 2),
+    (14, 0, 65, 2), (14, 2, 69, 2), (15, 0, 68, 2), (15, 2, 64, 2),
+]
+
+
+def _caldarroste_guitar(bars: Bars, hands: list[list[int]], rng: np.random.Generator) -> np.ndarray:
+    """Picked under the accordion; on two and four, with an upstroke after, once the sun is out."""
+    verse = _arpeggio(bars, hands[:8], CALDARROSTE_CHORDS[:8], [0, 2, 3, 4, 2, 3, 1, 3], 0.5, 0.22, rng)
+    refrain = bars.canvas()
+    for bar in range(8, 16):
+        for beat, down, level in ((1.0, True, 0.24), (3.0, True, 0.24), (3.5, False, 0.13)):
+            dsp.place(refrain, inst.strum(hands[bar], 0.8, level=level, down=down, rng=rng), bars.at(bar, beat))
+    return verse + refrain
+
+
+def _caldarroste_reeds(bars: Bars, hands: list[list[int]]) -> np.ndarray:
+    """The accordion sings the first half, then breathes the chord under the mandolin."""
+    tune = _line(bars, CALDARROSTE_VERSE, lambda n, s: inst.squeeze([n], s * 0.95, level=0.05))
+    held = bars.canvas()
+    for bar in range(8, 16):
+        dsp.place(held, inst.squeeze(hands[bar][1:], bars.beat * 3.8, level=0.026), bars.at(bar))
+    return tune + held
+
+
+def _caldarroste_rhythm(bars: Bars, rng: np.random.Generator) -> np.ndarray:
+    """A shaker and brushes on two and four; the tambourine joins them in the second half."""
+    track = bars.canvas()
+    for bar in range(16):
+        for eighth in range(8):
+            dsp.place(track, inst.shaker(rng, level=0.04 if eighth % 2 else 0.025), bars.at(bar, eighth * 0.5))
+        for beat in (1.0, 3.0):
+            dsp.place(track, inst.brush(rng, duration=bars.beat * 0.9, level=0.04), bars.at(bar, beat))
+            if bar >= 8:
+                dsp.place(track, inst.tambourine(rng, level=0.24), bars.at(bar, beat))
+    return track
+
+
+def caldarroste() -> np.ndarray:
+    """An osteria song for St Martin's summer: the accordion in A minor, the mandolin in C."""
+    bars = Bars(bpm=96, bars=16)
+    rng = np.random.default_rng(31107)
+    hands = _hands(CALDARROSTE_CHORDS)
+    stems = {
+        "guitar": _caldarroste_guitar(bars, hands, rng),
+        "bass": _bass(bars, CALDARROSTE_CHORDS, rng, (0.0, 2.0), level=0.54, hold=1.5),
+        "keys": _pads(bars, CALDARROSTE_CHORDS, hands, 0.12),
+        "rhythm": _caldarroste_rhythm(bars, rng),
+        "reeds": _caldarroste_reeds(bars, hands),
+        "mandolin": _mandolin_line(bars, CALDARROSTE_REFRAIN, rng, per_beat=6, level=1.0),
+        "flute": _line(bars, CALDARROSTE_FLUTE, lambda n, s: inst.flute(n, s * 0.95, level=0.06, rng=rng)),
+    }
+    places = {
+        "guitar": (1.0, -0.3, 0.3),
+        "bass": (0.95, 0.0, 0.05),
+        "keys": (0.9, 0.12, 0.32),
+        "rhythm": (0.8, 0.42, 0.16),
+        "reeds": (0.62, 0.22, 0.38),
+        "mandolin": (0.78, 0.16, 0.34),
+        "flute": (0.6, -0.2, 0.42),
+    }
+    return _render(stems, places, bars, decay=2.3, damping=4000.0)
+
+
 # MARK: Leggendario
 
 
@@ -411,5 +506,6 @@ LOOPS = {
     "music_barcarola": barcarola,
     "music_serenata": serenata,
     "music_tarantella": tarantella,
+    "music_caldarroste": caldarroste,
     "music_mergellina": mergellina,
 }

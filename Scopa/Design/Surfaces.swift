@@ -113,7 +113,8 @@ private struct GlassEdge<S: InsettableShape>: View {
 }
 
 /// The table ground: bottle green lit from the top left, deepening into the bottom right,
-/// with a gold burst behind the middle.
+/// with a gold burst behind the middle, all of it in the light of the hour where the
+/// screen asks for one. See `TableHour`.
 ///
 /// The gradients also give the glass something to frost over. Over flat linen it read as
 /// plastic.
@@ -125,6 +126,7 @@ struct TableGround: View {
 
     @Environment(\.tableFelt) private var felt
     @Environment(\.tapis) private var tapis
+    @Environment(\.tableHour) private var hour
 
     var body: some View {
         // Not `ignoresSafeArea`: a background that ignores it drags the content out with
@@ -175,6 +177,9 @@ struct TableGround: View {
             // screen rather than on the oversized texture.
             TapisWeave(tapis: tapis, bleed: Self.bleed)
             Grain()
+            // Over the cloth and its pattern alike, and baked with them: the light falls
+            // on the whole table and costs nothing once the texture is made.
+            HourLight(hour: hour, felt: felt)
         }
         .drawingGroup(opaque: true)
     }

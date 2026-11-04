@@ -141,6 +141,7 @@ enum Track: String, CaseIterable {
     case barcarola = "music_barcarola"
     case serenata = "music_serenata"
     case tarantella = "music_tarantella"
+    case caldarroste = "music_caldarroste"
     case mergellina = "music_mergellina"
     /// Never sold: the Maiolica album hands it over.
     case faenza = "music_faenza"
@@ -150,7 +151,7 @@ enum Track: String, CaseIterable {
         switch self {
         case .lungomare: 0.5
         case .tavolo: 0.3
-        case .pomeriggio, .serenata, .mergellina: 0.29
+        case .pomeriggio, .serenata, .mergellina, .caldarroste: 0.29
         case .piazza, .barcarola: 0.27
         case .tarantella: 0.34
         case .faenza: 0.32

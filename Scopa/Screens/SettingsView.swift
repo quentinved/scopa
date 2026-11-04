@@ -32,6 +32,8 @@ struct SettingsSheet: View {
 
     /// The cloth under it, so the glass is tinted with the table's own shadow.
     @Environment(\.tableFelt) private var felt
+    /// Whether the table is lit for the hour. See `TableHour`.
+    @AppStorage(TableHour.stored) private var followsHour = true
 
     var body: some View {
         NavigationStack {
@@ -160,6 +162,10 @@ struct SettingsSheet: View {
             SettingsToggle(title: "Show the last move",
                            line: "A tag in the top corner of the cloth recaps each move",
                            isOn: $store.showsLastMove)
+            Rule()
+            SettingsToggle(title: "Light by the hour",
+                           line: "The cloth is cool in the morning, golden late in the afternoon and lamplit at night",
+                           isOn: $followsHour)
             if Scatouch.shared.isUnlocked {
                 Rule()
                 SettingsToggle(title: "Scatouch",

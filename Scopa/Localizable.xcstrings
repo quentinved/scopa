@@ -32979,6 +32979,22 @@
         }
       }
     },
+    "Light by the hour" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumière selon l'heure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luce secondo l'ora"
+          }
+        }
+      }
+    },
     "Next from the stock: %@" : {
       "localizations" : {
         "fr" : {
@@ -33075,6 +33091,22 @@
         }
       }
     },
+    "St Martin's summer. Coat off, chestnuts on" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Châtaignes grillées et vin nouveau. Le régime attendra"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A San Martino il mosto è vino. E una partita tira l'altra"
+          }
+        }
+      }
+    },
     "Takes back your last card, and whatever the table played after it. Nobody saw a thing." : {
       "localizations" : {
         "fr" : {
@@ -33103,6 +33135,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grazie di tenere Scopa nella schermata Home. La casa ha messo da parte qualcosa per te."
+          }
+        }
+      }
+    },
+    "The cloth is cool in the morning, golden late in the afternoon and lamplit at night" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tapis est frais le matin, doré en fin d'après-midi et éclairé à la lampe le soir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tappeto è fresco al mattino, dorato nel tardo pomeriggio e a lume di lampada la sera"
           }
         }
       }
