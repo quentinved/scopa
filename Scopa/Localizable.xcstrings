@@ -7,6 +7,57 @@
     " " : {
       "shouldTranslate" : false
     },
+    "A new season sets your Gran Maestro points back to zero, but the league stays yours. The lobby no longer shows you with no league when a month begins, and the season's last days no longer ask you to climb." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une nouvelle saison remet vos points de Gran Maestro à zéro, mais la ligue reste la vôtre. L'accueil ne vous montre plus sans ligue en début de mois, et la fin de saison ne vous demande plus de monter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nuova stagione riporta a zero i tuoi punti da Gran Maestro, ma la lega resta tua. La schermata iniziale non ti mostra più senza lega a inizio mese, e la fine della stagione non ti chiede più di salire."
+          }
+        }
+      }
+    },
+    "Campioni, in plain sight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les Campioni, bien en vue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I Campioni, in bella vista"
+          }
+        }
+      }
+    },
+    "Gran Maestro, every month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gran Maestro, chaque mois"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gran Maestro, ogni mese"
+          }
+        }
+      }
+    },
     "League" : {
       "localizations" : {
         "fr" : {
@@ -39,6 +90,23 @@
         }
       }
     },
+    "Online, up top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ligne, en premier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online, in cima"
+          }
+        }
+      }
+    },
     "Real players at your level. Win to climb the leagues." : {
       "localizations" : {
         "fr" : {
@@ -51,6 +119,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giocatori veri al tuo livello. Vinci per salire di lega."
+          }
+        }
+      }
+    },
+    "The Gran Maestro tab of the season's ladder now opens on the Campioni: the top ten with 300 points or more wear the laurel and take 500 more denari when the season ends. Until a place reaches 300, it shows how many points are still to go." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'onglet Gran Maestro du classement de la saison s'ouvre maintenant sur les Campioni : les dix premiers avec 300 points ou plus portent le laurier et touchent 500 deniers de plus à la fin de la saison. Tant qu'une place n'a pas ses 300 points, elle affiche combien il en manque."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La scheda Gran Maestro della classifica della stagione ora si apre sui Campioni: i primi dieci con almeno 300 punti portano l'alloro e a fine stagione ricevono 500 denari in più. Finché un posto non arriva a 300, mostra quanti punti mancano."
+          }
+        }
+      }
+    },
+    "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. The album has a door of its own, under Today." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La porte Classé s'appelle maintenant En ligne, et elle passe en premier sur l'accueil : de vrais joueurs à votre niveau, pour la ligue ou une partie amicale. L'album a sa propre porte, sous Aujourd'hui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. L'album ha una porta tutta sua, sotto Oggi."
           }
         }
       }

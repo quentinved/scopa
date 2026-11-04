@@ -3,6 +3,26 @@
   "welcome": { "key": "gift/welcome", "packs": ["reliquia", "reliquia", "forziere", "forziere"] },
   "releases": [
     {
+      "version": "1.5.1",
+      "notes": [
+        {
+          "art": "medals",
+          "title": "Campioni, in plain sight",
+          "body": "The Gran Maestro tab of the season's ladder now opens on the Campioni: the top ten with 300 points or more wear the laurel and take 500 more denari when the season ends. Until a place reaches 300, it shows how many points are still to go."
+        },
+        {
+          "art": "medals",
+          "title": "Gran Maestro, every month",
+          "body": "A new season sets your Gran Maestro points back to zero, but the league stays yours. The lobby no longer shows you with no league when a month begins, and the season's last days no longer ask you to climb."
+        },
+        {
+          "art": "lobby",
+          "title": "Online, up top",
+          "body": "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. The album has a door of its own, under Today."
+        }
+      ]
+    },
+    {
       "version": "1.5",
       "notes": [
         {

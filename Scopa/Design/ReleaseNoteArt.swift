@@ -255,8 +255,8 @@ private struct JourneySketch: View {
     }
 }
 
-/// The lobby as it now stands: ranked across the top in its league's metal, the campaign
-/// under it, and the quick game, here a saved one, beside the friends.
+/// The lobby as it now stands: the Online door across the top in its league's metal, the
+/// campaign under it, and the quick game, here a saved one, beside the friends.
 private struct LobbySketch: View {
     private let league = League.gold.rawValue
     private let width: CGFloat = 236
@@ -280,7 +280,7 @@ private struct LobbySketch: View {
             LeagueMedal(league: league, size: 46)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Ranked")
+                    Text("Online")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(Palette.onTable)
                     Spacer(minLength: 4)
