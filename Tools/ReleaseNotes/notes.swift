@@ -9,6 +9,48 @@ import Foundation
 // Never mention the passphrases, and leave the rating prompt out.
 
 let releaseNotes: [String: [String: String]] = [
+    "1.5.1": [
+        "en-US": """
+        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, and three boosters.
+
+        • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
+        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
+        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
+        • Online comes first in the lobby, and the album has a door of its own.
+        """,
+
+        "en-GB": """
+        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, and three boosters.
+
+        • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
+        • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
+        • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
+        • Online comes first in the lobby, and the album has a door of its own.
+        """,
+
+        "fr-FR": """
+        Merci de jouer à Scopa Bella ! Soixante nouvelles tables de campagne avec un boss au bout de chaque région, des vies, et trois bonus.
+
+        • Dix nouvelles régions après la Lombardia, de l'Émilie-Romagne au Mont Blanc, puis retour à Gênes pour son jeu à elle, la Cirulla. Chacune se termine par un boss : Nonna Pina, Fra Leone, Nessuno, et même la Bora. Des tables dures, d'autres faciles, et quelques-unes loufoques.
+        • Cinq vies dans la campagne : une défaite en coûte une, une victoire jamais, et une vie revient toutes les vingt minutes. Battez un boss et elles reviennent toutes.
+        • Trois bonus pour les parties de campagne : Annuler votre dernier coup, un Conseil pour la meilleure carte, un Coup d'œil au talon.
+        • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement.
+        • En ligne passe en tête du salon, et l'album a sa propre porte.
+        """,
+
+        "it": """
+        Grazie di giocare a Scopa Bella! Sessanta nuovi tavoli di campagna con un boss alla fine di ogni regione, le vite, e tre aiuti.
+
+        • Dieci nuove regioni dopo la Lombardia, dall'Emilia-Romagna al Monte Bianco, e poi di nuovo a Genova per il suo gioco, la Cirulla. Ognuna finisce con un boss: Nonna Pina, Fra Leone, Nessuno, perfino la Bora. Tavoli duri, altri facili, e qualcuno proprio sciocco.
+        • Cinque vite nella campagna: una sconfitta ne costa una, una vittoria mai, e ne torna una ogni venti minuti. Batti un boss e tornano tutte.
+        • Tre aiuti per le partite di campagna: Annulla l'ultima giocata, un Consiglio per la carta migliore, una Sbirciata al mazzo.
+        • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica.
+        • Online viene per primo nella sala, e l'album ha una porta tutta sua.
+        """,
+    ],
+
     "1.5": [
         "en-US": """
         Thank you for playing Scopa Bella! A new top to the ladder, a Maestro you can beat, and a campaign almost twice as long.

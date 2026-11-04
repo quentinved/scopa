@@ -2,10 +2,12 @@ import SwiftUI
 import ScopaCore
 import ScopaRewards
 
-/// The solo campaign: sixty tables across Italy, region by region. The first road's thirty-six
-/// climb to the hard bot; the second road's twenty-four keep it and change the game instead,
-/// each region bringing in a mode of its own (see `CampaignMode`), and each asking for stars
-/// before it opens.
+/// The solo campaign: a hundred and twenty tables across Italy, region by region. The first
+/// road's thirty-six climb to the hard bot; the second road's twenty-four keep it and change the
+/// game instead, each region bringing in a mode of its own (see `CampaignMode`); the third road's
+/// fifty-four mix every rule and mode, and end each region at a boss of its own; and La Superba,
+/// last, goes back to Genova for Cirulla, the city's own game. Every region after the first road
+/// asks for stars before it opens.
 ///
 /// Every stage is a table the engine already deals — a seat count, a target, a clock, a
 /// primiera, the house rules of the region, a head start, open hands — against bots whose
@@ -34,13 +36,18 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     // the board counts tables by number, so the second road is only ever added to the end.
     case liguria, piemonte, napoli, sicilia, venezia, roma
     case toscana, puglia, sardegna, lombardia
+    case emilia, umbria, abruzzo, molise, basilicata, calabria, friuli, dolomiti, aosta
+    case superba
 
     var id: String { rawValue }
 
     /// The same word in every language.
     var title: String { content.title }
 
-    var numeral: String { ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][index] }
+    var numeral: String {
+        ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+         "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"][index]
+    }
 
     var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
 
@@ -72,6 +79,16 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case .puglia: (Color(red: 0.15, green: 0.34, blue: 0.52), Color(red: 0.06, green: 0.17, blue: 0.31))
         case .sardegna: (Color(red: 0.54, green: 0.30, blue: 0.25), Color(red: 0.31, green: 0.13, blue: 0.12))
         case .lombardia: (Color(red: 0.31, green: 0.33, blue: 0.37), Color(red: 0.14, green: 0.15, blue: 0.18))
+        case .emilia: (Color(red: 0.62, green: 0.30, blue: 0.16), Color(red: 0.38, green: 0.14, blue: 0.06))
+        case .umbria: (Color(red: 0.22, green: 0.40, blue: 0.28), Color(red: 0.09, green: 0.22, blue: 0.14))
+        case .abruzzo: (Color(red: 0.43, green: 0.32, blue: 0.22), Color(red: 0.23, green: 0.15, blue: 0.09))
+        case .molise: (Color(red: 0.44, green: 0.36, blue: 0.48), Color(red: 0.22, green: 0.16, blue: 0.27))
+        case .basilicata: (Color(red: 0.50, green: 0.45, blue: 0.36), Color(red: 0.27, green: 0.23, blue: 0.17))
+        case .calabria: (Color(red: 0.55, green: 0.18, blue: 0.20), Color(red: 0.32, green: 0.07, blue: 0.10))
+        case .friuli: (Color(red: 0.24, green: 0.40, blue: 0.44), Color(red: 0.10, green: 0.21, blue: 0.25))
+        case .dolomiti: (Color(red: 0.56, green: 0.32, blue: 0.38), Color(red: 0.31, green: 0.14, blue: 0.20))
+        case .aosta: (Color(red: 0.30, green: 0.38, blue: 0.52), Color(red: 0.11, green: 0.16, blue: 0.28))
+        case .superba: (Color(red: 0.60, green: 0.46, blue: 0.26), Color(red: 0.36, green: 0.24, blue: 0.11))
         }
     }
 
@@ -83,6 +100,8 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case mark(SeatMark)
         case cornice(Cornice)
         case tapis(Tapis)
+        case felt(TableFelt)
+        case skin(CardSkin)
     }
 
     var prize: Prize { content.prize }
@@ -92,6 +111,8 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case .mark(let mark): Cosmetics.item(for: mark)
         case .cornice(let cornice): Cosmetics.item(for: cornice)
         case .tapis(let tapis): Cosmetics.item(for: tapis)
+        case .felt(let felt): Cosmetics.item(for: felt)
+        case .skin(let skin): Cosmetics.item(for: skin)
         }
     }
 
@@ -133,6 +154,8 @@ struct CampaignStage: Identifiable, Hashable {
         /// Who sits down for the games before the last, in order: a torneo. The plan's own
         /// opponent, difficulty and target are the last game's.
         var rivals: [Rival] = []
+        /// A word about the table on its card, a String Catalog key. Most tables have none.
+        var line: String?
     }
 
     /// One game of a torneo: who plays it and how hard.
@@ -161,6 +184,7 @@ struct CampaignStage: Identifiable, Hashable {
     var openHands: Bool { plan.openHands }
     /// Three at a torneo, one at every other table.
     var games: Int { plan.rivals.count + 1 }
+    var line: LocalizedStringKey? { plan.line.map { LocalizedStringKey($0) } }
 
     static func == (a: Self, b: Self) -> Bool { a.id == b.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
@@ -243,9 +267,11 @@ extension CampaignStage {
     var marginGoal: Int { deficit > 0 ? 2 : max(2, (target + 2) / 3) }
 
     /// The third star: at least this many scope over the game. One until the eight-point
-    /// finales, which ask two of a duel. A crowded table sweeps less.
+    /// finales, which ask two of a duel. A crowded table sweeps less. Cirulla's winners sweep
+    /// fifteen times on the way to 31, so its tables ask two fifths of the target, and four
+    /// of a single round: met about three games in four, as a classic table's is.
     var scopeGoal: Int {
-        let duel = max(1, (target + 2) / 5)
+        let duel = house.contains(.cirulla) ? max(4, target * 2 / 5) : max(1, (target + 2) / 5)
         return seating == .duel ? duel : max(1, duel - 1)
     }
 

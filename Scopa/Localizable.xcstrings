@@ -248,6 +248,57 @@
         }
       }
     },
+    "Baciccia has mended nets on this beach since 1958. He'll go easy on the fifteens." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baciccia raccommode des filets sur cette plage depuis 1958. Il ira doucement sur les quinze."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baciccia ripara reti su questa spiaggia dal 1958. Con i quindici ci andrà piano."
+          }
+        }
+      }
+    },
+    "Back where Hugo dealt your first card. At home he plays to 51, like any Genoese." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour là où Hugo vous a distribué votre première carte. Chez lui, il joue jusqu'à 51, comme tout Génois."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di nuovo dove Hugo ti ha dato la prima carta. A casa sua gioca fino a 51, come ogni genovese."
+          }
+        }
+      }
+    },
+    "Camogli fries its fish in a pan four metres across. Plenty of room for four." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camogli fait frire son poisson dans une poêle de quatre mètres. Il y a de la place pour quatre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camogli frigge il pesce in una padella di quattro metri. C'è posto per quattro."
+          }
+        }
+      }
+    },
     "Campioni, in plain sight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -325,6 +376,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quindici: 5 e 10. Una carta prende tutto ciò che fa quindici con lei, oltre alle prese di sempre."
+          }
+        }
+      }
+    },
+    "Focaccia, alleys and its own game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focaccia, ruelles et son jeu à elle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focaccia, carruggi e un gioco suo"
           }
         }
       }
@@ -410,6 +478,23 @@
         }
       }
     },
+    "La Contessa has nothing to hide: not the yacht, not the pearls, not her hand." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Contessa n'a rien à cacher : ni le yacht, ni les perles, ni sa main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Contessa non ha niente da nascondere: né lo yacht, né le perle, né le sue carte."
+          }
+        }
+      }
+    },
     "Last card: take the 3" : {
       "localizations" : {
         "fr" : {
@@ -438,6 +523,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lega"
+          }
+        }
+      }
+    },
+    "Mugugno starts six points up, and still finds something to grumble about." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mugugno part avec six points d'avance, et trouve encore de quoi ronchonner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mugugno parte con sei punti di vantaggio, e trova comunque da mugugnare."
           }
         }
       }
@@ -583,6 +685,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scopa, con un asso"
+          }
+        }
+      }
+    },
+    "Sestri has a Bay of Fables and a Bay of Silence. One round, and not a word." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sestri a une baie des Fables et une baie du Silence. Une manche, et pas un mot."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sestri ha una Baia delle Favole e una del Silenzio. Una smazzata, e acqua in bocca."
           }
         }
       }
@@ -31054,6 +31173,22 @@
         }
       }
     },
+    "A hundred and twenty tables across Italy. Win one to open the road to the next." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cent vingt tables à travers l'Italie. Gagnez-en une pour ouvrir la route de la suivante."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centoventi tavoli in giro per l'Italia. Vincine uno per aprire la strada al prossimo."
+          }
+        }
+      }
+    },
     "Where every road meets" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32947,6 +33082,176 @@
         }
       }
     },
+    "A monster on one side, a whirlpool on the other, and one round between them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un monstre d'un côté, un tourbillon de l'autre, et une seule manche entre les deux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scilla da una parte, Cariddi dall'altra, e una mano sola in mezzo."
+          }
+        }
+      }
+    },
+    "A real village with a real name. One round, then it goes off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un vrai village, avec un vrai nom. Une manche, puis tout explose."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un paese vero, con un nome vero. Una mano, e poi scoppia."
+          }
+        }
+      }
+    },
+    "A region some say isn't there" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une région qui, dit-on, n'existe pas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una regione che, dicono, non esiste"
+          }
+        }
+      }
+    },
+    "Agnone has cast church bells for a thousand years. One round, then the bell goes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agnone fond des cloches depuis mille ans. Une manche, et la cloche sonne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad Agnone fondono campane da mille anni. Una mano, e suona la campana."
+          }
+        }
+      }
+    },
+    "Bears, sheep and the sea in sight of the snow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des ours, des moutons, et la mer au pied des neiges"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orsi, pecore e il mare in vista della neve"
+          }
+        }
+      }
+    },
+    "Capracotta once had two and a half metres of snow in a day. Nobody is leaving early." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capracotta a reçu deux mètres et demi de neige en un jour. Personne ne part tôt."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Capracotta sono caduti due metri e mezzo di neve in un giorno. Nessuno se ne va presto."
+          }
+        }
+      }
+    },
+    "Castles in every valley, and the top of Italy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un château par vallée, et le toit de l'Italie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un castello in ogni valle, e il tetto d'Italia"
+          }
+        }
+      }
+    },
+    "Cave towns, drying chillies and quiet hills" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des maisons dans la roche, des piments au soleil et des collines tranquilles"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Case nella roccia, peperoni al sole e colline quiete"
+          }
+        }
+      }
+    },
+    "Chilli, bergamot and the toe of the boot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piment, bergamote et la pointe de la botte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peperoncino, bergamotto e la punta dello stivale"
+          }
+        }
+      }
+    },
+    "Coffee by the sea, and a wind with a name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du café face à la mer, et un vent qui a un nom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffè sul mare, e un vento che ha un nome"
+          }
+        }
+      }
+    },
     "Dealt, and waiting for you" : {
       "localizations" : {
         "fr" : {
@@ -32959,6 +33264,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Servita, ti aspetta"
+          }
+        }
+      }
+    },
+    "Ferrari's home town. Every turn is a pit stop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chez Ferrari, chaque tour est un arrêt au stand."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A casa Ferrari ogni turno è un pit stop."
+          }
+        }
+      }
+    },
+    "Sixty more tables" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soixante tables de plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessanta tavoli in più"
+          }
+        }
+      }
+    },
+    "Five lives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinq vies"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinque vite"
+          }
+        }
+      }
+    },
+    "Fra Leone has nothing to hide and nothing to lose. You have both." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra Leone n'a rien à cacher et rien à perdre. Vous, vous avez les deux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fra Leone non ha niente da nascondere e niente da perdere. Tu sì."
+          }
+        }
+      }
+    },
+    "Gubbio races giant candles up a mountain. Keep up." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À Gubbio, on monte la montagne en courant avec des cierges géants. Suivez le rythme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Gubbio si corre in salita con i Ceri in spalla. Stai al passo."
           }
         }
       }
@@ -32979,6 +33369,40 @@
         }
       }
     },
+    "Hugo has dealt every table since Genova. This one he plays." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo distribue à chaque table depuis Gênes. Celle-ci, il la joue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo dà le carte a ogni tavolo da Genova. A questo gioca lui."
+          }
+        }
+      }
+    },
+    "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each, and more cost a few denari." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les parties de campagne, Annuler reprend votre dernier coup, Conseil montre la meilleure carte à jouer, et Coup d'œil retourne les prochaines cartes du talon. Vous commencez avec trois de chaque, et les suivants coûtent quelques deniers."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nelle partite di campagna, Annulla ritira la tua ultima giocata, Consiglio mostra la carta migliore da giocare, e Sbirciata scopre le prossime carte del mazzo. Ne hai tre di ciascuno per cominciare, e gli altri costano qualche denaro."
+          }
+        }
+      }
+    },
     "Light by the hour" : {
       "localizations" : {
         "fr" : {
@@ -32991,6 +33415,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Luce secondo l'ora"
+          }
+        }
+      }
+    },
+    "Molise does not exist, people say. Then who dealt these cards?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le Molise n'existe pas, paraît-il. Alors qui a distribué ces cartes ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Molise non esiste, dicono. E allora chi ha dato le carte?"
           }
         }
       }
@@ -33027,6 +33468,108 @@
         }
       }
     },
+    "Nobody has ever beaten Nessuno. Be somebody." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne n'a jamais battu Nessuno. Soyez quelqu'un."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno ha mai battuto Nessuno. Sii qualcuno."
+          }
+        }
+      }
+    },
+    "Nobody has ever seen the Yeti. Tonight you see his whole hand." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne n'a jamais vu le Yéti. Ce soir, vous voyez toute sa main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo Yeti non l'ha mai visto nessuno. Stasera vedi tutte le sue carte."
+          }
+        }
+      }
+    },
+    "Nobody has lived in Craco since 1963. Tonight's opponent is see-through." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus personne ne vit à Craco depuis 1963. L'adversaire de ce soir est transparent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Craco non ci vive più nessuno dal 1963. L'avversario di stasera è trasparente."
+          }
+        }
+      }
+    },
+    "Nonna Pina has rolled pasta since 1951. She has all afternoon." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina étale la pâte depuis 1951. Elle a tout l'après-midi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina tira la sfoglia dal 1951. Ha tutto il pomeriggio."
+          }
+        }
+      }
+    },
+    "One round, then everybody back to the beach." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une seule manche, et tout le monde retourne à la plage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mano sola, e poi tutti in spiaggia."
+          }
+        }
+      }
+    },
+    "Pale peaks that turn pink at dusk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des sommets pâles qui rosissent au couchant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cime pallide che al tramonto si fanno rosa"
+          }
+        }
+      }
+    },
     "Peek" : {
       "localizations" : {
         "fr" : {
@@ -33043,6 +33586,57 @@
         }
       }
     },
+    "People have lived at Isernia for half a million years. They have a head start." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On vit à Isernia depuis un demi-million d'années. Forcément, ils ont de l'avance."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Isernia ci vivono da mezzo milione di anni. Partono avvantaggiati."
+          }
+        }
+      }
+    },
+    "Perugia wraps a love note round every chocolate. Its cards come without one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À Pérouse, chaque chocolat cache un mot doux. Les cartes, jamais."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Perugia ogni cioccolatino ha il suo bigliettino d'amore. Le carte no."
+          }
+        }
+      }
+    },
+    "Pizzo invented the tartufo ice cream. Win before it melts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizzo a inventé la glace tartufo. Gagnez avant qu'elle fonde."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pizzo hanno inventato il tartufo. Vinci prima che si sciolga."
+          }
+        }
+      }
+    },
     "Play Scopa on the App Store" : {
       "localizations" : {
         "fr" : {
@@ -33055,6 +33649,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gioca a Scopa sull'App Store"
+          }
+        }
+      }
+    },
+    "Potenza means power. Show some." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potenza veut dire puissance. Montrez-en un peu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si chiama Potenza. Fanne vedere un po'."
+          }
+        }
+      }
+    },
+    "Pythagoras taught here. Count your primiera twice." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pythagore enseignait ici. Comptez votre primiera deux fois."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui insegnava Pitagora. Conta la primiera due volte."
+          }
+        }
+      }
+    },
+    "Ravenna's mosaics hide nothing. Neither does this table." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mosaïques de Ravenne ne cachent rien. Cette table non plus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I mosaici di Ravenna non nascondono niente. Nemmeno questo tavolo."
           }
         }
       }
@@ -33091,6 +33736,23 @@
         }
       }
     },
+    "St Francis preached to the birds. These three only listen to their cards." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saint François parlait aux oiseaux. Ces trois-là n'écoutent que leurs cartes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "San Francesco predicava agli uccelli. Questi tre ascoltano solo le carte."
+          }
+        }
+      }
+    },
     "St Martin's summer. Coat off, chestnuts on" : {
       "localizations" : {
         "fr" : {
@@ -33103,6 +33765,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A San Martino il mosto è vino. E una partita tira l'altra"
+          }
+        }
+      }
+    },
+    "Sulmona sugars the almonds for half of Italy's weddings. A sweet table." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulmona fait les dragées de la moitié des mariages italiens. Une table toute douce."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulmona fa i confetti per mezza Italia che si sposa. Un tavolo dolce dolce."
           }
         }
       }
@@ -33139,6 +33818,57 @@
         }
       }
     },
+    "The Bora gusts at 150 km an hour and sweeps the whole table. Hold on to your cards." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Bora souffle à 150 km/h et balaie toute la table. Tenez bien vos cartes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Bora soffia a 150 all'ora e spazza via tutto il tavolo. Tieniti strette le carte."
+          }
+        }
+      }
+    },
+    "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video keeps the one you just lost. Out of lives? Fill them up for a few denari, or play a quick game while they come back." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagne se joue maintenant avec cinq vies. Une défaite en coûte une, une victoire jamais, et la Liguria reste toujours gratuite. Une vie revient toutes les vingt minutes, battre un boss les remplit toutes, et une courte vidéo garde celle que vous venez de perdre. Plus de vies ? Remplissez-les pour quelques deniers, ou faites une partie rapide le temps qu'elles reviennent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagna ora si gioca con cinque vite. Una sconfitta ne costa una, una vittoria mai, e la Liguria è sempre gratis. Ne torna una ogni venti minuti, battere un boss le riempie tutte, e un breve video ti fa tenere quella appena persa. Finite le vite? Ricaricale con qualche denaro, o fatti una partita veloce mentre tornano."
+          }
+        }
+      }
+    },
+    "The campaign runs on past Lombardia through ten more regions, up to Monte Bianco and then home to Genova for its own game, Cirulla. Every region ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some are easy, and a few are just silly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagne continue après la Lombardia à travers dix nouvelles régions, jusqu'au Mont Blanc, puis retour à Gênes pour son jeu à elle, la Cirulla. Chaque région se termine par un boss : Nonna Pina, Fra Leone, Nessuno, et même la Bora. Des tables dures, d'autres faciles, et quelques-unes loufoques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagna va avanti dopo la Lombardia per altre dieci regioni, fino al Monte Bianco e poi a casa, a Genova, per il suo gioco: la Cirulla. Ogni regione finisce con un boss: Nonna Pina, Fra Leone, Nessuno, perfino la Bora. Tavoli duri, altri facili, e qualcuno proprio sciocco."
+          }
+        }
+      }
+    },
     "The cloth is cool in the morning, golden late in the afternoon and lamplit at night" : {
       "localizations" : {
         "fr" : {
@@ -33171,6 +33901,57 @@
         }
       }
     },
+    "The devil built Cividale's bridge for the first soul across. Here he settles for two points." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le diable a bâti le pont de Cividale contre la première âme à le traverser. Ici, deux points lui suffisent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il diavolo costruì il ponte di Cividale in cambio della prima anima. Qui si accontenta di due punti."
+          }
+        }
+      }
+    },
+    "The green heart, and truffles under it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cœur vert de l'Italie, et des truffes dessous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il cuore verde, e sotto i tartufi"
+          }
+        }
+      }
+    },
+    "The ibex runs straight up a dam wall. It does not stop to think, and neither can you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bouquetin grimpe les barrages à la verticale. Il ne s'arrête pas pour réfléchir, vous non plus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo stambecco sale dritto sul muro della diga. Non si ferma a pensare, e nemmeno tu."
+          }
+        }
+      }
+    },
     "The next three cards of the stock, face up, for this turn. Act natural." : {
       "localizations" : {
         "fr" : {
@@ -33187,6 +33968,107 @@
         }
       }
     },
+    "The second road is yours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La deuxième route est à vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La seconda strada è tua"
+          }
+        }
+      }
+    },
+    "The trabocchi fish from stilts and see everything coming. So will you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les trabocchi pêchent sur pilotis et voient tout venir. Vous aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I trabocchi pescano sui pali e vedono arrivare tutto. Anche tu."
+          }
+        }
+      }
+    },
+    "They call him Peperoncino. You will find out why." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On l'appelle Peperoncino. Vous allez vite comprendre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo chiamano Peperoncino. Capirai presto perché."
+          }
+        }
+      }
+    },
+    "Three boosters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois bonus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tre aiuti"
+          }
+        }
+      }
+    },
+    "Three peaks, three brothers, three games. Sepp is the tall one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois cimes, trois frères, trois parties. Sepp, c'est le grand."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tre cime, tre fratelli, tre partite. Sepp è quello alto."
+          }
+        }
+      }
+    },
+    "Tortellini, porticoes and fast red cars" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tortellini, arcades et bolides rouges"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tortellini, portici e bolidi rossi"
+          }
+        }
+      }
+    },
     "Touch and hold an empty spot on your home screen, tap Edit › Add Widget (or +), then pick Scopa." : {
       "localizations" : {
         "fr" : {
@@ -33199,6 +34081,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tocca e tieni premuto uno spazio vuoto della schermata Home, tocca Modifica › Aggiungi widget (o +), poi scegli Scopa."
+          }
+        }
+      }
+    },
+    "Trieste drinks twice the coffee of the rest of Italy. Everybody here is wide awake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieste boit deux fois plus de café que le reste de l'Italie. Ici, tout le monde est bien réveillé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieste beve il doppio del caffè del resto d'Italia. Qui sono tutti ben svegli."
+          }
+        }
+      }
+    },
+    "Tropea's red onions make grown men cry. So can this table." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les oignons rouges de Tropea font pleurer les plus durs. Cette table aussi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cipolla di Tropea fa piangere anche i duri. Questo tavolo pure."
+          }
+        }
+      }
+    },
+    "Two bronze warriors guard the museum. Two more guard this table." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux guerriers de bronze gardent le musée. Deux autres gardent cette table."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due guerrieri di bronzo fanno la guardia al museo. Altri due a questo tavolo."
           }
         }
       }
@@ -33327,6 +34260,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La tua lega, i giorni che restano alla stagione e la smazzata del giorno."
+          }
+        }
+      }
+    },
+    "Zia Rosetta has never given anyone a head start. She takes one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zia Rosetta n'a jamais laissé d'avance à personne. Elle la prend."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zia Rosetta non ha mai dato vantaggio a nessuno. Se lo prende."
+          }
+        }
+      }
+    },
+    "Zio Peppino sends his two dogs first. Get past them and he sits down himself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Peppino envoie d'abord ses deux chiens. Passez-les, et il s'assoit lui-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Peppino manda avanti i suoi due cani. Superali, e si siede lui."
+          }
+        }
+      }
+    },
+    "Ötzi spent 5,300 years in the ice. He is a little rusty." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ötzi a passé 5 300 ans dans la glace. Il est un peu rouillé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ötzi è rimasto 5.300 anni nel ghiaccio. È un po' arrugginito."
           }
         }
       }
@@ -34265,6 +35249,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rivedi"
+          }
+        }
+      }
+    },
+    "Every rule mixed · a boss at the end" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les règles mêlées · un boss au bout"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte le regole insieme · un boss alla fine"
           }
         }
       }

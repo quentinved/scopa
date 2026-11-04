@@ -41,11 +41,13 @@ struct CampaignPrizeCard: View {
         .shadow(color: Palette.ink.opacity(0.5), radius: 24, y: 10)
     }
 
-    /// Roma ends the first road and Lombardia the whole of it; every other region is a stop.
+    /// Roma ends the first road, Lombardia the second and La Superba, back in Genova, the
+    /// whole of it; every other region is a stop.
     private var headline: LocalizedStringKey {
         switch region {
         case .roma: "The first road is yours"
-        case .lombardia: "The road is yours"
+        case .lombardia: "The second road is yours"
+        case .superba: "The road is yours"
         default: "Region complete"
         }
     }
@@ -61,6 +63,13 @@ struct CampaignPrizeCard: View {
         case .tapis(let tapis):
             TapisSwatch(tapis: tapis, felt: store.tableFelt, height: 104)
                 .clipShape(.rect(cornerRadius: 10))
+        case .felt(let felt):
+            FeltSwatch(felt: felt)
+                .scaleEffect(1.3)
+                .frame(width: 110, height: 76)
+        case .skin(let skin):
+            CardView(card: .settebello, width: 68)
+                .environment(\.cardTheme, CardTheme(style: store.cardTheme.style, skin: skin))
         }
     }
 }

@@ -10,7 +10,7 @@ struct ReleaseNoteArt: View {
     /// Named in `Content/releases.json` by the case's own name.
     enum Kind: String, Hashable, Codable {
         case journey, lobby, volumes, wheel, medals, board, house, cloths, oneTap, videos, codes
-        case houseRules, songs, noAds, patron
+        case houseRules, songs, noAds, patron, lives, boosters
     }
 
     let kind: Kind
@@ -32,6 +32,41 @@ struct ReleaseNoteArt: View {
         case .songs: songs
         case .noAds: NoAdsArtwork(size: 200, hasGround: false)
         case .patron: patron
+        case .lives: lives
+        case .boosters: boosters
+        }
+    }
+
+    /// Five hearts, the last one empty and coming back on its clock.
+    private var lives: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 8) {
+                ForEach(0..<5, id: \.self) { heart in
+                    Image(systemName: heart < 4 ? "heart.fill" : "heart")
+                        .font(.system(size: 34, weight: .semibold))
+                        .foregroundStyle(heart < 4 ? Palette.terracotta : Palette.cream.opacity(0.6))
+                }
+            }
+            Label { Text(verbatim: "19:59").monospacedDigit() } icon: { Image(systemName: "clock") }
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Palette.goldLight)
+        }
+    }
+
+    /// The three boosters as the table shows them: undo, hint and peek.
+    private var boosters: some View {
+        HStack(spacing: 14) {
+            ForEach(["arrow.uturn.backward", "lightbulb.fill", "eye.fill"], id: \.self) { symbol in
+                Circle()
+                    .fill(Palette.ink.opacity(0.55))
+                    .frame(width: 70, height: 70)
+                    .overlay {
+                        Image(systemName: symbol)
+                            .font(.system(size: 28, weight: .semibold))
+                            .foregroundStyle(Palette.cream)
+                    }
+                    .overlay { Circle().strokeBorder(Palette.gold.opacity(0.55), lineWidth: 1.5) }
+            }
         }
     }
 

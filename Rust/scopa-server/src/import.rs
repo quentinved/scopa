@@ -6,7 +6,10 @@
 //! are applied only for columns that are missing, since they cannot run twice; then 012 only on
 //! a campaign board still counted in thirty, and 015 only on one still checked at thirty-six,
 //! in that order, because 012 run after 015 would put the old checks back. Those two are the
-//! Worker's own files, copied into `legacy/`. Cloudflare's `_cf_*` tables are dropped.
+//! Worker's own files, copied into `legacy/`. The third road's widening (the Worker's 016) is
+//! migration 0003 here, and La Superba's (the Worker's 017) is 0004, so they run with the
+//! rest, on a board D1 widened already or not; La Superba's rows wait outside the board while
+//! 0003, whose checks stop at 114, runs. Cloudflare's `_cf_*` tables are dropped.
 //!
 //! The target is written beside itself and renamed into place at the end, and an existing file
 //! is never overwritten without `--force`, so a live database cannot be clobbered by mistake.
@@ -106,6 +109,7 @@ async fn load_sql(pool: &SqlitePool, dump: &str, report: &mut Report) -> Result<
     level(&mut conn, report).await?;
     drop(conn);
     db::migrate(pool).await?;
+    put_superba_back(&mut *pool.acquire().await?).await?;
     Ok(())
 }
 
@@ -215,7 +219,10 @@ pub async fn level(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Re
     level_campaign(conn, report).await
 }
 
-/// 012 for a board still counted in thirty, then 015 for one still checked at thirty-six.
+/// 012 for a board still counted in thirty, then 015 for one still checked at thirty-six. A
+/// board checked at sixty, at 114 because D1 ran 016, or at 120 because it ran 017 too, is left
+/// alone (015 would narrow it back, or fail on its rows past sixty); migrations 0003 and 0004
+/// take any of them to 120, once La Superba's rows are set aside from 0003's narrower checks.
 pub async fn level_campaign(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Result<()> {
     if !table_exists(conn, "campaign_progress").await? {
         return Ok(());
@@ -230,10 +237,49 @@ pub async fn level_campaign(conn: &mut SqliteConnection, report: &mut Report) ->
         sqlx::query_as("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'campaign_progress'")
             .fetch_one(&mut *conn)
             .await?;
-    if !shape.contains("BETWEEN 1 AND 60") {
+    let widened =
+        ["BETWEEN 1 AND 60", "BETWEEN 1 AND 114", "BETWEEN 1 AND 120"].iter().any(|checks| shape.contains(checks));
+    if !widened {
         run_legacy(conn, LEGACY_015).await?;
         report.notes.push("campaign: ran 015 (the second road's sixty tables)".into());
     }
+    if shape.contains("BETWEEN 1 AND 120") {
+        set_superba_aside(conn, report).await?;
+    }
+    Ok(())
+}
+
+/// Where La Superba's rows wait while migration 0003, which checks the board at 114, runs.
+const SUPERBA_ASIDE: &str = "campaign_progress_superba";
+
+/// The rows past the third road's 114 tables, out of the board until 0004 has widened it.
+async fn set_superba_aside(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Result<()> {
+    sqlx::raw_sql(&format!(
+        "CREATE TABLE {SUPERBA_ASIDE} AS SELECT * FROM campaign_progress WHERE stage > 114 OR stars > 342;
+         DELETE FROM campaign_progress WHERE stage > 114 OR stars > 342;"
+    ))
+    .execute(&mut *conn)
+    .await?;
+    let (rows,): (i64,) =
+        sqlx::query_as(&format!("SELECT COUNT(*) FROM {SUPERBA_ASIDE}")).fetch_one(&mut *conn).await?;
+    if rows > 0 {
+        report.notes.push(format!("campaign: set {rows} rows past 114 aside while 0003 ran"));
+    }
+    Ok(())
+}
+
+/// Back onto the board, now that 0004 checks it at 120.
+async fn put_superba_back(conn: &mut SqliteConnection) -> sqlx::Result<()> {
+    if !table_exists(conn, SUPERBA_ASIDE).await? {
+        return Ok(());
+    }
+    let columns = "player_id, stage, stars, mark, livery, cornice, updated_at";
+    sqlx::raw_sql(&format!(
+        "INSERT INTO campaign_progress ({columns}) SELECT {columns} FROM {SUPERBA_ASIDE};
+         DROP TABLE {SUPERBA_ASIDE};"
+    ))
+    .execute(&mut *conn)
+    .await?;
     Ok(())
 }
 

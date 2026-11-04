@@ -10,6 +10,11 @@ use sqlx::SqlitePool;
 
 use crate::common::Ladder;
 
+/// The Worker's 016, which this server runs as its migration 0003.
+const THIRD_ROAD: &str = include_str!("../../migrations/0003_campaign_third_road.sql");
+/// The Worker's 017, which this server runs as its migration 0004.
+const SUPERBA: &str = include_str!("../../migrations/0004_campaign_superba.sql");
+
 fn day() -> DateTime<Utc> {
     Utc.with_ymd_and_hms(2026, 10, 3, 12, 0, 0).unwrap()
 }
@@ -260,25 +265,31 @@ fn an_app_counting_thirty_six_is_unchanged_and_reads_the_second_road_as_trevi() 
     assert_eq!(invalid(json!({ "road": 36, "stage": 37, "stars": 0 })), Some("bad stage"));
     assert_eq!(invalid(json!({ "road": 36, "stage": 36, "stars": 109 })), Some("bad stars"));
     assert_eq!(progress_of(&json!({ "road": 36, "stage": 36, "stars": 108 })).stage, 36);
-    assert_eq!(stages(rows_for_road(vec![row(9), row(36), row(45), row(60)], 36)), [9, 36, 36, 36]);
-    let folded =
-        stages_for_road(vec![table(35, 1, &["a"]), table(40, 2, &["b", "c"]), table(52, 4, &["d", "e", "f"])], 36);
-    assert_eq!(shapes(folded), [(35, 1, 1), (36, 6, FACES_PER_STAGE)]);
+    assert_eq!(
+        stages(rows_for_road(vec![row(9), row(36), row(45), row(60), row(114), row(120)], 36)),
+        [9, 36, 36, 36, 36, 36]
+    );
+    let folded = stages_for_road(
+        vec![table(35, 1, &["a"]), table(40, 2, &["b", "c"]), table(52, 4, &["d", "e", "f"]), table(100, 1, &["g"])],
+        36,
+    );
+    assert_eq!(shapes(folded), [(35, 1, 1), (36, 7, FACES_PER_STAGE)]);
 }
 
 #[test]
 fn an_app_without_a_road_reads_the_second_road_as_its_own_last_table() {
-    assert_eq!(stages(rows_for_road(vec![row(36), row(45), row(60)], 30)), [30, 30, 30]);
+    assert_eq!(stages(rows_for_road(vec![row(36), row(45), row(60), row(114), row(120)], 30)), [30, 30, 30, 30, 30]);
     assert_eq!(invalid(json!({ "stage": 31, "stars": 0 })), Some("bad stage"));
 }
 
 #[tokio::test]
 async fn a_fresh_board_takes_the_whole_road_and_no_further() {
     let ladder = database(&["anna"]).await;
-    record(ladder.db(), "G:anna", 60, 180, None, day()).await.unwrap();
+    record(ladder.db(), "G:anna", 120, 360, None, day()).await.unwrap();
     let top = &campaign_board(ladder.db(), None).await.unwrap().top[0];
-    assert_eq!((top.stage, top.stars), (60, 180));
-    assert!(record(ladder.db(), "G:anna", 61, 180, None, later(1)).await.is_err());
+    assert_eq!((top.stage, top.stars), (120, 360));
+    assert!(record(ladder.db(), "G:anna", 121, 360, None, later(1)).await.is_err());
+    assert!(record(ladder.db(), "G:anna", 120, 361, None, later(1)).await.is_err());
 }
 
 #[tokio::test]
@@ -297,4 +308,111 @@ async fn migration_015_widens_a_board_counted_in_thirty_six_to_sixty_every_table
     record(db, "G:bruno", 52, 150, None, later(2)).await.unwrap();
     let top = &campaign_board(db, None).await.unwrap().top[0];
     assert_eq!((top.name.as_str(), top.stage, top.stars), ("bruno", 52, 150));
+}
+
+#[test]
+fn an_app_on_the_third_road_posts_and_reads_in_a_hundred_and_fourteen_every_table_as_it_is() {
+    assert_eq!(invalid(json!({ "road": 114, "stage": 114, "stars": 342 })), None);
+    assert_eq!(invalid(json!({ "road": 114, "stage": 115, "stars": 0 })), Some("bad stage"));
+    assert_eq!(invalid(json!({ "road": 114, "stage": 114, "stars": 343 })), Some("bad stars"));
+    assert_eq!(invalid(json!({ "road": 114, "stage": 70, "stars": 211 })), Some("more stars than tables"));
+    assert_eq!(progress_of(&json!({ "road": 114, "stage": 90, "stars": 250 })).stage, 90);
+    assert_eq!(stages(rows_for_road(vec![row(9), row(60), row(61), row(114)], 114)), [9, 60, 61, 114]);
+    assert_eq!(stages_for_road(vec![table(90, 2, &["a", "b"])], 114), vec![table(90, 2, &["a", "b"])]);
+}
+
+#[test]
+fn an_app_on_the_second_road_still_counts_sixty_and_reads_the_third_road_as_its_sixtieth() {
+    assert_eq!(invalid(json!({ "road": 60, "stage": 61, "stars": 0 })), Some("bad stage"));
+    assert_eq!(invalid(json!({ "road": 60, "stage": 60, "stars": 181 })), Some("bad stars"));
+    assert_eq!(progress_of(&json!({ "road": 60, "stage": 60, "stars": 180 })).stage, 60);
+    assert_eq!(
+        stages(rows_for_road(vec![row(9), row(60), row(61), row(90), row(114), row(120)], 60)),
+        [9, 60, 60, 60, 60, 60]
+    );
+    let folded = stages_for_road(
+        vec![table(59, 1, &["a"]), table(60, 1, &["b"]), table(61, 2, &["c", "d"]), table(114, 5, &["e", "f", "g"])],
+        60,
+    );
+    let seated: Vec<(i64, i64, Vec<String>)> = folded
+        .into_iter()
+        .map(|table| (table.stage, table.count, table.faces.into_iter().map(|face| face.id).collect()))
+        .collect();
+    assert_eq!(seated, [(59, 1, vec!["a".to_string()]), (60, 8, vec!["b".into(), "c".into(), "d".into()])]);
+}
+
+#[tokio::test]
+async fn migration_016_widens_a_board_counted_in_sixty_to_a_hundred_and_fourteen_every_table_where_it_was() {
+    let ladder = database(&["anna", "bruno"]).await;
+    let db = ladder.db();
+    // The board as 015 left it, checks of sixty and all.
+    run(db, LEGACY_015).await;
+    ladder.sql("DELETE FROM campaign_road WHERE tables IN (114, 120)").await;
+    record(db, "G:anna", 13, 30, None, day()).await.unwrap();
+    record(db, "G:bruno", 60, 180, Some("crown"), day()).await.unwrap();
+    assert!(record(db, "G:bruno", 61, 181, None, later(1)).await.is_err());
+    run(db, THIRD_ROAD).await;
+    run(db, THIRD_ROAD).await;
+    assert_eq!(stages_of(db).await, ids(&[("G:anna", 13), ("G:bruno", 60)]));
+    assert_eq!(campaign_board(db, None).await.unwrap().top[0].mark.as_deref(), Some("crown"));
+    record(db, "G:bruno", 100, 290, None, later(2)).await.unwrap();
+    let top = &campaign_board(db, None).await.unwrap().top[0];
+    assert_eq!((top.name.as_str(), top.stage, top.stars), ("bruno", 100, 290));
+    let roads: Vec<(i64,)> =
+        sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(db).await.unwrap();
+    assert_eq!(roads, [(36,), (60,), (114,)]);
+}
+
+#[test]
+fn an_app_on_the_roads_end_posts_and_reads_in_a_hundred_and_twenty_every_table_as_it_is() {
+    assert_eq!((STAGES, MAX_STARS), (120, 360));
+    assert_eq!(invalid(json!({ "road": 120, "stage": 120, "stars": 360 })), None);
+    assert_eq!(invalid(json!({ "road": 120, "stage": 121, "stars": 0 })), Some("bad stage"));
+    assert_eq!(invalid(json!({ "road": 120, "stage": 120, "stars": 361 })), Some("bad stars"));
+    assert_eq!(invalid(json!({ "road": 120, "stage": 116, "stars": 349 })), Some("more stars than tables"));
+    assert_eq!(progress_of(&json!({ "road": 120, "stage": 118, "stars": 350 })).stage, 118);
+    assert_eq!(stages(rows_for_road(vec![row(9), row(114), row(115), row(120)], 120)), [9, 114, 115, 120]);
+    assert_eq!(stages_for_road(vec![table(118, 2, &["a", "b"])], 120), vec![table(118, 2, &["a", "b"])]);
+}
+
+#[test]
+fn an_app_on_the_third_road_still_counts_114_and_reads_la_superba_as_its_114th() {
+    assert_eq!(invalid(json!({ "road": 114, "stage": 115, "stars": 0 })), Some("bad stage"));
+    assert_eq!(invalid(json!({ "road": 114, "stage": 114, "stars": 343 })), Some("bad stars"));
+    assert_eq!(progress_of(&json!({ "road": 114, "stage": 114, "stars": 342 })).stage, 114);
+    assert_eq!(
+        stages(rows_for_road(vec![row(9), row(113), row(114), row(115), row(120)], 114)),
+        [9, 113, 114, 114, 114]
+    );
+    let folded = stages_for_road(
+        vec![table(113, 1, &["a"]), table(114, 1, &["b"]), table(115, 2, &["c", "d"]), table(120, 5, &["e", "f", "g"])],
+        114,
+    );
+    let seated: Vec<(i64, i64, Vec<String>)> = folded
+        .into_iter()
+        .map(|table| (table.stage, table.count, table.faces.into_iter().map(|face| face.id).collect()))
+        .collect();
+    assert_eq!(seated, [(113, 1, vec!["a".to_string()]), (114, 8, vec!["b".into(), "c".into(), "d".into()])]);
+}
+
+#[tokio::test]
+async fn migration_017_widens_a_board_counted_in_114_to_a_hundred_and_twenty_every_table_where_it_was() {
+    let ladder = database(&["anna", "bruno"]).await;
+    let db = ladder.db();
+    // The board as 016 left it, checks of 114 and all.
+    run(db, THIRD_ROAD).await;
+    ladder.sql("DELETE FROM campaign_road WHERE tables = 120").await;
+    record(db, "G:anna", 13, 30, None, day()).await.unwrap();
+    record(db, "G:bruno", 114, 342, Some("crown"), day()).await.unwrap();
+    assert!(record(db, "G:bruno", 115, 343, None, later(1)).await.is_err());
+    run(db, SUPERBA).await;
+    run(db, SUPERBA).await;
+    assert_eq!(stages_of(db).await, ids(&[("G:anna", 13), ("G:bruno", 114)]));
+    assert_eq!(campaign_board(db, None).await.unwrap().top[0].mark.as_deref(), Some("crown"));
+    record(db, "G:bruno", 118, 350, None, later(2)).await.unwrap();
+    let top = &campaign_board(db, None).await.unwrap().top[0];
+    assert_eq!((top.name.as_str(), top.stage, top.stars), ("bruno", 118, 350));
+    let roads: Vec<(i64,)> =
+        sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(db).await.unwrap();
+    assert_eq!(roads, [(36,), (60,), (114,), (120,)]);
 }

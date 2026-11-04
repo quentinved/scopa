@@ -10,10 +10,11 @@
 
 import { invalidFriends } from "./presence.ts";
 
-/** Sixty tables, three stars each: Piemonte in, and the second road after Roma. Mirrors
- *  Campaign.swift. 012 renumbered the board for Piemonte; 015 only widened it, as the second
- *  road is added at the end and every table keeps its number. */
-export const STAGES = 60;
+/** A hundred and twenty tables, three stars each: Piemonte in, the second road after Roma,
+ *  the third after Lombardia and La Superba at the end. Mirrors Campaign.swift. 012
+ *  renumbered the board for Piemonte; 015, 016 and 017 only widened it, as each later road is
+ *  added at the end and every table keeps its number. */
+export const STAGES = 120;
 export const MAX_STARS = STAGES * 3;
 /** Faces sent per table; the map shows these and a count of the rest. */
 export const FACES_PER_STAGE = 3;
@@ -22,14 +23,20 @@ export const BOARD_SIZE = 50;
 export const OLD_STAGES = 30;
 /** Tables on the road from 012 to 015: Piemonte in, the second road not yet. */
 export const PIEMONTE_STAGES = 36;
+/** Tables on the road from 015 to 016: the second road in, the third not yet. */
+export const SECOND_ROAD_STAGES = 60;
+/** Tables on the road from 016 to 017: the third road in, La Superba not yet. */
+export const THIRD_ROAD_STAGES = 114;
+/** The roads an app can say it counts in, besides the old thirty. */
+const ROADS: readonly number[] = [STAGES, THIRD_ROAD_STAGES, SECOND_ROAD_STAGES, PIEMONTE_STAGES];
 /** Liguria's tables, numbered alike on every road; Piemonte's six follow them from 36 on. */
 const LIGURIA = 6;
 const PIEMONTE = 6;
 
-/** Which road a request counts in: sixty or thirty-six when the app says so, else the old thirty. */
+/** Which road a request counts in: a hundred and twenty, 114, sixty or thirty-six when the
+ *  app says so, else the old thirty. */
 export function roadOf(value: unknown): number {
-  if (value === STAGES) return STAGES;
-  return value === PIEMONTE_STAGES ? PIEMONTE_STAGES : OLD_STAGES;
+  return ROADS.includes(value as number) ? (value as number) : OLD_STAGES;
 }
 
 /** A table on a reader's road, as the board numbers it. Only the old thirty leave Piemonte out. */
@@ -38,7 +45,8 @@ export function fromRoad(stage: number, road: number): number {
 }
 
 /** A table on the board, as a shorter road numbers it: Piemonte reads as Napoli's first on the
- *  old thirty, and a table past the end of a road as its last. */
+ *  old thirty, and a table past the end of a road as its last, so La Superba is the 114th
+ *  table to a reader on 114, and the third road the sixtieth to one on sixty. */
 export function toRoad(stage: number, road: number): number {
   const counted = road !== OLD_STAGES || stage <= LIGURIA ? stage : Math.max(stage - PIEMONTE, LIGURIA + 1);
   return Math.min(counted, road);
@@ -223,7 +231,7 @@ export async function stageFaces(db: D1Database, playerID: string | null, friend
 }
 
 /** Tables numbered for the reader's road: Piemonte's six fold into one on the old thirty, and
- *  the second road into a shorter road's last table. */
+ *  every table past a shorter road's end into its last. */
 export function stagesForRoad(stages: StageFaces[], road: number): StageFaces[] {
   if (road === STAGES) return stages;
   const folded = new Map<number, StageFaces>();

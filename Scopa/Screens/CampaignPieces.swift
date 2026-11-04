@@ -171,13 +171,16 @@ struct RegionBanner: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// What the region plays: the classic game, or the house rule or mode it brings in.
+    /// What the region plays: the classic game, the house rule or mode it brings in, or, on
+    /// the third road (gated but teaching nothing new), all of them mixed up to a boss.
     private var ruleLine: some View {
         Group {
             if let mode = region.mode {
                 Text("New mode · \(mode.name)")
             } else if let rule = region.rule {
                 Text("New rule · \(Text(rule.label))")
+            } else if region.starsToOpen != nil {
+                Text("Every rule mixed · a boss at the end")
             } else {
                 Text("Classic rules")
             }

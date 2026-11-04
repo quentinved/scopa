@@ -161,3 +161,131 @@ async fn a_json_export_loads_into_the_baseline_and_is_renumbered_like_012_would(
     let ladder = serving(into).await;
     assert_eq!(ladder.get("/v1/campaign/board?road=60").await["top"][0]["stage"], 15);
 }
+
+/// An export from a D1 that ran 016: its board already checked at 114, a row past sixty on it.
+const THIRD_ROAD_EXPORT: &str = r#"PRAGMA defer_foreign_keys=TRUE;
+CREATE TABLE players (
+  id          TEXT PRIMARY KEY,
+  name        TEXT NOT NULL,
+  first_seen  TEXT NOT NULL,
+  last_seen   TEXT NOT NULL
+);
+INSERT INTO "players" ("id","name","first_seen","last_seen") VALUES('G:anna','Anna','2026-09-01T10:00:00.000Z','2026-11-04T10:00:00.000Z');
+INSERT INTO "players" ("id","name","first_seen","last_seen") VALUES('G:bruno','Bruno','2026-09-02T10:00:00.000Z','2026-11-04T10:00:00.000Z');
+CREATE TABLE campaign_road (tables INTEGER PRIMARY KEY);
+INSERT INTO "campaign_road" ("tables") VALUES(36);
+INSERT INTO "campaign_road" ("tables") VALUES(60);
+INSERT INTO "campaign_road" ("tables") VALUES(114);
+CREATE TABLE "campaign_progress" (
+  player_id  TEXT PRIMARY KEY REFERENCES players(id),
+  stage      INTEGER NOT NULL CHECK (stage BETWEEN 1 AND 114),
+  stars      INTEGER NOT NULL CHECK (stars BETWEEN 0 AND 342),
+  mark       TEXT,
+  livery     TEXT,
+  cornice    TEXT,
+  updated_at TEXT NOT NULL
+);
+INSERT INTO "campaign_progress" ("player_id","stage","stars","mark","livery","cornice","updated_at") VALUES('G:anna',90,250,'crown',NULL,NULL,'2026-11-04T10:00:00.000Z');
+INSERT INTO "campaign_progress" ("player_id","stage","stars","mark","livery","cornice","updated_at") VALUES('G:bruno',13,30,NULL,NULL,NULL,'2026-11-04T11:00:00.000Z');
+"#;
+
+#[tokio::test]
+async fn an_export_already_on_the_third_road_keeps_every_table_and_each_road_reads_its_own() {
+    let dir = tempfile::tempdir().unwrap();
+    let export = dir.path().join("scopa-d1.sql");
+    std::fs::write(&export, THIRD_ROAD_EXPORT).unwrap();
+    let into = dir.path().join("scopa.db");
+    let report = import(&export, &into, false).await.unwrap();
+    assert!(!report.notes.iter().any(|note| note.starts_with("campaign:")), "{:?}", report.notes);
+
+    let ladder = serving(into).await;
+    let stages = |board: serde_json::Value| -> Vec<i64> {
+        board["top"].as_array().unwrap().iter().map(|row| row["stage"].as_i64().unwrap()).collect()
+    };
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=120").await), [90, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=114").await), [90, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=60").await), [60, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=36").await), [36, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board").await), [30, 7]);
+    let written = ladder
+        .post("/v1/campaign", json!({ "road": 114, "stage": 114, "stars": 342, "identity": identity("G:bruno") }))
+        .await;
+    assert_eq!(written.1["rank"], 1);
+    // 0004 widened it on to La Superba.
+    let written = ladder
+        .post("/v1/campaign", json!({ "road": 120, "stage": 120, "stars": 360, "identity": identity("G:anna") }))
+        .await;
+    assert_eq!(written.1["rank"], 1);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=114").await), [114, 114]);
+}
+
+/// The same export from a D1 that ran 017 as well: checked at 120, and Anna on La Superba.
+fn superba_export() -> String {
+    THIRD_ROAD_EXPORT
+        .replace("BETWEEN 1 AND 114", "BETWEEN 1 AND 120")
+        .replace("BETWEEN 0 AND 342", "BETWEEN 0 AND 360")
+        .replace("VALUES(114);", "VALUES(114);\nINSERT INTO \"campaign_road\" (\"tables\") VALUES(120);")
+        .replace("'G:anna',90,250", "'G:anna',118,350")
+}
+
+#[tokio::test]
+async fn an_export_already_on_la_superba_keeps_every_table_past_the_third_road() {
+    let dir = tempfile::tempdir().unwrap();
+    let export = dir.path().join("scopa-d1.sql");
+    std::fs::write(&export, superba_export()).unwrap();
+    let into = dir.path().join("scopa.db");
+    let report = import(&export, &into, false).await.unwrap();
+    let notes: Vec<&String> = report.notes.iter().filter(|note| note.starts_with("campaign:")).collect();
+    assert_eq!(notes, ["campaign: set 1 rows past 114 aside while 0003 ran"], "{:?}", report.notes);
+
+    let ladder = serving(into).await;
+    let stages = |board: serde_json::Value| -> Vec<i64> {
+        board["top"].as_array().unwrap().iter().map(|row| row["stage"].as_i64().unwrap()).collect()
+    };
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=120").await), [118, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=114").await), [114, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=60").await), [60, 13]);
+    let roads: Vec<(i64,)> =
+        sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(ladder.db()).await.unwrap();
+    assert_eq!(roads, [(36,), (60,), (114,), (120,)]);
+    let written = ladder
+        .post("/v1/campaign", json!({ "road": 120, "stage": 120, "stars": 360, "identity": identity("G:bruno") }))
+        .await;
+    assert_eq!(written.1["rank"], 1);
+}
+
+#[tokio::test]
+async fn migration_0003_carries_a_campaign_row_without_its_player_over() {
+    let ladder = Ladder::new().await;
+    // A row D1 let in without its player, on a database from before 0003.
+    ladder
+        .sql(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO campaign_progress (player_id, stage, stars, updated_at) VALUES ('G:ghost', 40, 100, '2026-11-01');
+             DELETE FROM _sqlx_migrations WHERE version = 3;
+             PRAGMA foreign_keys = ON;",
+        )
+        .await;
+    db::migrate(ladder.db()).await.unwrap();
+    let rows: Vec<(String, i64)> =
+        sqlx::query_as("SELECT player_id, stage FROM campaign_progress").fetch_all(ladder.db()).await.unwrap();
+    assert_eq!(rows, [("G:ghost".to_string(), 40)]);
+}
+
+#[tokio::test]
+async fn migration_0004_carries_a_campaign_row_without_its_player_over() {
+    let ladder = Ladder::new().await;
+    // A row D1 let in without its player, on La Superba, on a database from before 0004.
+    ladder
+        .sql(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO campaign_progress (player_id, stage, stars, updated_at) VALUES ('G:ghost', 118, 350, '2026-11-04');
+             DELETE FROM _sqlx_migrations WHERE version = 4;
+             PRAGMA foreign_keys = ON;",
+        )
+        .await;
+    db::migrate(ladder.db()).await.unwrap();
+    let rows: Vec<(String, i64)> =
+        sqlx::query_as("SELECT player_id, stage FROM campaign_progress").fetch_all(ladder.db()).await.unwrap();
+    assert_eq!(rows, [("G:ghost".to_string(), 118)]);
+}

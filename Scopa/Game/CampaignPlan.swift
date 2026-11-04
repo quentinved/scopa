@@ -25,6 +25,18 @@ import ScopaRewards
 /// in a row. Each mode stays on the road once taught, mixed with the twists of the first.
 /// A comeback is two points at every target: measured between level players, it leaves
 /// the one behind about one game in three.
+///
+/// The third road, after Lombardia, brings in nothing new. It mixes every rule and mode taught,
+/// keeps a breather or two at the easy bot, and ends each region at a boss of its own, a local
+/// who is not Hugo: one twist on the hard bot, or a torneo whose last games are, and never two
+/// heavy twists at once, so the boss is the region's hardest table and still one to win. A
+/// table may carry a `line`, a joke about the place on its card.
+///
+/// La Superba, last, goes back to Genova and teaches Cirulla, the city's own game, the way the
+/// first road's regions each taught a rule: heads-up or in teams, as it is played, and to 31,
+/// a round of it being worth about four classic ones. The last table is Genova's own 51. A
+/// comeback there is six points, measured as the classic two were: between level bots, the one
+/// behind still wins about one game in three.
 extension CampaignRegion {
     typealias Plan = CampaignStage.Plan
     typealias Rival = CampaignStage.Rival
@@ -95,7 +107,8 @@ struct CampaignContent: Decodable {
 }
 
 extension CampaignRegion.Prize {
-    /// `{"mark": "sail"}`, `{"cornice": "onde"}` or `{"tapis": "damasco"}`, by raw value.
+    /// `{"mark": "sail"}`, `{"cornice": "onde"}`, `{"tapis": "damasco"}`, `{"felt": "vigna"}` or
+    /// `{"skin": "piacentina"}`, by raw value.
     init(_ entry: [String: String]) throws {
         guard entry.count == 1, let (kind, raw) = entry.first.map({ ($0.key, $0.value) }) else {
             throw CampaignContent.Problem("prize \(entry)")
@@ -104,6 +117,8 @@ extension CampaignRegion.Prize {
         case "mark": self = try .mark(CampaignContent.named(raw))
         case "cornice": self = try .cornice(CampaignContent.named(raw))
         case "tapis": self = try .tapis(CampaignContent.named(raw))
+        case "felt": self = try .felt(CampaignContent.named(raw))
+        case "skin": self = try .skin(CampaignContent.named(raw))
         default: throw CampaignContent.Problem("no prize kind \(kind)")
         }
     }
@@ -112,7 +127,7 @@ extension CampaignRegion.Prize {
 /// A table as the file writes it: what the Swift leaves to its defaults may be left out.
 extension CampaignStage.Plan: Decodable {
     private enum Keys: String, CodingKey {
-        case id, place, opponent, difficulty, target, seating, clock, primiera, house, deficit, openHands, rivals
+        case id, place, opponent, difficulty, target, seating, clock, primiera, house, deficit, openHands, rivals, line
     }
 
     init(from decoder: Decoder) throws {
@@ -131,6 +146,7 @@ extension CampaignStage.Plan: Decodable {
         deficit = try values.decodeIfPresent(Int.self, forKey: .deficit) ?? deficit
         openHands = try values.decodeIfPresent(Bool.self, forKey: .openHands) ?? openHands
         rivals = try values.decodeIfPresent([CampaignStage.Rival].self, forKey: .rivals) ?? rivals
+        line = try values.decodeIfPresent(String.self, forKey: .line)
     }
 }
 

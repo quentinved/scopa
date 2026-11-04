@@ -47,7 +47,7 @@ struct CampaignView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            SheetScaffold(title: "Campaign", subtitle: "Sixty tables across Italy. Win one to open the road to the next.",
+            SheetScaffold(title: "Campaign", subtitle: "A hundred and twenty tables across Italy. Win one to open the road to the next.",
                           close: close, bleeds: true, accessory: AnyView(headerButtons)) {
                 content(proxy)
             } bottom: {

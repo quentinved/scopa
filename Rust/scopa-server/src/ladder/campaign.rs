@@ -5,9 +5,10 @@
 //! sender, but the stars are what the app says. Both numbers only climb. A face is the seat
 //! mark, livery and cornice the player wears, checked for shape and never for meaning.
 //!
-//! The road grew twice: 012 put Piemonte's six tables after Liguria's six, and 015 added a
-//! second road at the end. Rows are stored on the sixty-table road; a build that counts in
-//! thirty or thirty-six reads and writes its own numbering, translated here.
+//! The road grew four times: 012 put Piemonte's six tables after Liguria's six, 015 added a
+//! second road at the end, 016 a third after it and 017 La Superba after that. Rows are stored
+//! on the 120-table road; a build that counts in thirty, thirty-six, sixty or 114 reads and
+//! writes its own numbering, translated here.
 
 use axum::extract::{Query, State};
 use chrono::{DateTime, Utc};
@@ -23,8 +24,10 @@ use crate::presence::invalid_friends;
 use crate::state::Shared;
 use crate::time::iso;
 
-/// Sixty tables, three stars each. Mirrors Campaign.swift.
-pub const STAGES: i64 = 60;
+/// A hundred and twenty tables, three stars each: Piemonte in, the second road after Roma, the
+/// third after Lombardia and La Superba at the end. Mirrors Campaign.swift.
+pub const STAGES: i64 = 120;
+pub const MAX_STARS: i64 = STAGES * 3;
 /// Faces sent per table; the map shows these and a count of the rest.
 pub const FACES_PER_STAGE: usize = 3;
 pub const BOARD_SIZE: i64 = 50;
@@ -32,17 +35,19 @@ pub const BOARD_SIZE: i64 = 50;
 pub const OLD_STAGES: i64 = 30;
 /// Tables on the road from 012 to 015.
 pub const PIEMONTE_STAGES: i64 = 36;
+/// Tables on the road from 015 to 016: the second road in, the third not yet.
+pub const SECOND_ROAD_STAGES: i64 = 60;
+/// Tables on the road from 016 to 017: the third road in, La Superba not yet.
+pub const THIRD_ROAD_STAGES: i64 = 114;
 /// Liguria's tables, numbered alike on every road; Piemonte's six follow them.
 const LIGURIA: i64 = 6;
 const PIEMONTE: i64 = 6;
 
-/// Which road a request counts in: sixty or thirty-six when the app says so, else thirty.
+/// Which road a request counts in: a hundred and twenty, 114, sixty or thirty-six when the app
+/// says so, else thirty.
 pub fn road_of(value: Option<f64>) -> i64 {
-    match value {
-        Some(road) if road == STAGES as f64 => STAGES,
-        Some(road) if road == PIEMONTE_STAGES as f64 => PIEMONTE_STAGES,
-        _ => OLD_STAGES,
-    }
+    let roads = [STAGES, THIRD_ROAD_STAGES, SECOND_ROAD_STAGES, PIEMONTE_STAGES];
+    value.and_then(|road| roads.into_iter().find(|&known| road == known as f64)).unwrap_or(OLD_STAGES)
 }
 
 /// A table on a reader's road, as the board numbers it. Only the old thirty leave Piemonte out.
@@ -51,7 +56,8 @@ pub fn from_road(stage: i64, road: i64) -> i64 {
 }
 
 /// A table on the board, as a shorter road numbers it: Piemonte reads as Napoli's first on the
-/// old thirty, and a table past the end of a road as its last.
+/// old thirty, and a table past the end of a road as its last, so La Superba is the 114th
+/// table to a reader on 114, and the third road the sixtieth to one on sixty.
 pub fn to_road(stage: i64, road: i64) -> i64 {
     let counted = if road != OLD_STAGES || stage <= LIGURIA { stage } else { (stage - PIEMONTE).max(LIGURIA + 1) };
     counted.min(road)
@@ -88,7 +94,7 @@ pub fn invalid_progress(body: &Value) -> Option<&'static str> {
     (!looks).then_some("bad look")
 }
 
-/// The fields kept from a post that passed `invalid_progress`, its table on the sixty road.
+/// The fields kept from a post that passed `invalid_progress`, its table on the whole road.
 pub struct Progress {
     pub stage: i64,
     pub stars: i64,
@@ -365,7 +371,7 @@ fn faces(rows: &[FaceRow], stage: i64, friend: bool) -> impl Iterator<Item = Fac
 }
 
 /// Tables numbered for the reader's road: Piemonte's six fold into one on the old thirty, and
-/// the second road into a shorter road's last table.
+/// every table past a shorter road's end into its last.
 pub fn stages_for_road(stages: Vec<StageFaces>, road: i64) -> Vec<StageFaces> {
     if road == STAGES {
         return stages;

@@ -1,5 +1,5 @@
 {
- "recorded": "2026-11-03T18:15:47.250Z",
+ "recorded": "2026-11-04T06:41:37.381Z",
  "steps": [
   {
    "name": "health",
@@ -3730,6 +3730,71 @@
    }
   },
   {
+   "name": "campaign: elena on the third road",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 114,
+    "stage": 90,
+    "stars": 250,
+    "mark": "medalGold",
+    "identity": {
+     "$identity": "G:elena"
+    }
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "played": 5,
+    "rank": 1,
+    "percentile": 100
+   }
+  },
+  {
+   "name": "campaign: fabio at the third road's end",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 114,
+    "stage": 114,
+    "stars": 300,
+    "identity": {
+     "$identity": "G:fabio"
+    }
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "played": 6,
+    "rank": 1,
+    "percentile": 100
+   }
+  },
+  {
+   "name": "campaign: gina at the road's end",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 120,
+    "stage": 120,
+    "stars": 360,
+    "mark": "crown",
+    "identity": {
+     "$identity": "G:gina"
+    }
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "played": 7,
+    "rank": 1,
+    "percentile": 100
+   }
+  },
+  {
    "name": "campaign: the board in thirty",
    "path": "/v1/campaign/board?player=G:anna",
    "method": "GET",
@@ -3738,6 +3803,33 @@
    "cacheControl": null,
    "json": {
     "top": [
+     {
+      "id": "G:gina",
+      "name": "gina",
+      "stage": 30,
+      "stars": 360,
+      "mark": "crown",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 30,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 30,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
      {
       "id": "G:carla",
       "name": "carla",
@@ -3776,9 +3868,9 @@
      }
     ],
     "you": {
-     "played": 4,
-     "rank": 2,
-     "percentile": 67
+     "played": 7,
+     "rank": 5,
+     "percentile": 33
     }
    }
   },
@@ -3791,6 +3883,33 @@
    "cacheControl": null,
    "json": {
     "top": [
+     {
+      "id": "G:gina",
+      "name": "gina",
+      "stage": 36,
+      "stars": 360,
+      "mark": "crown",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 36,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 36,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
      {
       "id": "G:carla",
       "name": "carla",
@@ -3829,9 +3948,9 @@
      }
     ],
     "you": {
-     "played": 4,
-     "rank": 3,
-     "percentile": 33
+     "played": 7,
+     "rank": 6,
+     "percentile": 17
     }
    }
   },
@@ -3844,6 +3963,33 @@
    "cacheControl": null,
    "json": {
     "top": [
+     {
+      "id": "G:gina",
+      "name": "gina",
+      "stage": 60,
+      "stars": 360,
+      "mark": "crown",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 60,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 60,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
      {
       "id": "G:carla",
       "name": "carla",
@@ -3882,6 +4028,166 @@
      }
     ],
     "you": null
+   }
+  },
+  {
+   "name": "campaign: the board in 114",
+   "path": "/v1/campaign/board?player=G:elena&road=114",
+   "method": "GET",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "top": [
+     {
+      "id": "G:gina",
+      "name": "gina",
+      "stage": 114,
+      "stars": 360,
+      "mark": "crown",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 114,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 90,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:carla",
+      "name": "carla",
+      "stage": 45,
+      "stars": 120,
+      "mark": "crown",
+      "livery": "iride",
+      "cornice": "onde"
+     },
+     {
+      "id": "G:anna",
+      "name": "anna",
+      "stage": 9,
+      "stars": 20,
+      "mark": "sail",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:bruno",
+      "name": "bruno",
+      "stage": 13,
+      "stars": 18,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:dario",
+      "name": "dario",
+      "stage": 13,
+      "stars": 18,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     }
+    ],
+    "you": {
+     "played": 7,
+     "rank": 3,
+     "percentile": 67
+    }
+   }
+  },
+  {
+   "name": "campaign: the board in 120",
+   "path": "/v1/campaign/board?player=G:gina&road=120",
+   "method": "GET",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "top": [
+     {
+      "id": "G:gina",
+      "name": "gina",
+      "stage": 120,
+      "stars": 360,
+      "mark": "crown",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 114,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 90,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:carla",
+      "name": "carla",
+      "stage": 45,
+      "stars": 120,
+      "mark": "crown",
+      "livery": "iride",
+      "cornice": "onde"
+     },
+     {
+      "id": "G:anna",
+      "name": "anna",
+      "stage": 9,
+      "stars": 20,
+      "mark": "sail",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:bruno",
+      "name": "bruno",
+      "stage": 13,
+      "stars": 18,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:dario",
+      "name": "dario",
+      "stage": 13,
+      "stars": 18,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     }
+    ],
+    "you": {
+     "played": 7,
+     "rank": 1,
+     "percentile": 100
+    }
    }
   },
   {
@@ -4009,8 +4315,290 @@
         "friend": true
        }
       ]
+     },
+     {
+      "stage": 60,
+      "count": 3,
+      "faces": [
+       {
+        "id": "G:elena",
+        "name": "elena",
+        "mark": "medalGold",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       },
+       {
+        "id": "G:fabio",
+        "name": "fabio",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       },
+       {
+        "id": "G:gina",
+        "name": "gina",
+        "mark": "crown",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
      }
     ]
+   }
+  },
+  {
+   "name": "campaign: faces in 114",
+   "path": "/v1/campaign/stages",
+   "body": {
+    "player": "G:dario",
+    "friends": [
+     "G:fabio"
+    ],
+    "road": 114
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "stages": [
+     {
+      "stage": 9,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:anna",
+        "name": "anna",
+        "mark": "sail",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 13,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:bruno",
+        "name": "bruno",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 45,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:carla",
+        "name": "carla",
+        "mark": "crown",
+        "livery": "iride",
+        "cornice": "onde",
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 90,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:elena",
+        "name": "elena",
+        "mark": "medalGold",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 114,
+      "count": 2,
+      "faces": [
+       {
+        "id": "G:fabio",
+        "name": "fabio",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
+        "friend": true
+       },
+       {
+        "id": "G:gina",
+        "name": "gina",
+        "mark": "crown",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "campaign: faces in 120",
+   "path": "/v1/campaign/stages",
+   "body": {
+    "player": "G:dario",
+    "friends": [
+     "G:gina"
+    ],
+    "road": 120
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "stages": [
+     {
+      "stage": 9,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:anna",
+        "name": "anna",
+        "mark": "sail",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 13,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:bruno",
+        "name": "bruno",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 45,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:carla",
+        "name": "carla",
+        "mark": "crown",
+        "livery": "iride",
+        "cornice": "onde",
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 90,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:elena",
+        "name": "elena",
+        "mark": "medalGold",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 114,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:fabio",
+        "name": "fabio",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       }
+      ]
+     },
+     {
+      "stage": 120,
+      "count": 1,
+      "faces": [
+       {
+        "id": "G:gina",
+        "name": "gina",
+        "mark": "crown",
+        "livery": null,
+        "cornice": null,
+        "friend": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "campaign: friends in thirty-six",
+   "path": "/v1/campaign/board/friends",
+   "body": {
+    "player": "G:anna",
+    "friends": [
+     "G:elena",
+     "G:fabio"
+    ],
+    "road": 36
+   },
+   "method": "POST",
+   "status": 200,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "top": [
+     {
+      "id": "G:fabio",
+      "name": "fabio",
+      "stage": 36,
+      "stars": 300,
+      "mark": null,
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:elena",
+      "name": "elena",
+      "stage": 36,
+      "stars": 250,
+      "mark": "medalGold",
+      "livery": null,
+      "cornice": null
+     },
+     {
+      "id": "G:anna",
+      "name": "anna",
+      "stage": 9,
+      "stars": 20,
+      "mark": "sail",
+      "livery": null,
+      "cornice": null
+     }
+    ],
+    "you": {
+     "played": 3,
+     "rank": 3,
+     "percentile": null
+    }
    }
   },
   {
@@ -4055,7 +4643,7 @@
      },
      {
       "stage": 30,
-      "count": 1,
+      "count": 4,
       "faces": [
        {
         "id": "G:carla",
@@ -4063,6 +4651,22 @@
         "mark": "crown",
         "livery": "iride",
         "cornice": "onde",
+        "friend": false
+       },
+       {
+        "id": "G:elena",
+        "name": "elena",
+        "mark": "medalGold",
+        "livery": null,
+        "cornice": null,
+        "friend": false
+       },
+       {
+        "id": "G:fabio",
+        "name": "fabio",
+        "mark": null,
+        "livery": null,
+        "cornice": null,
         "friend": false
        }
       ]
@@ -4078,6 +4682,63 @@
     "stars": 0,
     "identity": {
      "$identity": "G:anna"
+    }
+   },
+   "method": "POST",
+   "status": 400,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "error": "bad stage"
+   }
+  },
+  {
+   "name": "campaign: past sixty on the second road",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 60,
+    "stage": 61,
+    "stars": 0,
+    "identity": {
+     "$identity": "G:dario"
+    }
+   },
+   "method": "POST",
+   "status": 400,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "error": "bad stage"
+   }
+  },
+  {
+   "name": "campaign: past the third road's end",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 114,
+    "stage": 115,
+    "stars": 0,
+    "identity": {
+     "$identity": "G:elena"
+    }
+   },
+   "method": "POST",
+   "status": 400,
+   "contentType": "application/json",
+   "cacheControl": null,
+   "json": {
+    "error": "bad stage"
+   }
+  },
+  {
+   "name": "campaign: past the road's end",
+   "path": "/v1/campaign",
+   "body": {
+    "road": 120,
+    "stage": 121,
+    "stars": 0,
+    "identity": {
+     "$identity": "G:gina"
     }
    },
    "method": "POST",

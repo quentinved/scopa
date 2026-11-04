@@ -6,6 +6,21 @@
       "version": "1.5.1",
       "notes": [
         {
+          "art": "journey",
+          "title": "Sixty more tables",
+          "body": "The campaign runs on past Lombardia through ten more regions, up to Monte Bianco and then home to Genova for its own game, Cirulla. Every region ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some are easy, and a few are just silly."
+        },
+        {
+          "art": "lives",
+          "title": "Five lives",
+          "body": "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video keeps the one you just lost. Out of lives? Fill them up for a few denari, or play a quick game while they come back."
+        },
+        {
+          "art": "boosters",
+          "title": "Three boosters",
+          "body": "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each, and more cost a few denari."
+        },
+        {
           "art": "medals",
           "title": "Campioni, in plain sight",
           "body": "The Gran Maestro tab of the season's ladder now opens on the Campioni: the top ten with 300 points or more wear the laurel and take 500 more denari when the season ends. Until a place reaches 300, it shows how many points are still to go."

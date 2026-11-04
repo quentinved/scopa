@@ -1,4 +1,4 @@
-//! The Worker's 116 tests (`Server/test/*.test.ts`), ported one file to one module and one
+//! The Worker's 122 tests (`Server/test/*.test.ts`), ported one file to one module and one
 //! test to one test, against the real router and a fresh SQLite per test.
 
 #[path = "../common/mod.rs"]

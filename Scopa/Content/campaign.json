@@ -167,6 +167,177 @@
         { "id": "scala", "place": "La Scala", "opponent": "Camille", "difficulty": 5, "target": 7, "house": ["reBello", "napola"], "openHands": true },
         { "id": "duomo", "place": "Duomo di Milano", "opponent": "Hugo", "difficulty": 5, "target": 5, "rivals": [{ "opponent": "Laurence", "difficulty": 4 }, { "opponent": "Loïc", "difficulty": 5 }] }
       ]
+    },
+    {
+      "id": "emilia",
+      "title": "Emilia-Romagna",
+      "note": "The third road: no new rule or mode, everything mixed, and every region ends at a boss of its own who is not Hugo. Here, a long game against a grandmother. Its prize is Piacenza's colours.",
+      "tagline": "Tortellini, porticoes and fast red cars",
+      "starsToOpen": 120,
+      "pack": "velluto",
+      "prize": { "skin": "piacentina" },
+      "stages": [
+        { "id": "bologna", "place": "Bologna", "opponent": "Arthur", "difficulty": 4, "target": 6, "seating": "four" },
+        { "id": "maranello", "place": "Maranello", "opponent": "Alexis", "difficulty": 4, "target": 6, "clock": "brisk", "line": "Ferrari's home town. Every turn is a pit stop." },
+        { "id": "parma", "place": "Parma", "opponent": "Laurence", "difficulty": 5, "target": 6, "primiera": "classic" },
+        { "id": "rimini", "place": "Rimini", "opponent": "Lucas", "difficulty": 4, "target": 1, "seating": "three", "house": ["napola"], "line": "One round, then everybody back to the beach." },
+        { "id": "ravenna", "place": "Ravenna", "opponent": "Loïc", "difficulty": 4, "target": 6, "openHands": true, "line": "Ravenna's mosaics hide nothing. Neither does this table." },
+        { "id": "duetorri", "place": "Due Torri", "opponent": "Nonna Pina", "difficulty": 5, "target": 8, "primiera": "classic", "line": "Nonna Pina has rolled pasta since 1951. She has all afternoon." }
+      ]
+    },
+    {
+      "id": "umbria",
+      "title": "Umbria",
+      "note": "A rest at Assisi, the easy bot among friends, before the friar who plays face up. Its prize is the vineyard felt.",
+      "tagline": "The green heart, and truffles under it",
+      "starsToOpen": 132,
+      "pack": "velluto",
+      "prize": { "felt": "vigna" },
+      "stages": [
+        { "id": "perugia", "place": "Perugia", "opponent": "Camille", "difficulty": 4, "target": 6, "line": "Perugia wraps a love note round every chocolate. Its cards come without one." },
+        { "id": "assisi", "place": "Assisi", "opponent": "Timothée", "difficulty": 2, "target": 6, "seating": "four", "clock": "relaxed", "line": "St Francis preached to the birds. These three only listen to their cards." },
+        { "id": "gubbio", "place": "Gubbio", "opponent": "Arthur", "difficulty": 4, "target": 6, "clock": "brisk", "line": "Gubbio races giant candles up a mountain. Keep up." },
+        { "id": "orvieto", "place": "Orvieto", "opponent": "Lucas", "difficulty": 5, "target": 7, "seating": "teams", "house": ["scopone"] },
+        { "id": "norcia", "place": "Norcia", "opponent": "Loïc", "difficulty": 4, "target": 7, "deficit": 2 },
+        { "id": "carceri", "place": "Eremo delle Carceri", "opponent": "Fra Leone", "difficulty": 5, "target": 7, "openHands": true, "line": "Fra Leone has nothing to hide and nothing to lose. You have both." }
+      ]
+    },
+    {
+      "id": "abruzzo",
+      "title": "Abruzzo",
+      "note": "Bomba is a real village. The boss is a shepherd who sends his two dogs first: a torneo, the hard bot only at the end. Its prize is the hemmed field.",
+      "tagline": "Bears, sheep and the sea in sight of the snow",
+      "starsToOpen": 144,
+      "pack": "reliquia",
+      "prize": { "tapis": "bordo" },
+      "stages": [
+        { "id": "pescara", "place": "Pescara", "opponent": "Laurence", "difficulty": 4, "target": 6, "seating": "three" },
+        { "id": "sulmona", "place": "Sulmona", "opponent": "Camille", "difficulty": 3, "target": 6, "house": ["reBello"], "line": "Sulmona sugars the almonds for half of Italy's weddings. A sweet table." },
+        { "id": "bomba", "place": "Bomba", "opponent": "Alexis", "difficulty": 4, "target": 1, "house": ["napola", "reBello"], "line": "A real village with a real name. One round, then it goes off." },
+        { "id": "trabocchi", "place": "Costa dei Trabocchi", "opponent": "Timothée", "difficulty": 4, "target": 6, "openHands": true, "line": "The trabocchi fish from stilts and see everything coming. So will you." },
+        { "id": "scanno", "place": "Scanno", "opponent": "Arthur", "difficulty": 5, "target": 6, "seating": "four", "clock": "relaxed" },
+        { "id": "gransasso", "place": "Gran Sasso", "opponent": "Zio Peppino", "difficulty": 5, "target": 5, "rivals": [{"opponent": "Lampo", "difficulty": 3}, {"opponent": "Tuono", "difficulty": 4}], "line": "Zio Peppino sends his two dogs first. Get past them and he sits down himself." }
+      ]
+    },
+    {
+      "id": "molise",
+      "title": "Molise",
+      "note": "Il Molise non esiste: the joke Italians make about it, and the one this region plays on, down to its boss, Nessuno. Its prize is the dice mark.",
+      "tagline": "A region some say isn't there",
+      "starsToOpen": 156,
+      "pack": "velluto",
+      "prize": { "mark": "dice" },
+      "stages": [
+        { "id": "campobasso", "place": "Campobasso", "opponent": "Lucas", "difficulty": 4, "target": 6, "line": "Molise does not exist, people say. Then who dealt these cards?" },
+        { "id": "termoli", "place": "Termoli", "opponent": "Camille", "difficulty": 4, "target": 6, "seating": "teams" },
+        { "id": "agnone", "place": "Agnone", "opponent": "Loïc", "difficulty": 4, "target": 1, "seating": "three", "line": "Agnone has cast church bells for a thousand years. One round, then the bell goes." },
+        { "id": "capracotta", "place": "Capracotta", "opponent": "Arthur", "difficulty": 5, "target": 7, "line": "Capracotta once had two and a half metres of snow in a day. Nobody is leaving early." },
+        { "id": "isernia", "place": "Isernia", "opponent": "Alexis", "difficulty": 4, "target": 6, "deficit": 2, "line": "People have lived at Isernia for half a million years. They have a head start." },
+        { "id": "pietrabbondante", "place": "Pietrabbondante", "opponent": "Nessuno", "difficulty": 5, "target": 7, "primiera": "classic", "house": ["napola"], "line": "Nobody has ever beaten Nessuno. Be somebody." }
+      ]
+    },
+    {
+      "id": "basilicata",
+      "title": "Basilicata",
+      "note": "A ghost at Craco, the easier bot face up, and an aunt at Matera who starts two points up. Its prize is the stone felt, for the Sassi.",
+      "tagline": "Cave towns, drying chillies and quiet hills",
+      "starsToOpen": 168,
+      "pack": "reliquia",
+      "prize": { "felt": "pietra" },
+      "stages": [
+        { "id": "potenza", "place": "Potenza", "opponent": "Timothée", "difficulty": 5, "target": 6, "line": "Potenza means power. Show some." },
+        { "id": "metaponto", "place": "Metaponto", "opponent": "Laurence", "difficulty": 4, "target": 7, "primiera": "classic", "line": "Pythagoras taught here. Count your primiera twice." },
+        { "id": "maratea", "place": "Maratea", "opponent": "Camille", "difficulty": 4, "target": 6, "seating": "four", "house": ["reBello"] },
+        { "id": "craco", "place": "Craco", "opponent": "Il Fantasma", "difficulty": 3, "target": 6, "openHands": true, "line": "Nobody has lived in Craco since 1963. Tonight's opponent is see-through." },
+        { "id": "aliano", "place": "Aliano", "opponent": "Lucas", "difficulty": 5, "target": 1, "house": ["assoPigliaTutto"] },
+        { "id": "matera", "place": "Sassi di Matera", "opponent": "Zia Rosetta", "difficulty": 5, "target": 7, "deficit": 2, "line": "Zia Rosetta has never given anyone a head start. She takes one." }
+      ]
+    },
+    {
+      "id": "calabria",
+      "title": "Calabria",
+      "note": "Hot: a quick clock at Pizzo, Scylla in one round, and a boss called Peperoncino with two house rules at once. Its prize is Naples' colours, the deck the south plays with.",
+      "tagline": "Chilli, bergamot and the toe of the boot",
+      "starsToOpen": 180,
+      "pack": "reliquia",
+      "prize": { "skin": "napoletana" },
+      "stages": [
+        { "id": "reggio", "place": "Reggio Calabria", "opponent": "Arthur", "difficulty": 4, "target": 6, "seating": "teams", "line": "Two bronze warriors guard the museum. Two more guard this table." },
+        { "id": "tropea", "place": "Tropea", "opponent": "Laurence", "difficulty": 4, "target": 6, "line": "Tropea's red onions make grown men cry. So can this table." },
+        { "id": "pizzo", "place": "Pizzo", "opponent": "Alexis", "difficulty": 4, "target": 6, "clock": "brisk", "line": "Pizzo invented the tartufo ice cream. Win before it melts." },
+        { "id": "scilla", "place": "Scilla", "opponent": "Loïc", "difficulty": 5, "target": 1, "house": ["napola"], "line": "A monster on one side, a whirlpool on the other, and one round between them." },
+        { "id": "aspromonte", "place": "Aspromonte", "opponent": "Camille", "difficulty": 4, "target": 7, "seating": "three", "primiera": "classic" },
+        { "id": "diamante", "place": "Diamante", "opponent": "Peperoncino", "difficulty": 5, "target": 7, "house": ["assoPigliaTutto", "napola"], "line": "They call him Peperoncino. You will find out why." }
+      ]
+    },
+    {
+      "id": "friuli",
+      "title": "Friuli",
+      "note": "Trieste's coffee, the devil's bridge and the Bora itself for a boss: an ace that takes everything, on a quick clock. Its prize is the ribbon.",
+      "tagline": "Coffee by the sea, and a wind with a name",
+      "starsToOpen": 192,
+      "pack": "reliquia",
+      "prize": { "cornice": "nastro" },
+      "stages": [
+        { "id": "trieste", "place": "Trieste", "opponent": "Timothée", "difficulty": 4, "target": 6, "seating": "four", "line": "Trieste drinks twice the coffee of the rest of Italy. Everybody here is wide awake." },
+        { "id": "udine", "place": "Udine", "opponent": "Lucas", "difficulty": 5, "target": 6, "primiera": "classic" },
+        { "id": "cividale", "place": "Cividale del Friuli", "opponent": "Laurence", "difficulty": 4, "target": 6, "deficit": 2, "line": "The devil built Cividale's bridge for the first soul across. Here he settles for two points." },
+        { "id": "grado", "place": "Grado", "opponent": "Camille", "difficulty": 4, "target": 1, "seating": "three", "openHands": true },
+        { "id": "aquileia", "place": "Aquileia", "opponent": "Alexis", "difficulty": 5, "target": 7, "seating": "teams", "house": ["scopone"] },
+        { "id": "moloaudace", "place": "Molo Audace", "opponent": "La Bora", "difficulty": 5, "target": 7, "clock": "brisk", "house": ["assoPigliaTutto"], "line": "The Bora gusts at 150 km an hour and sweeps the whole table. Hold on to your cards." }
+      ]
+    },
+    {
+      "id": "dolomiti",
+      "title": "Dolomiti",
+      "note": "Ötzi for a breather, a Yeti face up, and three brothers at the Tre Cime: a torneo whose last two are the hard bot. Its prize is the parchment colours.",
+      "tagline": "Pale peaks that turn pink at dusk",
+      "starsToOpen": 204,
+      "pack": "reliquia",
+      "prize": { "skin": "pergamena" },
+      "stages": [
+        { "id": "cortina", "place": "Cortina d'Ampezzo", "opponent": "Camille", "difficulty": 5, "target": 6 },
+        { "id": "bolzano", "place": "Bolzano", "opponent": "Ötzi", "difficulty": 2, "target": 6, "line": "Ötzi spent 5,300 years in the ice. He is a little rusty." },
+        { "id": "ortisei", "place": "Ortisei", "opponent": "Arthur", "difficulty": 4, "target": 7, "seating": "four", "house": ["reBello"] },
+        { "id": "marmolada", "place": "Marmolada", "opponent": "Lo Yeti", "difficulty": 4, "target": 6, "openHands": true, "line": "Nobody has ever seen the Yeti. Tonight you see his whole hand." },
+        { "id": "braies", "place": "Lago di Braies", "opponent": "Lucas", "difficulty": 5, "target": 1, "seating": "three", "house": ["assoPigliaTutto"] },
+        { "id": "trecime", "place": "Tre Cime di Lavaredo", "opponent": "Sepp", "difficulty": 5, "target": 5, "rivals": [{"opponent": "Hans", "difficulty": 4}, {"opponent": "Franz", "difficulty": 5}], "line": "Three peaks, three brothers, three games. Sepp is the tall one." }
+      ]
+    },
+    {
+      "id": "aosta",
+      "title": "Valle d'Aosta",
+      "note": "The top of Italy, and the third road's end. The last table is a torneo of two bosses met on the way and then Hugo, who has dealt every table since Genova. Its prize is the night colours.",
+      "tagline": "Castles in every valley, and the top of Italy",
+      "starsToOpen": 216,
+      "pack": "reliquia",
+      "prize": { "skin": "notturna" },
+      "stages": [
+        { "id": "augusta", "place": "Aosta", "opponent": "Loïc", "difficulty": 5, "target": 7, "seating": "teams" },
+        { "id": "fenis", "place": "Castello di Fénis", "opponent": "Laurence", "difficulty": 5, "target": 7, "primiera": "classic", "house": ["napola"] },
+        { "id": "granparadiso", "place": "Gran Paradiso", "opponent": "Lo Stambecco", "difficulty": 4, "target": 6, "clock": "brisk", "line": "The ibex runs straight up a dam wall. It does not stop to think, and neither can you." },
+        { "id": "cervino", "place": "Cervino", "opponent": "Timothée", "difficulty": 5, "target": 1, "openHands": true, "house": ["reBello"] },
+        { "id": "courmayeur", "place": "Courmayeur", "opponent": "Alexis", "difficulty": 4, "target": 7, "deficit": 2 },
+        { "id": "montebianco", "place": "Monte Bianco", "opponent": "Hugo", "difficulty": 5, "target": 5, "house": ["reBello"], "rivals": [{"opponent": "Nonna Pina", "difficulty": 4}, {"opponent": "La Bora", "difficulty": 5}], "line": "Hugo has dealt every table since Genova. This one he plays." }
+      ]
+    },
+    {
+      "id": "superba",
+      "title": "La Superba",
+      "note": "Back to Genova, where the road began, for the city's own game: Cirulla at every table, heads-up or in teams as it is played, to 31 (a comeback is six points, one game in three between level bots), then the last to Genova's own 51, against Hugo, home at last. Its prize is the night felt, for the harbour after closing.",
+      "tagline": "Focaccia, alleys and its own game",
+      "rule": "cirulla",
+      "starsToOpen": 228,
+      "pack": "reliquia",
+      "prize": { "felt": "notte" },
+      "stages": [
+        { "id": "boccadasse", "place": "Boccadasse", "opponent": "Baciccia", "difficulty": 2, "target": 31, "house": ["cirulla"], "line": "Baciccia has mended nets on this beach since 1958. He'll go easy on the fifteens." },
+        { "id": "padellone", "place": "Camogli", "opponent": "Lucas", "difficulty": 4, "target": 31, "seating": "teams", "house": ["cirulla"], "line": "Camogli fries its fish in a pan four metres across. Plenty of room for four." },
+        { "id": "piazzetta", "place": "Portofino", "opponent": "La Contessa", "difficulty": 4, "target": 31, "house": ["cirulla", "reBello"], "openHands": true, "line": "La Contessa has nothing to hide: not the yacht, not the pearls, not her hand." },
+        { "id": "silenzio", "place": "Sestri Levante", "opponent": "Alexis", "difficulty": 5, "target": 1, "house": ["cirulla"], "line": "Sestri has a Bay of Fables and a Bay of Silence. One round, and not a word." },
+        { "id": "doria", "place": "Vernazza", "opponent": "Mugugno", "difficulty": 4, "target": 31, "deficit": 6, "house": ["cirulla"], "line": "Mugugno starts six points up, and still finds something to grumble about." },
+        { "id": "lanterna", "place": "Genova", "opponent": "Hugo", "difficulty": 5, "target": 51, "house": ["cirulla"], "line": "Back where Hugo dealt your first card. At home he plays to 51, like any Genoese." }
+      ]
     }
   ]
 }

@@ -3,8 +3,8 @@ import ScopaCore
 import ScopaRewards
 
 /// The card a tapped table opens at the foot of the map: who is sitting there, how hard
-/// they play, what the table is, what each star asks, and what winning it pays. At a torneo,
-/// who is sitting there is whoever the run has reached.
+/// they play, a word about the place when the road has one, what the table is, what each star
+/// asks, and what winning it pays. At a torneo, who is sitting there is whoever the run has reached.
 struct CampaignStageCard: View {
     let stage: CampaignStage
     let stars: Int
@@ -23,6 +23,12 @@ struct CampaignStageCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             header
+            if let line = stage.line {
+                Text(line)
+                    .font(.system(size: 13).italic())
+                    .foregroundStyle(Palette.onTableSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             facts
             houseRules
             goals

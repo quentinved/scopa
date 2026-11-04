@@ -22,6 +22,12 @@ import ScopaCore
 /// 2` first for its last). `-houseLesson rimonta,torneo` opens the modes' lesson pages, and
 /// takes house rules and modes mixed.
 ///
+/// The third road. `-campaignStage 61` opens Emilia-Romagna (the stars planted are enough for
+/// every gate), `-campaignCard 104` shows a table with a line (Ötzi's), `-campaignReturn 66` a
+/// boss's prize card (a skin), `-campaignReturn 72` a felt's, `-campaignReturn 114` the third
+/// road's end. La Superba: `-campaignStage 115` opens it, its first table teaching Cirulla, and
+/// `-campaignReturn 120` is the road's end.
+///
 /// Lives (`DebugLaunch+Lives`). `-lives 2` leaves two, the next twelve and a half minutes off,
 /// in memory only; `-lives 0` with `-campaignCard 7` shows a table's card out of lives. Out of
 /// Liguria, since its tables never ask for one. `-livesSheet` opens the lives sheet over the

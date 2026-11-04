@@ -43,6 +43,18 @@ struct RegionEngraving: Shape {
         case .puglia: Engraving.trulli(rect) + Engraving.olive(rect) + Engraving.waves(rect, from: 0.8)
         case .sardegna: Engraving.nuraghe(rect) + Engraving.boulders(rect) + Engraving.waves(rect, from: 0.66)
         case .lombardia: Engraving.spires(rect) + Engraving.galleria(rect) + Engraving.river(rect, at: 0.86)
+        case .emilia: Engraving.towers(rect) + Engraving.portico(rect) + Engraving.river(rect, at: 0.88)
+        case .umbria: Engraving.hillTown(rect) + Engraving.trasimeno(rect) + Engraving.swells(rect)
+        case .abruzzo: Engraving.granSasso(rect) + Engraving.flock(rect) + Engraving.trabocco(rect)
+            + Engraving.waves(rect, from: 0.72)
+        case .molise: Engraving.maybeHills(rect) + Engraving.signpost(rect) + Engraving.footpath(rect) + Engraving.wonder(rect)
+        case .basilicata: Engraving.sassi(rect) + Engraving.gravina(rect)
+        case .calabria: Engraving.peppers(rect) + Engraving.tropea(rect) + Engraving.waves(rect, from: 0.66)
+        case .friuli: Engraving.bora(rect) + Engraving.miramare(rect) + Engraving.waves(rect, from: 0.66)
+        case .dolomiti: Engraving.treCime(rect) + Engraving.baita(rect) + Engraving.firs(rect)
+        case .aosta: Engraving.cervino(rect) + Engraving.cableCar(rect) + Engraving.fenis(rect)
+        case .superba: Engraving.boccadasse(rect) + Engraving.gozzo(rect) + Engraving.lanterna(rect)
+            + Engraving.waves(rect, from: 0.7)
         }
     }
 }
@@ -56,7 +68,8 @@ private extension Path {
 }
 
 /// The plates' drawings, each a pure function of the rect it is laid in. The second road's
-/// are in `CampaignArtSecondRoad.swift`.
+/// are in `CampaignArtSecondRoad.swift`, the third's in `CampaignArtThirdRoad.swift` and La
+/// Superba's in `CampaignArtSuperba.swift`.
 enum Engraving {
     /// Rows of gentle swell, the sea every region but Rome looks out on.
     static func waves(_ rect: CGRect, from start: CGFloat) -> Path {
