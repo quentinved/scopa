@@ -59,6 +59,7 @@ struct PackPreview: View {
                     .font(.system(size: 17))
                     .foregroundStyle(Palette.goldLight)
                 Spacer()
+                PurseChip(purse: purse)
             }
         }
         .padding(.horizontal, 16)

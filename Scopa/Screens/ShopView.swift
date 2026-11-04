@@ -48,6 +48,8 @@ struct ShopContent: View {
     @State private var showsPatron = false
     /// The no-ads purchase, for everyone else.
     @State private var showsAdFree = false
+    /// The purse at the top has gone up under the bars, so the bar shows the balance instead.
+    @State private var purseIsUnderBar = false
 
     /// Owns the no-ads purchase, so the shop is dressed for a patron. See `patronDress`.
     private var isPatron: Bool { ads.pass.isOwned }
@@ -83,6 +85,7 @@ struct ShopContent: View {
         }
         .navigationTitle("Shop")
         .navigationBarTitleDisplayMode(.inline)
+        .purseInBar(purse, shows: purseIsUnderBar)
     }
 
     /// Buy it, or wear it for a game for a video first. A purse too light for it only gets
@@ -137,29 +140,11 @@ struct ShopContent: View {
 
     private var shelves: some View {
         ScrollView {
-            // Lazy, so only the sections near the screen are built and kept up to date:
-            // every frame of a scroll used to walk all five screens of the page.
-            LazyVStack(alignment: .leading, spacing: 30) {
+            VStack(alignment: .leading, spacing: 30) {
+                // Outside the lazy stack, which would put it away before it could say it had
+                // gone under the bars, and the bar would never take the balance over.
                 balance
-                // Packs handed over rather than bought, torn here where they are sold.
-                ShopWaitingPacks(book: store.albumBook, purse: purse, till: till)
-                // Next to the balance it tops up, above the fold: further down, players
-                // did not know it was there.
-                watchForDenari
-                // Above the fold too, ahead of what costs real money: under those it went unseen.
-                BoostShopRow(purse: purse)
-                DenariShopRow(purse: purse)
-                AdFreeShopRow(ads: ads, showOffer: { showsAdFree = true }, showPatron: { showsPatron = true })
-                hero
-                ShopGuide(isOpen: $guideOpen).id("guide")
-                packs.passesUnderShopBar(.packs, into: $passed)
-                ShopDeck(store: store, purse: purse, counter: counter).passesUnderShopBar(.cards, into: $passed)
-                ShopTable(store: store, purse: purse, counter: counter).passesUnderShopBar(.table, into: $passed)
-                ShopSongs(purse: purse, counter: counter).passesUnderShopBar(.songs, into: $passed)
-                ShopSeat(store: store, purse: purse, counter: counter).passesUnderShopBar(.you, into: $passed)
-                ShopSweeps(store: store, purse: purse, counter: counter).passesUnderShopBar(.sweeps, into: $passed)
-                earning
-                PromoCodeRow(purse: purse, book: store.albumBook)
+                shelvesBelowBalance
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
@@ -168,6 +153,32 @@ struct ShopContent: View {
         .scrollsToDebugShelf()
         .toursShopForDebugging()
         .softScrollEdge(.top)
+    }
+
+    private var shelvesBelowBalance: some View {
+        // Lazy, so only the sections near the screen are built and kept up to date:
+        // every frame of a scroll used to walk all five screens of the page.
+        LazyVStack(alignment: .leading, spacing: 30) {
+            // Packs handed over rather than bought, torn here where they are sold.
+            ShopWaitingPacks(book: store.albumBook, purse: purse, till: till)
+            // Next to the balance it tops up, above the fold: further down, players
+            // did not know it was there.
+            watchForDenari
+            // Above the fold too, ahead of what costs real money: under those it went unseen.
+            BoostShopRow(purse: purse)
+            DenariShopRow(purse: purse)
+            AdFreeShopRow(ads: ads, showOffer: { showsAdFree = true }, showPatron: { showsPatron = true })
+            hero
+            ShopGuide(isOpen: $guideOpen).id("guide")
+            packs.passesUnderShopBar(.packs, into: $passed)
+            ShopDeck(store: store, purse: purse, counter: counter).passesUnderShopBar(.cards, into: $passed)
+            ShopTable(store: store, purse: purse, counter: counter).passesUnderShopBar(.table, into: $passed)
+            ShopSongs(purse: purse, counter: counter).passesUnderShopBar(.songs, into: $passed)
+            ShopSeat(store: store, purse: purse, counter: counter).passesUnderShopBar(.you, into: $passed)
+            ShopSweeps(store: store, purse: purse, counter: counter).passesUnderShopBar(.sweeps, into: $passed)
+            earning
+            PromoCodeRow(purse: purse, book: store.albumBook)
+        }
     }
 
     /// `-patron` puts the gold page up once the sheet has finished rising, as a tap would.
@@ -218,6 +229,10 @@ struct ShopContent: View {
         .padding(16)
         .glassPanel(radius: GlassRadius.control)
         .animation(.snappy, value: purse.balance)
+        // The page's top is the bars' bottom: under 40 points, the figure has gone behind them.
+        .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 40 } action: { under in
+            withAnimation(.easeInOut(duration: 0.2)) { purseIsUnderBar = under }
+        }
     }
 
     private var purseLine: LocalizedStringKey {

@@ -71,6 +71,7 @@ struct AlbumView: View {
         .navigationTitle(zoomed == nil ? Text("The album") : Text(verbatim: ""))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(zoomed != nil)
+        .purseInBar(purse, shows: zoomed == nil)
         .interactiveDismissDisabled(zoomed != nil)
         .sensoryFeedback(Haptic.pick, trigger: zoomed)
         // Arriving here is being told: the red dot on the lobby has done its job. And any
