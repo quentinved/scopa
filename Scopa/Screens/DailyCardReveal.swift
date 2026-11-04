@@ -2,7 +2,8 @@ import ScopaCore
 import ScopaRewards
 import SwiftUI
 
-/// Today's card, turned over at the end of the deal: the last beat before the lobby.
+/// Today's card, turned over in the lobby: the deal leaves it waiting there, face down in
+/// the Today panel, until it is tapped.
 ///
 /// The pack reveal's own stage, one card long. The card lands face down, gathers the light
 /// of its rarity for as long as its `Fanfare` says, and goes over with its sparks. A suit it
@@ -14,7 +15,7 @@ struct DailyCardReveal: View {
     @State private var gift: DailyGift
     /// The player's own name, for the mark a finished suit hands over.
     var name = "?"
-    /// Back to the lobby, offered once everything is up.
+    /// Closes it, offered once everything is up.
     let done: () -> Void
 
     init(gift: DailyGift, name: String = "?", done: @escaping () -> Void) {
@@ -142,7 +143,7 @@ struct DailyCardReveal: View {
         } else if isLast, faceUp {
             // A double tap that turned the last card over does not also leave.
             Button { if taps.isOpen { done() } } label: {
-                Text("Back to the lobby")
+                Text("Done")
                     .font(.system(size: 17, weight: .semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)

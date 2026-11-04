@@ -73,10 +73,6 @@ struct TableScreen: View {
     @State private var announced: Announced?
     /// Whether the game that just ended earned a pack, for the line under the summary.
     @State private var earnedPack = false
-    /// What today's deal handed over besides its denari, and whether its card is being
-    /// turned over on the way out.
-    @State private var dailyGift: DailyGift?
-    @State private var showsDailyGift = false
     /// What the game that just ended was worth in experience, for the summary.
     @State private var gainedExperience: Experience.Gain?
     /// News from the game that just ended, held back until the summary has told who won:
@@ -2017,8 +2013,8 @@ struct TableScreen: View {
                      glance: reviewGlance(),
                      showsTarget: false,
                      postcard: Postcard.of(store, view: view),
-                     leaveTitle: dailyGift?.hasCard == true ? "Turn over today's card" : "Back to the lobby") {
-            leaveDaily()
+                     leaveTitle: "Back to the lobby") {
+            leave()
         }
         .task(id: store.finishedTally?.gameID) {
             guard let tally = store.finishedTally else { return }
@@ -2026,20 +2022,6 @@ struct TableScreen: View {
             if !paid.isEmpty { withAnimation(.spring(duration: 0.45, bounce: 0.2)) { earnings = paid } }
         }
         .onChange(of: summaryToldIt && !pendingToasts.isEmpty) { _, ready in if ready { deliverToasts() } }
-        .overlay { dailyCardReveal }
-    }
-
-    /// Today's card is turned over on the way out, and the lobby follows it.
-    private func leaveDaily() {
-        guard dailyGift?.hasCard == true, !showsDailyGift else { return leave() }
-        withAnimation(.easeInOut(duration: 0.35)) { showsDailyGift = true }
-    }
-
-    @ViewBuilder private var dailyCardReveal: some View {
-        if showsDailyGift, let dailyGift {
-            DailyCardReveal(gift: dailyGift, name: store.playerName) { leave() }
-                .transition(.opacity)
-        }
     }
 
     /// Only the host can deal the next round, so only the host gets a button. The review so
@@ -2406,9 +2388,11 @@ struct TableScreen: View {
             paid.append(PayoutLine(id: "streak", title: streakTitle(milestone), value: credited))
         }
         // Settling twice hands nothing over the second time, so it must not clear the first.
+        // The card waits in the lobby, turned over when it is tapped there.
         if let day = store.dailyDay, let gift = await DailyCardPayout.settle(
-            tally, day: day, store: store, purse: purse, toaster: toaster, locale: locale, offersVideo: ads.isReady) {
-            dailyGift = gift
+            tally, day: day, store: store, purse: purse, toaster: toaster, locale: locale, offersVideo: ads.isReady),
+           gift.hasCard {
+            store.waitingDailyCard = gift
         }
         paid += await settleChallenge(tally, won: tally.outcome == .won)
         Achievements.record(tally, won: tally.outcome == .won, streak: store.dailyStreak)

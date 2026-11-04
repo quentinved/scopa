@@ -9,8 +9,37 @@ import ScopaRewards
 /// `plain`, `court`, `prime`) one of that rarity, and `-dailyCard court spare` one already
 /// in the album. `-dailyCard lost` leaves it face down, for the odds a video buys after a
 /// lost deal. `-dailyStreakPack` opens on the pack a run of seven brings, already set
-/// down; `-dailyStreakPack 14` on the one fourteen days bring.
+/// down; `-dailyStreakPack 14` on the one fourteen days bring. With `-dailyCardWaiting` the
+/// same card waits face down in the lobby's Today panel instead, to be tapped open there;
+/// `-dailyCardWaiting open` taps it two seconds in.
 extension DebugLaunch {
+    static var opensWaitingCard: Bool {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.firstIndex(of: "-dailyCardWaiting").map { arguments[safe: $0 + 1] == "open" } ?? false
+        #else
+        false
+        #endif
+    }
+
+    static var dailyCardWaits: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-dailyCardWaiting")
+        #else
+        false
+        #endif
+    }
+
+    /// `-dailyCardWaiting`: the sample card, left in the lobby as today's deal would leave it.
+    @MainActor
+    static func leaveDailyCard(in store: TableStore) {
+        #if DEBUG
+        guard dailyCardWaits, var gift = dailyGift else { return }
+        gift.day = store.today
+        store.waitingDailyCard = gift
+        #endif
+    }
+
     static var dailyStartsOnPack: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-dailyStreakPack")

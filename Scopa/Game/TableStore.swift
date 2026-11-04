@@ -381,6 +381,9 @@ final class TableStore {
     /// `TableStore+Boosters`.
     let boosters = BoosterBook()
     let boosterTable = BoosterTable()
+    /// Today's card, drawn by the deal and waiting in the lobby to be turned over. See
+    /// `TableStore+DailyCard`.
+    var waitingDailyCard: DailyGift?
     /// How the line to an online table is, for the reconnect banner, and the seat kept on the
     /// phone for coming back to a room after the app was closed. See `TableConnection`.
     let connection = TableConnection()

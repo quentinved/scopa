@@ -25,6 +25,8 @@ struct LobbyView: View {
     @State private var showsRules = false
     @State private var showsLadder = false
     @State private var showsWeekly = false
+    /// Today's card, being turned over. See `TableStore+DailyCard`.
+    @State private var revealedCard: DailyGift?
     @State private var showsAlbum = false
     @State private var showsCampaign = false
     /// The day's puzzle, opened from the other side of today's deal.
@@ -67,6 +69,7 @@ struct LobbyView: View {
         // Set under the sheets rather than over them, so only the lobby behind holds still.
         lobbySheets(layout.environment(\.isUnderSheet, isUnderSheet))
             .onAppear(perform: handleAppear)
+            .task { await openDebugCard() }
             .onChange(of: store.route) { _, route in closePlaySheets(for: route) }
             // Somebody found: the moment that says so is drawn over the lobby, not under a sheet.
             .onChange(of: store.matchFound != nil) { _, found in if found { closeSearchSheets() } }
@@ -77,13 +80,23 @@ struct LobbyView: View {
             }
             // After the arrival moment, which it reads, and never over the rating ask.
             .storeUpdate(isPresented: $showsUpdate, isClear: isClearForNews && !asksReview)
+            // Over the banner too, as the album's pack opening is.
+            .fullScreenCover(isPresented: Binding(get: { revealedCard != nil },
+                                                  set: { if !$0 { revealedCard = nil } })) {
+                if let revealedCard {
+                    DailyCardReveal(gift: revealedCard, name: store.playerName) {
+                        store.openedDailyCard()
+                        self.revealedCard = nil
+                    }
+                }
+            }
     }
 
     /// A sheet hides the lobby, so its turning rims can stop until it comes down.
     private var isUnderSheet: Bool {
         [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsAdFree, showsRules,
          showsLadder, showsWeekly, showsAlbum, showsCampaign, asksName, asksCoach, showsWheel, showsPatron,
-         showsPuzzle].contains(true)
+         showsPuzzle, revealedCard != nil].contains(true)
     }
 
     /// Nothing else on screen asking to be looked at, so a gift or a version's news can
@@ -91,7 +104,7 @@ struct LobbyView: View {
     private var isClearForNews: Bool {
         let sheets = [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsRules,
                       showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached, showsWheel,
-                      showsUpdate, showsPuzzle]
+                      showsUpdate, showsPuzzle, revealedCard != nil]
         return store.hasSeenRules && finishedSeason == nil && store.finishedChallenge == nil
             && !sheets.contains(true) && store.onlineStatus == nil
     }
@@ -584,9 +597,24 @@ struct LobbyView: View {
         TodayPanel(showsDeal: !dealTakesTheRow, deals: store.dailyBook, day: store.today,
                    best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
                    puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
+                   card: store.dailyCardWaiting(in: purse.purse),
                    challenges: store.challenges, name: store.playerName, mark: store.seatMark,
                    cornice: store.cornice, play: { store.playTodaysDeal() },
-                   solve: { showsPuzzle = true }, openWeek: { showsWeekly = true })
+                   solve: { showsPuzzle = true }, openCard: openDailyCard, openWeek: { showsWeekly = true })
+    }
+
+    /// `-dailyCardWaiting open`: the waiting card tapped, a beat after the lobby is up.
+    private func openDebugCard() async {
+        guard DebugLaunch.opensWaitingCard else { return }
+        try? await Task.sleep(for: .seconds(2))
+        openDailyCard()
+    }
+
+    /// Today's card, waiting in the panel, turned over over the whole lobby.
+    private func openDailyCard() {
+        guard let gift = store.dailyCardWaiting(in: purse.purse) else { return }
+        Audio.shared.play(.tap)
+        withAnimation(.easeInOut(duration: 0.35)) { revealedCard = gift }
     }
 
     // MARK: The doors

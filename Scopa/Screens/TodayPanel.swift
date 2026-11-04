@@ -19,17 +19,24 @@ struct TodayPanel: View {
     /// The day's puzzle and its book, which the deal's line becomes once the deal is played.
     var puzzle: DailyPuzzle? = nil
     var puzzles: PuzzleBook? = nil
+    /// Today's card, face down until it is tapped. It stands in for the deal's line, and
+    /// shows even beside the long card: the walk back from the deal is when it waits.
+    var card: DailyGift? = nil
     let challenges: ChallengeBook
     var name = ""
     var mark: SeatMark = .initial
     var cornice: Cornice = .none
     let play: () -> Void
     let solve: () -> Void
+    var openCard: () -> Void = {}
     let openWeek: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            if showsDeal {
+            if let card {
+                CardLine(gift: card, open: openCard)
+                Rule()
+            } else if showsDeal {
                 DealLine(book: deals, day: day, best: best, puzzle: puzzle, puzzles: puzzles,
                          play: play, solve: solve)
                 Rule()
@@ -173,6 +180,35 @@ private struct DealLine: View {
         }
         let ask = puzzle.moves == 1 ? Text("One move to find, one try") : Text("\(puzzle.moves) moves to find, one try")
         return ask + deal
+    }
+}
+
+// MARK: - Today's card
+
+/// The card today's deal drew, face down, with the pill that turns it over.
+private struct CardLine: View {
+    @Environment(\.lift) private var lift
+    let gift: DailyGift
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            TodayRow(title: Text("Today's card"), detail: detail) {
+                CardBack(width: 24 * lift)
+                    .rotationEffect(.degrees(-8))
+                    .shadow(color: Palette.gold.opacity(0.55), radius: 6)
+                    .frame(width: 38 * lift, height: 38 * lift)
+                    .background { Circle().fill(Palette.gold.opacity(0.16)) }
+            } trailing: {
+                PlayPill(title: "Open", symbol: "sparkles")
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var detail: Text {
+        if gift.isUndrawn { return Text("Face down until you pick its odds, or watch a video for a winner's") }
+        return gift.won ? Text("Won with today's deal, at the winner's odds") : Text("Every deal you finish puts a card in your album")
     }
 }
 

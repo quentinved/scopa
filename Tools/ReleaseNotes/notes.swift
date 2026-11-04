@@ -21,7 +21,7 @@ let releaseNotes: [String: [String: String]] = [
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
         • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
-        • Online comes first in the lobby, today's deal and the weekly bonus share one panel, and the album has a door of its own.
+        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
         """,
 
         "en-GB": """
@@ -35,7 +35,7 @@ let releaseNotes: [String: [String: String]] = [
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
         • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
-        • Online comes first in the lobby, today's deal and the weekly bonus share one panel, and the album has a door of its own.
+        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
         """,
 
         "fr-FR": """
@@ -49,7 +49,7 @@ let releaseNotes: [String: [String: String]] = [
         • La Cirulla, le jeu de Gênes, aussi à vos propres tables.
         • La lumière du tapis suit l'heure, et Caldarroste rejoint les chansons pour novembre.
         • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement.
-        • En ligne passe en tête du salon, la donne du jour et le bonus de la semaine partagent un panneau, et l'album a sa propre porte.
+        • En ligne passe en tête du salon, la donne du jour et le bonus de la semaine partagent un panneau où la carte du jour vous attend, et l'album a sa propre porte.
         """,
 
         "it": """
@@ -63,7 +63,7 @@ let releaseNotes: [String: [String: String]] = [
         • La Cirulla, il gioco di Genova, anche ai tuoi tavoli.
         • La luce del tappeto segue l'ora, e Caldarroste si aggiunge alle canzoni per novembre.
         • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica.
-        • Online viene per primo nella sala, la smazzata del giorno e il bonus della settimana stanno in un solo riquadro, e l'album ha una porta tutta sua.
+        • Online viene per primo nella sala, la smazzata del giorno e il bonus della settimana stanno in un solo riquadro dove ti aspetta la carta del giorno, e l'album ha una porta tutta sua.
         """,
     ],
 

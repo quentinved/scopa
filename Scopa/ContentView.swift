@@ -48,7 +48,7 @@ struct ContentView: View {
                 #if DEBUG
                 WidgetRehearsal(store: store)
                 #endif
-            } else if let gift = DebugLaunch.dailyGift {
+            } else if let gift = DebugLaunch.dailyGift, !DebugLaunch.dailyCardWaits {
                 DailyCardReveal(gift: gift, name: store.playerName) {}
             } else {
                 routes

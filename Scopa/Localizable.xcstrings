@@ -492,6 +492,22 @@
         }
       }
     },
+    "Face down until you pick its odds, or watch a video for a winner's" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face cachée jusqu'à ce que vous choisissiez ses chances, ou une vidéo pour celles d'un gagnant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coperta finché non scegli le sue probabilità, o un video per quelle di chi vince"
+          }
+        }
+      }
+    },
     "Fifteen, and another scopa" : {
       "localizations" : {
         "fr" : {
@@ -1157,19 +1173,19 @@
         }
       }
     },
-    "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. Today's deal and the weekly bonus share one panel under the doors, each saying what it pays, and the album has a door of its own." : {
+    "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. Today's deal and the weekly bonus share one panel under the doors, each saying what it pays, and the card a deal wins waits there until you open it. The album has a door of its own." : {
       "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La porte Classé s'appelle maintenant En ligne, et elle passe en premier sur l'accueil : de vrais joueurs à votre niveau, pour la ligue ou une partie amicale. La donne du jour et le bonus de la semaine partagent un panneau sous les portes, chacun avec ce qu'il rapporte, et l'album a sa propre porte."
+            "value" : "La porte Classé s'appelle maintenant En ligne, et elle passe en premier sur l'accueil : de vrais joueurs à votre niveau, pour la ligue ou une partie amicale. La donne du jour et le bonus de la semaine partagent un panneau sous les portes, chacun avec ce qu'il rapporte, et la carte gagnée à la donne vous y attend jusqu'à ce que vous l'ouvriez. L'album a sa propre porte."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. La smazzata del giorno e il bonus della settimana stanno in un solo riquadro sotto le porte, ognuno con quello che paga, e l'album ha una porta tutta sua."
+            "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. La smazzata del giorno e il bonus della settimana stanno in un solo riquadro sotto le porte, ognuno con quello che paga, e la carta vinta alla smazzata ti aspetta lì finché non la apri. L'album ha una porta tutta sua."
           }
         }
       }
@@ -1282,6 +1298,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con quello che prende fa quindici: a Cirulla è una presa."
+          }
+        }
+      }
+    },
+    "Won with today's deal, at the winner's odds" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagnée à la donne du jour, avec les chances d'un gagnant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinta alla smazzata del giorno, con le probabilità di chi vince"
           }
         }
       }
