@@ -36,6 +36,10 @@ struct ContentView: View {
                 #if DEBUG
                 RecordLineRehearsal()
                 #endif
+            } else if let moment = DebugLaunch.postcardMoment {
+                #if DEBUG
+                PostcardRehearsal(name: moment)
+                #endif
             } else if DebugLaunch.showsCardSheet {
                 CardSheetView()
             } else if let draft = DebugLaunch.deckDraft {

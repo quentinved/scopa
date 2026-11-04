@@ -2013,6 +2013,7 @@ struct TableScreen: View {
                      review: store.review == nil ? nil : { showsReview = true },
                      glance: reviewGlance(),
                      showsTarget: false,
+                     postcard: Postcard.of(store, view: view),
                      leaveTitle: dailyGift?.hasCard == true ? "Turn over today's card" : "Back to the lobby") {
             leaveDaily()
         }
@@ -2069,6 +2070,7 @@ struct TableScreen: View {
                      rivalry: RecordBook.shared.standing(after: store.finishedTally?.gameID)?.line(locale: locale),
                      verdict: rankedMove(won: winner == view.mySide),
                      awaitingLadder: store.isAwaitingLadder,
+                     postcard: Postcard.of(store, view: view),
                      again: playAgainIfAllowed,
                      leaveTitle: store.campaignStage == nil ? "Back to the lobby" : "Back to the map") {
             leave()

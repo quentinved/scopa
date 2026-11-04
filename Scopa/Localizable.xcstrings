@@ -32867,6 +32867,38 @@
         }
       }
     },
+    "%@: the last table, won" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ : dernière table gagnée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: ultimo tavolo vinto"
+          }
+        }
+      }
+    },
+    "%lld coins in a run, from the ace" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld deniers à la suite, depuis l'as"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld denari di fila, dall'asso"
+          }
+        }
+      }
+    },
     "%lld left to use" : {
       "localizations" : {
         "fr" : {
@@ -32879,6 +32911,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ancora %lld"
+          }
+        }
+      }
+    },
+    "%lld sweeps in one round" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld scopas dans la même manche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld scope nella stessa smazzata"
+          }
+        }
+      }
+    },
+    "A game worth a postcard. Come and play Scopa: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie qui valait bien une carte postale. Venez jouer à Scopa : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita da cartolina. Vieni a giocare a Scopa: %@"
           }
         }
       }
@@ -32915,6 +32979,22 @@
         }
       }
     },
+    "No contest from first card to last" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans appel, de la première carte à la dernière"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A senso unico, dalla prima carta all'ultima"
+          }
+        }
+      }
+    },
     "Peek" : {
       "localizations" : {
         "fr" : {
@@ -32927,6 +33007,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sbirciata"
+          }
+        }
+      }
+    },
+    "Play Scopa on the App Store" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouez à Scopa sur l'App Store"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca a Scopa sull'App Store"
+          }
+        }
+      }
+    },
+    "Send a postcard" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer une carte postale"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manda una cartolina"
           }
         }
       }
@@ -32991,6 +33103,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Up to %@ on the ranked ladder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promotion en %@ au classement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ora in %@ nella classifica"
+          }
+        }
+      }
+    },
+    "Wish you were here!" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bons baisers du tapis vert !"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorrei che fossi qui!"
+          }
+        }
+      }
+    },
+    "Won from %lld points behind" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une remontée de %lld points"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinta da %lld punti sotto"
           }
         }
       }

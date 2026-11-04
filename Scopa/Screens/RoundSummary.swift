@@ -43,6 +43,8 @@ struct RoundSummary: View {
     var verdict: RankedVerdict.Move? = nil
     /// True while the phone is still waiting on the ladder.
     var awaitingLadder = false
+    /// The postcard a rare game earned, offered under the headline. Nil for most games.
+    var postcard: Postcard? = nil
     /// Deals the same table again, where this phone is allowed to. Nil for a guest.
     var again: (() -> Void)? = nil
     /// What `again` is called. A practice table keeps playing rather than playing again.
@@ -377,9 +379,15 @@ struct RoundSummary: View {
                 .foregroundStyle(isFinal ? AnyShapeStyle(Palette.goldSheen) : AnyShapeStyle(Palette.ink))
                 .opacity(revealed >= headlineStep ? 1 : 0)
                 .scaleEffect(revealed >= headlineStep ? 1 : 0.7)
+            if let postcard, revealed >= detailStep {
+                PostcardShareRow(postcard: postcard)
+                    .padding(.top, 6)
+                    .transition(.opacity)
+            }
         }
         .frame(maxWidth: .infinity, alignment: stage.pick(tall: Alignment.center, wide: .leading))
         .animation(.spring(duration: 0.5, bounce: 0.4), value: revealed >= headlineStep)
+        .animation(.easeOut(duration: 0.3), value: revealed >= detailStep)
     }
 
     /// One tile per side, carrying the running total.
