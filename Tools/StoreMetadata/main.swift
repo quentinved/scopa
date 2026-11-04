@@ -90,6 +90,9 @@ let declaration: [String: Any] = [
     // only thing you type is the name over your own seat.
     "messagingAndChat": false,
     "userGeneratedContent": false,
+    // No feed, profile or follow: other players are a Game Center name at a table, and a
+    // postcard leaves through the system's share sheet like any picture.
+    "socialMedia": false,
     "unrestrictedWebAccess": false,
     "lootBox": true,
     "advertising": true,
