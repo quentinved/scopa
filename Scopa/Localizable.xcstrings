@@ -2785,6 +2785,7 @@
       }
     },
     "A board for the campaign" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -2849,6 +2850,7 @@
       }
     },
     "A card for every deal" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -2929,6 +2931,7 @@
       }
     },
     "A clearer lobby" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3042,6 +3045,7 @@
       }
     },
     "A duo against a duo" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3301,6 +3305,7 @@
       }
     },
     "A journey through Italy" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3317,6 +3322,7 @@
       }
     },
     "A kinder house" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3494,6 +3500,7 @@
       }
     },
     "A new lobby" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3804,6 +3811,7 @@
       }
     },
     "A proper Scopa!" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3884,6 +3892,7 @@
       }
     },
     "A rule in every region" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -3964,6 +3973,7 @@
       }
     },
     "A short video in the shop now pays at least 100 denari, as many times a day as you like." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4078,6 +4088,7 @@
     },
     "A thank-you, in gold" : {
       "comment" : "What's New 1.4 page title: the 2,000-denari thank-you, crest, starry shop and icon for no-ads owners.",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4142,6 +4153,7 @@
       }
     },
     "A wheel to spin each day" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4321,6 +4333,7 @@
       }
     },
     "Ad free, and a pack" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4337,6 +4350,7 @@
       }
     },
     "Ad free, and paid for it" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -4693,6 +4707,7 @@
     },
     "Albums V to X" : {
       "comment" : "What's new 1.4: title of the album note (replaces 'Albums V to VIII')",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -5548,6 +5563,7 @@
       }
     },
     "Back to your seat" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -5612,6 +5628,7 @@
       }
     },
     "Bags of denari hold far more: 2,500, 12,000 and 30,000, for the same price as before." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -6970,6 +6987,7 @@
       }
     },
     "Coffee, noise and quick hands" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -7991,6 +8009,7 @@
       }
     },
     "Double winnings" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8040,6 +8059,7 @@
       }
     },
     "Double winnings has a ticket of its own in the shop. And when a game has just paid, you can start a run right there: this game and the next nine pay twice." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8056,6 +8076,7 @@
       }
     },
     "Double winnings, at a glance" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8332,6 +8353,7 @@
       }
     },
     "Every campaign region with a new rule has a Try it button: a short hand where the rule really happens, with the coach at your side. And campaign games are shorter now: 5 to 8 points instead of 11 or more." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8525,6 +8547,7 @@
       }
     },
     "Every league you reach in ranked gives you its medal to wear at your seat, and from Silver up an app icon struck in that metal. Yours for good." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8590,6 +8613,7 @@
       }
     },
     "Every ranked game opens on a Match found moment, whoever you face. The house counts 15 games a day instead of 10, and plays stronger as your league climbs. In a duo, both of you see the same league across the table, and it plays as strong as it looks." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8800,6 +8824,7 @@
     },
     "Everyone with the no-ads purchase gets 2,000 denari more, a crest by their purse, a shop under the stars and an app icon only owners can pick, in Settings. Already yours? Open the shop." : {
       "comment" : "What's New 1.4 page body under 'A thank-you, in gold'.",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -8946,6 +8971,7 @@
       }
     },
     "Fill Riviera and the album goes on: Napoli, Pergamena and Notturna, the same forty cards in another deck each, and each with a prize of its own." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -9284,6 +9310,7 @@
       }
     },
     "Five seconds into a ranked search, the house offers to play you. Take the game, or keep looking while the search goes on." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -9316,6 +9343,7 @@
       }
     },
     "Fog on the Po and chocolate in the cup" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -9899,6 +9927,7 @@
       }
     },
     "Four volumes of the album" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -9931,6 +9960,7 @@
       }
     },
     "Fresh felts and weaves in the shop, to dress the table the way you like it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -10188,6 +10218,7 @@
       }
     },
     "Fuller bags" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -10559,6 +10590,7 @@
       }
     },
     "Gold, in the right order" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -10858,6 +10890,7 @@
       }
     },
     "Have a code?" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -11020,6 +11053,7 @@
       }
     },
     "How far to go" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -11552,6 +11586,7 @@
       }
     },
     "In Oro, the rarer the card, the rarer its gold: the settebello is the hardest of all. The last card you are missing always comes out gold, and a gold card now looks gold on every deck. Trades cost more, and the sevens and the settebello only ever come out of a pack." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -11989,6 +12024,7 @@
       }
     },
     "Italy's house rules" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -12280,6 +12316,7 @@
       }
     },
     "Lamplight on the canals" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -12696,6 +12733,7 @@
       }
     },
     "Lemon terraces and harbour cafés" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13180,6 +13218,7 @@
       }
     },
     "Lost the connection mid-game? Scopa tries again on its own, and Reconnect puts you back in the same seat. Closed the app by mistake? Rejoin waits for you in the lobby. And inviting a friend straight from your list works again." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13438,6 +13477,7 @@
       }
     },
     "More for a video" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13518,6 +13558,7 @@
       }
     },
     "Music for the table" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13844,6 +13885,7 @@
       }
     },
     "New cloths for the table" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13924,6 +13966,7 @@
       }
     },
     "New in the shop: for 250 denari, your next 10 games pay twice. Buy another run and they add up." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -14472,6 +14515,7 @@
       }
     },
     "Nobody about? Play the house" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -15697,6 +15741,7 @@
       }
     },
     "One free spin a day from the little wheel in the lobby: denari, a pack, something from the shop, and now and then the gran premio of 2,500." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -15778,6 +15823,7 @@
       }
     },
     "One more turn" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -15844,6 +15890,7 @@
       }
     },
     "One purchase in Settings takes the banner and the ads between games away for good. The videos that pay denari stay, for whenever you want them." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -16540,6 +16587,7 @@
       }
     },
     "Paid on the way up" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -16750,6 +16798,7 @@
       }
     },
     "Pick your partner" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -16766,6 +16815,7 @@
       }
     },
     "Piemonte" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17187,6 +17237,7 @@
       }
     },
     "Play with one tap" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17316,6 +17367,7 @@
       }
     },
     "Playing in teams with friends? Tap a player to sit them across from you. A friend at a table of bots is your partner from the start." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17652,6 +17704,7 @@
       }
     },
     "Prizes for the ladder" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17781,6 +17834,7 @@
       }
     },
     "Ranked duo now looks for another pair to play. Five seconds in, the house offers to play you instead, while the search goes on. Whoever is found sits down across from you." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17797,6 +17851,7 @@
       }
     },
     "Ranked finds you an opponent faster and more reliably, and the screen before a game says just what matters: who you face, and what a win or a loss is worth." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17829,6 +17884,7 @@
       }
     },
     "Ranked has the big door now, with your medal, your win rate and how far to the next division. The campaign sits just under it, and Quick game turns into Resume when a game is waiting." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17845,6 +17901,7 @@
       }
     },
     "Ranked pays at three stops inside every division, in denari, and a pack waits in the album at the top of it. Once a season for each. The coins on your rank card show what is next." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17861,6 +17918,7 @@
       }
     },
     "Ranked, fairer" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -17911,6 +17969,7 @@
       }
     },
     "Ranked, quicker" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -18864,6 +18923,7 @@
       }
     },
     "Scopa and settebello" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -18960,6 +19020,7 @@
       }
     },
     "Scopa without ads" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -19072,6 +19133,7 @@
       }
     },
     "Scopone, Re bello, Napola and Asso piglia tutto. Mix them at any table with friends, from the House rules row before the cards are dealt." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -19354,6 +19416,7 @@
       }
     },
     "See who leads the road, among everyone or just your friends, and who has reached each stage on the map." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20031,6 +20094,7 @@
       }
     },
     "Six new songs, from a slow Pomeriggio waltz to the legendary Mergellina. Listen before you buy, in the shop's Songs section." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20047,6 +20111,7 @@
       }
     },
     "Six new tables between Liguria and Napoli, from Torino to the Mole Antonelliana, and the Wine seat mark at the end of the road. Every star you had won is still yours." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20064,6 +20129,7 @@
     },
     "Six new volumes: the forty cards as painted majolica, Ravenna mosaic, a Venetian carnival print, Sorrento inlaid wood, Burano lace and a gilded Visconti tarot. Each pays its deck and a prize: the Faenza mazurka, the Tessere frame, the Maschere phrases, the Cubi cloth, Trina lace for your badge and the Visconti app icon. The last four hide their good cards better and better, so each takes longer to fill than the one before." : {
       "comment" : "What's new 1.4: body of the album note (replaces the 'Four new volumes…' body)",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20323,6 +20389,7 @@
       }
     },
     "Spent the wheel's free turn? Watch a short video and spin it once more, every day." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20612,6 +20679,7 @@
       }
     },
     "Sun, salt and long games" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20750,6 +20818,7 @@
       }
     },
     "Sweep the table and a broom crosses the cloth, the word stamps down in gold, and the phone feels it. The settebello, re bello, napola and asso piglia tutto have their moments too." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -20766,6 +20835,7 @@
       }
     },
     "Sweep the table and take the seven of coins in one move, and now you see both. Your Scopa! flourish also shows on your friends' phones, however you play together." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -21407,6 +21477,7 @@
       }
     },
     "Tap a card twice, quickly, and it goes down, even one you had already picked up." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -21439,6 +21510,7 @@
       }
     },
     "Tap a pack in the album: every card it can hold, rarest first, with the real chance of each. Now you know what the settebello is, and just how rare." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -22187,6 +22259,7 @@
       }
     },
     "The campaign teaches one as you travel: the Napola in Napoli, Asso piglia tutto in Sicily, Re bello in Venice and the Scopone in Rome. Each comes with a short lesson the first time." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -22795,6 +22868,7 @@
       }
     },
     "The house plays a little gentler from Gold to Diamond, and goes easier on you after a few losses in a row. One win and it is back to normal." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -23283,6 +23357,7 @@
       }
     },
     "The new solo campaign: region by region, stage by stage, against players who get better as you go. Up to three stars a stage, and a prize at the end of every region." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -23315,6 +23390,7 @@
       }
     },
     "The no-ads purchase now gives 2,000 denari once, and half as much again on every game you finish. Already have it? Your 2,000 are in your purse." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -23365,6 +23441,7 @@
       }
     },
     "The no-ads purchase now gives 10,000 denari and a Reliquia pack, and still half as much again on every game you finish. Already have it? The extra 8,000 and the pack are waiting for you. Bought it and still saw ads? That is fixed." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -23544,6 +23621,7 @@
       }
     },
     "The ranked card shows your points, and how many more the next division needs." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -23708,6 +23786,7 @@
       }
     },
     "The season's ladder" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -25387,6 +25466,7 @@
       }
     },
     "Today's deal, the week and the wheel side by side, and every button says what it does. The shop scrolls smoothly, and your app icon can be changed from Settings." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -25676,6 +25756,7 @@
       }
     },
     "Try the rule first" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -25708,6 +25789,7 @@
       }
     },
     "Turn it on in Settings, and a card with only one move goes down the moment you touch it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -25967,6 +26049,7 @@
       }
     },
     "Two taps, one card" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -26033,6 +26116,7 @@
       }
     },
     "Type a coupon or a friend's code at the foot of the shop, and whatever it holds is yours." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -26066,6 +26150,7 @@
       }
     },
     "Under the wheel, what everyone else won today, friends first." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -27124,6 +27209,7 @@
       }
     },
     "What's inside a pack" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -27431,6 +27517,7 @@
       }
     },
     "Who leads the month in ranked, among everyone or just your friends, and how often each of them wins. Before a game, the banner shows who you face, what a win or a loss is worth, and your winning run." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -27447,6 +27534,7 @@
       }
     },
     "Who won at the wheel" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30001,6 +30089,7 @@
       }
     },
     "Finish today's deal and a card goes into your album: beat the bot for a better chance at a rare one. Every seventh day in a row brings a whole pack." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30205,6 +30294,7 @@
     },
     "Perla, after Oro" : {
       "comment" : "What's New 1.4, page title",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30222,6 +30312,7 @@
     },
     "Fill Oro and Perla opens: the forty cards once more, in mother-of-pearl, at the same odds. Each suit leaves a Velluto pack in the album, and the whole of it gives Madreperla, a pearl finish for every card you play." : {
       "comment" : "What's New 1.4, page body",
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30254,6 +30345,7 @@
       }
     },
     "Where every road meets" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30270,6 +30362,7 @@
       }
     },
     "Cypresses, Chianti and long lunches" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30286,6 +30379,7 @@
       }
     },
     "Trulli, olive groves and a slow sea" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30302,6 +30396,7 @@
       }
     },
     "Granite, myrtle and water too clear" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -30318,6 +30413,7 @@
       }
     },
     "Fog, risotto and a train to catch" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31062,6 +31158,7 @@
       }
     },
     "Your record" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31510,6 +31607,7 @@
       }
     },
     "Gran Maestro" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31926,6 +32024,7 @@
       }
     },
     "After Maestro I comes Gran Maestro. No divisions there, only points, with no ceiling: a win against the house is worth 15, a loss costs 10. Hold 300 points and a place in the top ten and you are a Campione, on the Gran Maestro tab of the season's ladder." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31942,6 +32041,7 @@
       }
     },
     "A Maestro you can beat" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31958,6 +32058,7 @@
       }
     },
     "The house no longer counts the cards still to come or plays a perfect last hand, in any league. Maestro is still the hardest table on the ladder, and now it can be beaten." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31974,6 +32075,7 @@
       }
     },
     "Twenty-four more tables" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -31990,6 +32092,7 @@
       }
     },
     "The campaign goes on past Roma. In Toscana you start two points behind, in Puglia one round decides, in Sardegna every hand is face up, and in Lombardia you play three games in a row. Each new region opens with the stars won on the road behind you." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -32006,6 +32109,7 @@
       }
     },
     "Settings now keeps your record: every game you finish, your best ones, and the score against each friend and each bot. After a game with friends, the summary says who leads." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {

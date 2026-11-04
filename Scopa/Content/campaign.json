@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "regions": [
+    {
+      "id": "liguria",
+      "title": "Liguria",
+      "tagline": "Lemon terraces and harbour cafés",
+      "pack": "bottega",
+      "prize": { "mark": "sail" },
+      "stages": [
+        { "id": "genova", "place": "Genova", "opponent": "Laurence", "difficulty": 1, "target": 5 },
+        { "id": "camogli", "place": "Camogli", "opponent": "Lucas", "difficulty": 1, "target": 6 },
+        { "id": "portofino", "place": "Portofino", "opponent": "Camille", "difficulty": 2, "target": 6 },
+        { "id": "vernazza", "place": "Vernazza", "opponent": "Alexis", "difficulty": 2, "target": 6, "seating": "three" },
+        { "id": "sanremo", "place": "Sanremo", "opponent": "Arthur", "difficulty": 2, "target": 6, "seating": "teams" },
+        { "id": "portovenere", "place": "Portovenere", "opponent": "Hugo", "difficulty": 3, "target": 7 }
+      ]
+    },
+    {
+      "id": "piemonte",
+      "title": "Piemonte",
+      "note": "Turin and its hills: four chairs, a clock at the Palio town, the old count at Barolo.",
+      "tagline": "Fog on the Po and chocolate in the cup",
+      "pack": "bottega",
+      "prize": { "mark": "wine" },
+      "stages": [
+        { "id": "torino", "place": "Torino", "opponent": "Arthur", "difficulty": 2, "target": 6 },
+        { "id": "langhe", "place": "Langhe", "opponent": "Timothée", "difficulty": 2, "target": 6, "seating": "four" },
+        { "id": "asti", "place": "Asti", "opponent": "Camille", "difficulty": 2, "target": 6, "clock": "relaxed" },
+        { "id": "barolo", "place": "Barolo", "opponent": "Loïc", "difficulty": 3, "target": 6, "primiera": "classic" },
+        { "id": "murazzi", "place": "Murazzi del Po", "opponent": "Alexis", "difficulty": 3, "target": 6, "seating": "teams" },
+        { "id": "mole", "place": "Mole Antonelliana", "opponent": "Hugo", "difficulty": 3, "target": 7 }
+      ]
+    },
+    {
+      "id": "napoli",
+      "title": "Napoli",
+      "tagline": "Coffee, noise and quick hands",
+      "rule": "napola",
+      "pack": "bottega",
+      "prize": { "mark": "espresso" },
+      "stages": [
+        { "id": "pozzuoli", "place": "Pozzuoli", "opponent": "Loïc", "difficulty": 2, "target": 6 },
+        { "id": "spaccanapoli", "place": "Spaccanapoli", "opponent": "Timothée", "difficulty": 3, "target": 6, "primiera": "classic" },
+        { "id": "posillipo", "place": "Posillipo", "opponent": "Laurence", "difficulty": 3, "target": 6, "seating": "three", "house": ["napola"] },
+        { "id": "sorrento", "place": "Sorrento", "opponent": "Camille", "difficulty": 3, "target": 6, "seating": "teams" },
+        { "id": "capri", "place": "Capri", "opponent": "Lucas", "difficulty": 3, "target": 7, "house": ["napola"] },
+        { "id": "vesuvio", "place": "Vesuvio", "opponent": "Hugo", "difficulty": 4, "target": 7, "house": ["napola"] }
+      ]
+    },
+    {
+      "id": "sicilia",
+      "title": "Sicilia",
+      "tagline": "Sun, salt and long games",
+      "rule": "assoPigliaTutto",
+      "pack": "velluto",
+      "prize": { "tapis": "damasco" },
+      "stages": [
+        { "id": "palermo", "place": "Palermo", "opponent": "Alexis", "difficulty": 3, "target": 6, "clock": "relaxed" },
+        { "id": "cefalu", "place": "Cefalù", "opponent": "Arthur", "difficulty": 3, "target": 7, "house": ["assoPigliaTutto"] },
+        { "id": "taormina", "place": "Taormina", "opponent": "Timothée", "difficulty": 4, "target": 6, "seating": "four", "house": ["assoPigliaTutto"] },
+        { "id": "siracusa", "place": "Siracusa", "opponent": "Loïc", "difficulty": 4, "target": 6, "primiera": "classic" },
+        { "id": "agrigento", "place": "Agrigento", "opponent": "Laurence", "difficulty": 4, "target": 7, "seating": "teams" },
+        { "id": "etna", "place": "Etna", "opponent": "Hugo", "difficulty": 4, "target": 8, "house": ["assoPigliaTutto"] }
+      ]
+    },
+    {
+      "id": "venezia",
+      "title": "Venezia",
+      "tagline": "Lamplight on the canals",
+      "rule": "reBello",
+      "pack": "velluto",
+      "prize": { "cornice": "onde" },
+      "stages": [
+        { "id": "murano", "place": "Murano", "opponent": "Camille", "difficulty": 4, "target": 6 },
+        { "id": "burano", "place": "Burano", "opponent": "Lucas", "difficulty": 4, "target": 6, "clock": "brisk", "house": ["reBello"] },
+        { "id": "rialto", "place": "Rialto", "opponent": "Arthur", "difficulty": 4, "target": 7, "seating": "three", "house": ["reBello"] },
+        { "id": "sanmarco", "place": "San Marco", "opponent": "Alexis", "difficulty": 5, "target": 6 },
+        { "id": "lido", "place": "Lido", "opponent": "Timothée", "difficulty": 5, "target": 7, "seating": "teams" },
+        { "id": "canalgrande", "place": "Canal Grande", "opponent": "Hugo", "difficulty": 5, "target": 8, "house": ["reBello"] }
+      ]
+    },
+    {
+      "id": "roma",
+      "title": "Roma",
+      "tagline": "Where every road meets",
+      "rule": "scopone",
+      "pack": "reliquia",
+      "prize": { "tapis": "broccato" },
+      "stages": [
+        { "id": "trastevere", "place": "Trastevere", "opponent": "Loïc", "difficulty": 5, "target": 6 },
+        { "id": "testaccio", "place": "Testaccio", "opponent": "Laurence", "difficulty": 5, "target": 7, "primiera": "classic" },
+        { "id": "campodefiori", "place": "Campo de' Fiori", "opponent": "Camille", "difficulty": 5, "target": 7, "seating": "four" },
+        { "id": "pantheon", "place": "Pantheon", "opponent": "Arthur", "difficulty": 5, "target": 7, "clock": "relaxed" },
+        { "id": "colosseo", "place": "Colosseo", "opponent": "Lucas", "difficulty": 5, "target": 7, "seating": "teams", "house": ["scopone"] },
+        { "id": "trevi", "place": "Fontana di Trevi", "opponent": "Hugo", "difficulty": 5, "target": 8, "house": ["reBello", "napola", "assoPigliaTutto"], "note": "The first road's last table: every rule its regions taught, at once." }
+      ]
+    },
+    {
+      "id": "toscana",
+      "title": "Toscana",
+      "note": "A start behind, from the first table: the normal bot, then the hard one by the bridge. Its prize is Florence's own flowers.",
+      "tagline": "Cypresses, Chianti and long lunches",
+      "mode": "rimonta",
+      "starsToOpen": 72,
+      "pack": "velluto",
+      "prize": { "cornice": "fiori" },
+      "stages": [
+        { "id": "firenze", "place": "Firenze", "opponent": "Arthur", "difficulty": 4, "target": 6, "deficit": 2 },
+        { "id": "siena", "place": "Siena", "opponent": "Camille", "difficulty": 5, "target": 6, "clock": "brisk" },
+        { "id": "pisa", "place": "Pisa", "opponent": "Lucas", "difficulty": 4, "target": 7, "seating": "teams", "deficit": 2 },
+        { "id": "sangimignano", "place": "San Gimignano", "opponent": "Laurence", "difficulty": 5, "target": 7, "primiera": "classic" },
+        { "id": "montalcino", "place": "Montalcino", "opponent": "Loïc", "difficulty": 5, "target": 7, "seating": "four", "house": ["reBello"] },
+        { "id": "pontevecchio", "place": "Ponte Vecchio", "opponent": "Hugo", "difficulty": 5, "target": 8, "deficit": 2 }
+      ]
+    },
+    {
+      "id": "puglia",
+      "title": "Puglia",
+      "note": "One round decides. Castel del Monte's re bello puts five points on the cloth, so a level round is rarer there. Its prize is Puglia's linen.",
+      "tagline": "Trulli, olive groves and a slow sea",
+      "mode": "unaMano",
+      "starsToOpen": 84,
+      "pack": "velluto",
+      "prize": { "tapis": "intreccio" },
+      "stages": [
+        { "id": "bari", "place": "Bari", "opponent": "Alexis", "difficulty": 4, "target": 1 },
+        { "id": "alberobello", "place": "Alberobello", "opponent": "Timothée", "difficulty": 5, "target": 7, "seating": "four", "house": ["assoPigliaTutto"] },
+        { "id": "polignano", "place": "Polignano a Mare", "opponent": "Lucas", "difficulty": 4, "target": 1, "seating": "three" },
+        { "id": "lecce", "place": "Lecce", "opponent": "Loïc", "difficulty": 5, "target": 7, "primiera": "classic", "deficit": 2 },
+        { "id": "ostuni", "place": "Ostuni", "opponent": "Camille", "difficulty": 5, "target": 1, "house": ["reBello", "napola"] },
+        { "id": "casteldelmonte", "place": "Castel del Monte", "opponent": "Hugo", "difficulty": 5, "target": 1, "house": ["reBello"] }
+      ]
+    },
+    {
+      "id": "sardegna",
+      "title": "Sardegna",
+      "note": "Every hand face up. The search then sees yours as you see its, and only the stock is left to guess, so the first face-up tables are the normal bot's. Its prize is a Sardinian cord.",
+      "tagline": "Granite, myrtle and water too clear",
+      "mode": "carteScoperte",
+      "starsToOpen": 96,
+      "pack": "reliquia",
+      "prize": { "cornice": "corda" },
+      "stages": [
+        { "id": "cagliari", "place": "Cagliari", "opponent": "Laurence", "difficulty": 4, "target": 6, "openHands": true },
+        { "id": "alghero", "place": "Alghero", "opponent": "Arthur", "difficulty": 5, "target": 7, "clock": "brisk", "house": ["napola"] },
+        { "id": "costasmeralda", "place": "Costa Smeralda", "opponent": "Camille", "difficulty": 4, "target": 6, "seating": "three", "openHands": true },
+        { "id": "nuoro", "place": "Nuoro", "opponent": "Lucas", "difficulty": 5, "target": 7, "deficit": 2 },
+        { "id": "maddalena", "place": "La Maddalena", "opponent": "Timothée", "difficulty": 5, "target": 1, "openHands": true },
+        { "id": "nuraxi", "place": "Su Nuraxi", "opponent": "Hugo", "difficulty": 5, "target": 7, "openHands": true }
+      ]
+    },
+    {
+      "id": "lombardia",
+      "title": "Lombardia",
+      "note": "Three games in a row, short ones. The last table is the whole road's: three players, the hard bot last. Its prize is a Milanese fan.",
+      "tagline": "Fog, risotto and a train to catch",
+      "mode": "torneo",
+      "starsToOpen": 108,
+      "pack": "reliquia",
+      "prize": { "tapis": "merletto" },
+      "stages": [
+        { "id": "bergamo", "place": "Bergamo", "opponent": "Alexis", "difficulty": 5, "target": 7, "seating": "four", "clock": "relaxed" },
+        { "id": "como", "place": "Lago di Como", "opponent": "Arthur", "difficulty": 5, "target": 4, "rivals": [{ "opponent": "Lucas", "difficulty": 4 }, { "opponent": "Laurence", "difficulty": 4 }] },
+        { "id": "mantova", "place": "Mantova", "opponent": "Loïc", "difficulty": 5, "target": 7, "deficit": 2, "openHands": true },
+        { "id": "navigli", "place": "Navigli", "opponent": "Timothée", "difficulty": 5, "target": 1, "seating": "teams", "house": ["scopone"] },
+        { "id": "scala", "place": "La Scala", "opponent": "Camille", "difficulty": 5, "target": 7, "house": ["reBello", "napola"], "openHands": true },
+        { "id": "duomo", "place": "Duomo di Milano", "opponent": "Hugo", "difficulty": 5, "target": 5, "rivals": [{ "opponent": "Laurence", "difficulty": 4 }, { "opponent": "Loïc", "difficulty": 5 }] }
+      ]
+    }
+  ]
+}

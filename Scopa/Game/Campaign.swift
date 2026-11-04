@@ -38,72 +38,26 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// The same word in every language.
-    var title: String {
-        switch self {
-        case .liguria: "Liguria"
-        case .piemonte: "Piemonte"
-        case .napoli: "Napoli"
-        case .sicilia: "Sicilia"
-        case .venezia: "Venezia"
-        case .roma: "Roma"
-        case .toscana: "Toscana"
-        case .puglia: "Puglia"
-        case .sardegna: "Sardegna"
-        case .lombardia: "Lombardia"
-        }
-    }
+    var title: String { content.title }
 
     var numeral: String { ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][index] }
 
     var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
 
-    var tagline: LocalizedStringKey {
-        switch self {
-        case .liguria: "Lemon terraces and harbour cafés"
-        case .piemonte: "Fog on the Po and chocolate in the cup"
-        case .napoli: "Coffee, noise and quick hands"
-        case .sicilia: "Sun, salt and long games"
-        case .venezia: "Lamplight on the canals"
-        case .roma: "Where every road meets"
-        case .toscana: "Cypresses, Chianti and long lunches"
-        case .puglia: "Trulli, olive groves and a slow sea"
-        case .sardegna: "Granite, myrtle and water too clear"
-        case .lombardia: "Fog, risotto and a train to catch"
-        }
-    }
+    /// A String Catalog key the file names, looked up as a literal one is.
+    var tagline: LocalizedStringKey { LocalizedStringKey(content.tagline) }
 
     /// The house rule the region teaches. Liguria and Piemonte play the classic game, so
     /// nobody is lost; the second road deals the rules already taught, mixed.
-    var rule: HouseRule? {
-        switch self {
-        case .liguria, .piemonte, .toscana, .puglia, .sardegna, .lombardia: nil
-        case .napoli: .napola
-        case .sicilia: .assoPigliaTutto
-        case .venezia: .reBello
-        case .roma: .scopone
-        }
-    }
+    var rule: HouseRule? { content.rule }
 
     /// The mode a region of the second road brings in, the way the first road's bring rules.
-    var mode: CampaignMode? {
-        switch self {
-        case .liguria, .piemonte, .napoli, .sicilia, .venezia, .roma: nil
-        case .toscana: .rimonta
-        case .puglia: .unaMano
-        case .sardegna: .carteScoperte
-        case .lombardia: .torneo
-        }
-    }
+    var mode: CampaignMode? { content.mode }
 
     /// The stars a region of the second road wants held before it opens: two thirds of all
     /// there are on the road before it, so the way on is to go back for stars. Nil on the
     /// first road, which only ever asks for the table before.
-    var starsToOpen: Int? {
-        index < Self.firstRoad ? nil : index * Self.perRegion * 3 * 2 / 3
-    }
-
-    /// Regions on the first road, which nobody who played it is walked back from.
-    static let firstRoad = 6
+    var starsToOpen: Int? { content.starsToOpen }
 
     /// The ground the region is drawn on, lightest first.
     var ground: (light: Color, deep: Color) {
@@ -122,13 +76,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     }
 
     /// The pack waiting in the album once the region's last table is won.
-    var pack: PackTier {
-        switch self {
-        case .liguria, .piemonte, .napoli: .bottega
-        case .sicilia, .venezia, .toscana, .puglia: .velluto
-        case .roma, .sardegna, .lombardia: .reliquia
-        }
-    }
+    var pack: PackTier { content.pack }
 
     /// What winning the region's last table hands over, off the shop's own shelves.
     enum Prize {
@@ -137,21 +85,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case tapis(Tapis)
     }
 
-    var prize: Prize {
-        switch self {
-        case .liguria: .mark(.sail)
-        case .piemonte: .mark(.wine)
-        case .napoli: .mark(.espresso)
-        case .sicilia: .tapis(.maiolica)
-        case .venezia: .cornice(.onde)
-        case .roma: .tapis(.velluto)
-        // Florence's own flowers, Puglia's linen, a Sardinian cord, a Milanese fan.
-        case .toscana: .cornice(.fiori)
-        case .puglia: .tapis(.lino)
-        case .sardegna: .cornice(.corda)
-        case .lombardia: .tapis(.ventaglio)
-        }
-    }
+    var prize: Prize { content.prize }
 
     var prizeItem: ShopItem? {
         switch prize {

@@ -7,7 +7,8 @@ import SwiftUI
 /// so a page never shows a screen that has since changed.
 struct ReleaseNoteArt: View {
     /// One drawing per kind of news. A release adds a case when nothing here fits.
-    enum Kind: Hashable {
+    /// Named in `Content/releases.json` by the case's own name.
+    enum Kind: String, Hashable, Codable {
         case journey, lobby, volumes, wheel, medals, board, house, cloths, oneTap, videos, codes
         case houseRules, songs, noAds, patron
     }

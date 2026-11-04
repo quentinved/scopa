@@ -1,0 +1,42 @@
+# Content
+
+The game's content, written once and read by every client: the iPhone (bundled from here, decoded by
+`Scopa/Game/ContentFile.swift`), Android (copied into the APK's `assets/content/` by the build's
+`contentAssets` task; JVM tests read this folder directly) and, later, the Rust server. Logic stays in
+code. What a thing *is* (its rules, its art) is code; what it is *set to* lives here.
+
+| File | Holds | Read by |
+|---|---|---|
+| `campaign.json` | The road: every region's title, tagline key, house rule or mode, star gate, pack and prize, and its six tables (place, opponent, pips, target, seats, clock, primiera, house rules, deficit, open hands, torneo rivals). | `CampaignPlan.swift` / `game/campaign/CampaignPlan.kt` |
+| `releases.json` | What's new: each version's pages (art, title key, body key), its gift if any, and the welcome gift. | `Releases.swift` / `books/Releases.kt` |
+
+`note` fields are design notes for whoever edits the file. No reader decodes them.
+
+## Words
+
+A tagline or a page's title and body is a String Catalog key: the English text itself, looked up in
+`Scopa/Localizable.xcstrings`. No Swift literal names those keys any more, so in the catalog each one is
+marked `"extractionState" : "manual"`. Xcode then never flags it stale or drops it in a cleanup. To add
+one, add the entry by hand (Xcode: + in the catalog, or copy a neighbour), fill in `fr` and `it`, and
+keep it manual. Place and opponent names are shown as they are, in every language, and need no entry.
+Android's tests fail if a key is missing, untranslated or not manual.
+
+## Campaign: changing or adding tables
+
+Ids are written down against players' stars: never change or reuse a shipped stage id.
+
+- **Change a table** (opponent, pips, target, rules, a twist): edit its line. Leave out anything that is
+  the default (`duel`, no clock, `mostSevens`, no house rules, no deficit, closed hands, one game).
+  Nothing else to do.
+- **Add tables**: a region is exactly six tables. The map, the finale (the sixth), the stage numbers the
+  ladder's board posts and the gates all count on it, and both apps refuse a file that breaks it. So
+  tables come a region at a time, added **at the end** of the road (the board counts tables by number):
+  1. A region entry with its six tables, `starsToOpen` set by the road's rule (two thirds of all the
+     stars before it: the region's index × 12), a `pack`, and a `prize` off the shop's shelves
+     (`{"mark": …}`, `{"cornice": …}` or `{"tapis": …}`, by the item's raw value).
+  2. Its tagline in the catalog, as above.
+  3. Code on both platforms, because a region is drawn: a case in `CampaignRegion` (`Campaign.swift`,
+     `Campaign.kt`) with its ground colours, and its engravings on the map screens.
+  4. The server: the board's road length (`Ladder.road`, sixty today) and the Worker's campaign tables.
+- **Check it**: `./Tools/android.sh test 'com.quentinvedrenne.scopa.game.campaign.*'` reads the file
+  exactly as both apps do; the iPhone stops at launch, with the reason, on a file it cannot use.

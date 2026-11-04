@@ -1,6 +1,10 @@
+import Foundation
 import ScopaCore
+import ScopaRewards
 
-/// The road itself, region by region. Ids are written down against the stars, so a stage
+/// The road itself, region by region, read from `Content/campaign.json`: the one copy the
+/// iPhone, Android and the server all read, so a table is written down once. See
+/// `Content/README.md` for adding one. Ids are written down against the stars, so a stage
 /// keeps its id for good once shipped; places and names may change freely.
 ///
 /// Difficulty climbs one pip about every six tables: Liguria teaches, Piemonte holds the
@@ -25,131 +29,129 @@ extension CampaignRegion {
     typealias Plan = CampaignStage.Plan
     typealias Rival = CampaignStage.Rival
 
-    static let plan: [[Plan]] = [ligurian, piedmontese, neapolitan, sicilian, venetian, roman,
-                                 tuscan, apulian, sardinian, lombard]
+    static let plan: [[Plan]] = CampaignContent.bundled.regions.map(\.stages)
 
-    private static let oneRound = CampaignStage.oneRound
+    /// This region's entry in the file: its name, tagline, rule or mode, gate and prize.
+    var content: CampaignContent.Region { CampaignContent.bundled.regions[index] }
+}
 
-    private static let ligurian: [Plan] = [
-        Plan(id: "genova", place: "Genova", opponent: "Laurence", difficulty: 1, target: 5),
-        Plan(id: "camogli", place: "Camogli", opponent: "Lucas", difficulty: 1, target: 6),
-        Plan(id: "portofino", place: "Portofino", opponent: "Camille", difficulty: 2, target: 6),
-        Plan(id: "vernazza", place: "Vernazza", opponent: "Alexis", difficulty: 2, target: 6, seating: .three),
-        Plan(id: "sanremo", place: "Sanremo", opponent: "Arthur", difficulty: 2, target: 6, seating: .teams),
-        Plan(id: "portovenere", place: "Portovenere", opponent: "Hugo", difficulty: 3, target: 7),
-    ]
+/// `campaign.json`, decoded once. Checked on the way in: an entry for every region the code
+/// draws, in its order, six tables each. A file that breaks that never leaves the simulator.
+struct CampaignContent: Decodable {
+    struct Region: Decodable {
+        let id: String
+        /// The same word in every language.
+        let title: String
+        /// A String Catalog key.
+        let tagline: String
+        let rule: HouseRule?
+        let mode: CampaignMode?
+        /// See `CampaignRegion.starsToOpen`.
+        let starsToOpen: Int?
+        let pack: PackTier
+        let prize: CampaignRegion.Prize
+        let stages: [CampaignStage.Plan]
 
-    // Turin and its hills: four chairs, a clock at the Palio town, the old count at Barolo.
-    private static let piedmontese: [Plan] = [
-        Plan(id: "torino", place: "Torino", opponent: "Arthur", difficulty: 2, target: 6),
-        Plan(id: "langhe", place: "Langhe", opponent: "Timothée", difficulty: 2, target: 6, seating: .four),
-        Plan(id: "asti", place: "Asti", opponent: "Camille", difficulty: 2, target: 6, clock: .relaxed),
-        Plan(id: "barolo", place: "Barolo", opponent: "Loïc", difficulty: 3, target: 6, primiera: .classic),
-        Plan(id: "murazzi", place: "Murazzi del Po", opponent: "Alexis", difficulty: 3, target: 6, seating: .teams),
-        Plan(id: "mole", place: "Mole Antonelliana", opponent: "Hugo", difficulty: 3, target: 7),
-    ]
+        private enum Keys: String, CodingKey { case id, title, tagline, rule, mode, starsToOpen, pack, prize, stages }
 
-    private static let neapolitan: [Plan] = [
-        Plan(id: "pozzuoli", place: "Pozzuoli", opponent: "Loïc", difficulty: 2, target: 6),
-        Plan(id: "spaccanapoli", place: "Spaccanapoli", opponent: "Timothée", difficulty: 3, target: 6,
-             primiera: .classic),
-        Plan(id: "posillipo", place: "Posillipo", opponent: "Laurence", difficulty: 3, target: 6, seating: .three,
-             house: [.napola]),
-        Plan(id: "sorrento", place: "Sorrento", opponent: "Camille", difficulty: 3, target: 6, seating: .teams),
-        Plan(id: "capri", place: "Capri", opponent: "Lucas", difficulty: 3, target: 7, house: [.napola]),
-        Plan(id: "vesuvio", place: "Vesuvio", opponent: "Hugo", difficulty: 4, target: 7, house: [.napola]),
-    ]
+        init(from decoder: Decoder) throws {
+            let values = try decoder.container(keyedBy: Keys.self)
+            id = try values.decode(String.self, forKey: .id)
+            title = try values.decode(String.self, forKey: .title)
+            tagline = try values.decode(String.self, forKey: .tagline)
+            rule = try values.decodeIfPresent(HouseRule.self, forKey: .rule)
+            mode = try values.decodeIfPresent(String.self, forKey: .mode).map { try CampaignContent.named($0) }
+            starsToOpen = try values.decodeIfPresent(Int.self, forKey: .starsToOpen)
+            pack = try values.decode(PackTier.self, forKey: .pack)
+            prize = try CampaignRegion.Prize(values.decode([String: String].self, forKey: .prize))
+            stages = try values.decode([CampaignStage.Plan].self, forKey: .stages)
+        }
+    }
 
-    private static let sicilian: [Plan] = [
-        Plan(id: "palermo", place: "Palermo", opponent: "Alexis", difficulty: 3, target: 6, clock: .relaxed),
-        Plan(id: "cefalu", place: "Cefalù", opponent: "Arthur", difficulty: 3, target: 7, house: [.assoPigliaTutto]),
-        Plan(id: "taormina", place: "Taormina", opponent: "Timothée", difficulty: 4, target: 6, seating: .four,
-             house: [.assoPigliaTutto]),
-        Plan(id: "siracusa", place: "Siracusa", opponent: "Loïc", difficulty: 4, target: 6, primiera: .classic),
-        Plan(id: "agrigento", place: "Agrigento", opponent: "Laurence", difficulty: 4, target: 7, seating: .teams),
-        Plan(id: "etna", place: "Etna", opponent: "Hugo", difficulty: 4, target: 8, house: [.assoPigliaTutto]),
-    ]
+    let regions: [Region]
 
-    private static let venetian: [Plan] = [
-        Plan(id: "murano", place: "Murano", opponent: "Camille", difficulty: 4, target: 6),
-        Plan(id: "burano", place: "Burano", opponent: "Lucas", difficulty: 4, target: 6, clock: .brisk,
-             house: [.reBello]),
-        Plan(id: "rialto", place: "Rialto", opponent: "Arthur", difficulty: 4, target: 7, seating: .three,
-             house: [.reBello]),
-        Plan(id: "sanmarco", place: "San Marco", opponent: "Alexis", difficulty: 5, target: 6),
-        Plan(id: "lido", place: "Lido", opponent: "Timothée", difficulty: 5, target: 7, seating: .teams),
-        Plan(id: "canalgrande", place: "Canal Grande", opponent: "Hugo", difficulty: 5, target: 8, house: [.reBello]),
-    ]
+    static let bundled = ContentFile.load("campaign", decode)
 
-    private static let roman: [Plan] = [
-        Plan(id: "trastevere", place: "Trastevere", opponent: "Loïc", difficulty: 5, target: 6),
-        Plan(id: "testaccio", place: "Testaccio", opponent: "Laurence", difficulty: 5, target: 7, primiera: .classic),
-        Plan(id: "campodefiori", place: "Campo de' Fiori", opponent: "Camille", difficulty: 5, target: 7,
-             seating: .four),
-        Plan(id: "pantheon", place: "Pantheon", opponent: "Arthur", difficulty: 5, target: 7, clock: .relaxed),
-        Plan(id: "colosseo", place: "Colosseo", opponent: "Lucas", difficulty: 5, target: 7, seating: .teams,
-             house: [.scopone]),
-        // The first road's last table: every rule its regions taught, at once.
-        Plan(id: "trevi", place: "Fontana di Trevi", opponent: "Hugo", difficulty: 5, target: 8,
-             house: [.napola, .assoPigliaTutto, .reBello]),
-    ]
+    static func decode(_ data: Data) throws -> CampaignContent {
+        let content = try JSONDecoder().decode(CampaignContent.self, from: data)
+        let ids = content.regions.map(\.id)
+        guard ids == CampaignRegion.allCases.map(\.rawValue) else { throw Problem("regions \(ids), not the code's") }
+        if let short = content.regions.first(where: { $0.stages.count != CampaignRegion.perRegion }) {
+            throw Problem("\(short.id) has \(short.stages.count) tables, not \(CampaignRegion.perRegion)")
+        }
+        return content
+    }
 
-    // A start behind, from the first table: the normal bot, then the hard one by the bridge.
-    private static let tuscan: [Plan] = [
-        Plan(id: "firenze", place: "Firenze", opponent: "Arthur", difficulty: 4, target: 6, deficit: 2),
-        Plan(id: "siena", place: "Siena", opponent: "Camille", difficulty: 5, target: 6, clock: .brisk),
-        Plan(id: "pisa", place: "Pisa", opponent: "Lucas", difficulty: 4, target: 7, seating: .teams, deficit: 2),
-        Plan(id: "sangimignano", place: "San Gimignano", opponent: "Laurence", difficulty: 5, target: 7,
-             primiera: .classic),
-        Plan(id: "montalcino", place: "Montalcino", opponent: "Loïc", difficulty: 5, target: 7, seating: .four,
-             house: [.reBello]),
-        Plan(id: "pontevecchio", place: "Ponte Vecchio", opponent: "Hugo", difficulty: 5, target: 8, deficit: 2),
-    ]
+    struct Problem: Error, CustomStringConvertible {
+        let description: String
+        init(_ description: String) { self.description = description }
+    }
 
-    // One round decides. Castel del Monte's re bello puts five points on the cloth, so a
-    // level round is rarer there.
-    private static let apulian: [Plan] = [
-        Plan(id: "bari", place: "Bari", opponent: "Alexis", difficulty: 4, target: oneRound),
-        Plan(id: "alberobello", place: "Alberobello", opponent: "Timothée", difficulty: 5, target: 7,
-             seating: .four, house: [.assoPigliaTutto]),
-        Plan(id: "polignano", place: "Polignano a Mare", opponent: "Lucas", difficulty: 4, target: oneRound,
-             seating: .three),
-        Plan(id: "lecce", place: "Lecce", opponent: "Loïc", difficulty: 5, target: 7, primiera: .classic,
-             deficit: 2),
-        Plan(id: "ostuni", place: "Ostuni", opponent: "Camille", difficulty: 5, target: oneRound,
-             house: [.napola, .reBello]),
-        Plan(id: "casteldelmonte", place: "Castel del Monte", opponent: "Hugo", difficulty: 5, target: oneRound,
-             house: [.reBello]),
-    ]
+    /// A raw value the file names, or what is wrong with it.
+    static func named<T: RawRepresentable>(_ raw: String) throws -> T where T.RawValue == String {
+        guard let value = T(rawValue: raw) else { throw Problem("no \(T.self) named \(raw)") }
+        return value
+    }
+}
 
-    // Every hand face up. The search then sees yours as you see its, and only the stock is
-    // left to guess, so the first face-up tables are the normal bot's.
-    private static let sardinian: [Plan] = [
-        Plan(id: "cagliari", place: "Cagliari", opponent: "Laurence", difficulty: 4, target: 6, openHands: true),
-        Plan(id: "alghero", place: "Alghero", opponent: "Arthur", difficulty: 5, target: 7, clock: .brisk,
-             house: [.napola]),
-        Plan(id: "costasmeralda", place: "Costa Smeralda", opponent: "Camille", difficulty: 4, target: 6,
-             seating: .three, openHands: true),
-        Plan(id: "nuoro", place: "Nuoro", opponent: "Lucas", difficulty: 5, target: 7, deficit: 2),
-        Plan(id: "maddalena", place: "La Maddalena", opponent: "Timothée", difficulty: 5, target: oneRound,
-             openHands: true),
-        Plan(id: "nuraxi", place: "Su Nuraxi", opponent: "Hugo", difficulty: 5, target: 7, openHands: true),
-    ]
+extension CampaignRegion.Prize {
+    /// `{"mark": "sail"}`, `{"cornice": "onde"}` or `{"tapis": "damasco"}`, by raw value.
+    init(_ entry: [String: String]) throws {
+        guard entry.count == 1, let (kind, raw) = entry.first.map({ ($0.key, $0.value) }) else {
+            throw CampaignContent.Problem("prize \(entry)")
+        }
+        switch kind {
+        case "mark": self = try .mark(CampaignContent.named(raw))
+        case "cornice": self = try .cornice(CampaignContent.named(raw))
+        case "tapis": self = try .tapis(CampaignContent.named(raw))
+        default: throw CampaignContent.Problem("no prize kind \(kind)")
+        }
+    }
+}
 
-    // Three games in a row, short ones. The last table is the whole road's: three players,
-    // the hard bot last.
-    private static let lombard: [Plan] = [
-        Plan(id: "bergamo", place: "Bergamo", opponent: "Alexis", difficulty: 5, target: 7, seating: .four,
-             clock: .relaxed),
-        Plan(id: "como", place: "Lago di Como", opponent: "Arthur", difficulty: 5, target: 4,
-             rivals: [Rival(opponent: "Lucas", difficulty: 4), Rival(opponent: "Laurence", difficulty: 4)]),
-        Plan(id: "mantova", place: "Mantova", opponent: "Loïc", difficulty: 5, target: 7, deficit: 2,
-             openHands: true),
-        Plan(id: "navigli", place: "Navigli", opponent: "Timothée", difficulty: 5, target: oneRound,
-             seating: .teams, house: [.scopone]),
-        Plan(id: "scala", place: "La Scala", opponent: "Camille", difficulty: 5, target: 7,
-             house: [.napola, .reBello], openHands: true),
-        Plan(id: "duomo", place: "Duomo di Milano", opponent: "Hugo", difficulty: 5, target: 5,
-             rivals: [Rival(opponent: "Laurence", difficulty: 4), Rival(opponent: "Loïc", difficulty: 5)]),
-    ]
+/// A table as the file writes it: what the Swift leaves to its defaults may be left out.
+extension CampaignStage.Plan: Decodable {
+    private enum Keys: String, CodingKey {
+        case id, place, opponent, difficulty, target, seating, clock, primiera, house, deficit, openHands, rivals
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: Keys.self)
+        self.init(id: try values.decode(String.self, forKey: .id),
+                  place: try values.decode(String.self, forKey: .place),
+                  opponent: try values.decode(String.self, forKey: .opponent),
+                  difficulty: try values.decode(Int.self, forKey: .difficulty),
+                  target: try values.decode(Int.self, forKey: .target))
+        if let seating = try values.decodeIfPresent(String.self, forKey: .seating) {
+            self.seating = try CampaignStage.Seating(named: seating)
+        }
+        clock = try values.decodeIfPresent(TurnClock.self, forKey: .clock) ?? clock
+        primiera = try values.decodeIfPresent(PrimieraRule.self, forKey: .primiera) ?? primiera
+        house = Set(try values.decodeIfPresent([HouseRule].self, forKey: .house) ?? [])
+        deficit = try values.decodeIfPresent(Int.self, forKey: .deficit) ?? deficit
+        openHands = try values.decodeIfPresent(Bool.self, forKey: .openHands) ?? openHands
+        rivals = try values.decodeIfPresent([CampaignStage.Rival].self, forKey: .rivals) ?? rivals
+    }
+}
+
+extension CampaignStage.Rival: Decodable {
+    private enum Keys: String, CodingKey { case opponent, difficulty }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: Keys.self)
+        self.init(opponent: try values.decode(String.self, forKey: .opponent),
+                  difficulty: try values.decode(Int.self, forKey: .difficulty))
+    }
+}
+
+extension CampaignStage.Seating {
+    init(named name: String) throws {
+        switch name {
+        case "duel": self = .duel
+        case "three": self = .three
+        case "four": self = .four
+        case "teams": self = .teams
+        default: throw CampaignContent.Problem("no seating \(name)")
+        }
+    }
 }
