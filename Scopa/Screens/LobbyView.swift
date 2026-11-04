@@ -27,6 +27,8 @@ struct LobbyView: View {
     @State private var showsWeekly = false
     @State private var showsAlbum = false
     @State private var showsCampaign = false
+    /// The day's puzzle, opened from the other side of today's deal.
+    @State private var showsPuzzle = false
     /// Asked once, after the rules on a first launch, if the name is still the stand-in.
     @State private var asksName = false
     /// Asked once, after the name on a first launch: the coach, or a plain table.
@@ -80,7 +82,8 @@ struct LobbyView: View {
     /// A sheet hides the lobby, so its turning rims can stop until it comes down.
     private var isUnderSheet: Bool {
         [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsAdFree, showsRules,
-         showsLadder, showsWeekly, showsAlbum, showsCampaign, asksName, asksCoach, showsWheel, showsPatron].contains(true)
+         showsLadder, showsWeekly, showsAlbum, showsCampaign, asksName, asksCoach, showsWheel, showsPatron,
+         showsPuzzle].contains(true)
     }
 
     /// Nothing else on screen asking to be looked at, so a gift or a version's news can
@@ -88,7 +91,7 @@ struct LobbyView: View {
     private var isClearForNews: Bool {
         let sheets = [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsRules,
                       showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached, showsWheel,
-                      showsUpdate]
+                      showsUpdate, showsPuzzle]
         return store.hasSeenRules && finishedSeason == nil && store.finishedChallenge == nil
             && !sheets.contains(true) && store.onlineStatus == nil
     }
@@ -198,6 +201,13 @@ struct LobbyView: View {
                 CampaignView().environment(store)
                     .coversBanner()
             }
+            .sheet(isPresented: $showsPuzzle) {
+                if let puzzle = DailyPuzzle.on(puzzleDay) {
+                    PuzzleSheet(puzzle: puzzle, book: store.puzzleBook, purse: purse,
+                                pays: !DebugLaunch.rehearsesPuzzle)
+                        .coversBanner()
+                }
+            }
             .sheet(isPresented: $showsRules, onDismiss: handleRulesDismissed) {
                 // No coached hand over a game already under way: it would be saved over
                 // the one waiting behind the Resume tile.
@@ -247,6 +257,7 @@ struct LobbyView: View {
 
     private func handleAppear() {
         store.dailyBook.load()
+        store.puzzleBook.load()
         store.loadBestYesterday()
         store.loadSavedGame()
         store.refreshRank()
@@ -266,6 +277,8 @@ struct LobbyView: View {
 
     private func applyDebugLaunch() {
         if DebugLaunch.showsSettings { isEditingSettings = true }
+        if DebugLaunch.rehearsesPuzzle { DebugLaunch.plantPuzzle(in: store.puzzleBook) }
+        if DebugLaunch.opensPuzzle { showsPuzzle = true }
         if DebugLaunch.showsShop { showsShop = true }
         if DebugLaunch.showsAlbum { showsAlbum = true }
         if DebugLaunch.showsWheel { showsWheel = true }
@@ -563,8 +576,13 @@ struct LobbyView: View {
     private var todaysDeal: some View {
         TodaysDealCard(book: store.dailyBook, day: store.today,
                        best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
-                       fresh: store.freshDailyDay == store.today) { store.playTodaysDeal() }
+                       fresh: store.freshDailyDay == store.today,
+                       puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
+                       solve: { showsPuzzle = true }) { store.playTodaysDeal() }
     }
+
+    /// Today, or the day a debug launch rehearses.
+    private var puzzleDay: String { DebugLaunch.puzzleDay ?? store.today }
 
     private var weeklyCard: some View {
         WeeklyCard(book: store.challenges, name: store.playerName, mark: store.seatMark,

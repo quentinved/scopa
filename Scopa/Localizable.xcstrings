@@ -33468,6 +33468,534 @@
           }
         }
       }
+    },
+    "Today's puzzle" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'énigme du jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'enigma del giorno"
+          }
+        }
+      }
+    },
+    "One move to find" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un coup à trouver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mossa da trovare"
+          }
+        }
+      }
+    },
+    "%lld moves to find" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld coups à trouver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mosse da trovare"
+          }
+        }
+      }
+    },
+    "%@ · one move to find" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · un coup à trouver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · una mossa da trovare"
+          }
+        }
+      }
+    },
+    "%@ · %lld moves to find" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld coups à trouver"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld mosse da trovare"
+          }
+        }
+      }
+    },
+    "Solved · +%lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résolue · +%lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risolto · +%lld"
+          }
+        }
+      }
+    },
+    "Missed · back tomorrow" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manquée · à demain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mancato · a domani"
+          }
+        }
+      }
+    },
+    "You need one more point this round: find it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il vous manque un point dans cette manche : trouvez-le."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti manca un punto in questa smazzata: trovalo."
+          }
+        }
+      }
+    },
+    "You need %lld more points this round: find them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il vous manque %lld points dans cette manche : trouvez-les."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti mancano %lld punti in questa smazzata: trovali."
+          }
+        }
+      }
+    },
+    "Win the round: finish it with more points than Hugo." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagnez la manche : finissez-la avec plus de points qu'Hugo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vinci la smazzata: chiudila con più punti di Hugo."
+          }
+        }
+      }
+    },
+    "Don't let Hugo score another point this round." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne laissez plus un seul point à Hugo dans cette manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non lasciare a Hugo nemmeno un altro punto in questa smazzata."
+          }
+        }
+      }
+    },
+    "Hold Hugo to one more point this round." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne laissez qu'un point de plus à Hugo dans cette manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concedi a Hugo al massimo un altro punto in questa smazzata."
+          }
+        }
+      }
+    },
+    "Hold Hugo to %lld more points this round." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne laissez que %lld points de plus à Hugo dans cette manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concedi a Hugo al massimo altri %lld punti in questa smazzata."
+          }
+        }
+      }
+    },
+    "Sweep the table before the round is out." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites une scopa avant la fin de la manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai scopa prima che finisca la smazzata."
+          }
+        }
+      }
+    },
+    "Sweep the table, and take the settebello." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites une scopa, et prenez le settebello."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai scopa e prendi il settebello."
+          }
+        }
+      }
+    },
+    "Hugo plays his best, and both hands are face up." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo joue au mieux, et les deux mains sont visibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo gioca al meglio, e le due mani sono scoperte."
+          }
+        }
+      }
+    },
+    "You took last: the cards left at the end are yours, unless Hugo takes after you." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez pris en dernier : les cartes qui restent à la fin sont à vous, sauf si Hugo prend après vous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai preso per ultimo: le carte rimaste alla fine sono tue, a meno che Hugo non prenda dopo di te."
+          }
+        }
+      }
+    },
+    "Hugo took last: the cards left at the end are his, unless you take after him." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo a pris en dernier : les cartes qui restent à la fin sont à lui, sauf si vous prenez après lui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo ha preso per ultimo: le carte rimaste alla fine sono sue, a meno che tu non prenda dopo di lui."
+          }
+        }
+      }
+    },
+    "%lld of %lld moves found" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld coups trouvés sur %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld mosse trovate su %2$lld"
+          }
+        }
+      }
+    },
+    "Well found. The round plays itself out." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bien vu. La manche se joue d'elle-même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ben visto. La smazzata si gioca da sola."
+          }
+        }
+      }
+    },
+    "Hugo answers…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo répond…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo risponde…"
+          }
+        }
+      }
+    },
+    "The answer: the gold edge shows each move before it is made." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La solution : le liseré doré montre chaque coup avant qu'il soit joué."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La soluzione: il bordo dorato mostra ogni mossa prima che venga giocata."
+          }
+        }
+      }
+    },
+    "Your move: pick a card, then what it takes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À vous : choisissez une carte, puis ce qu'elle prend."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca a te: scegli una carta, poi cosa prende."
+          }
+        }
+      }
+    },
+    "Not this one." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas celle-ci."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non questa."
+          }
+        }
+      }
+    },
+    "It happens to the best. Here is the line that does it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ça arrive aux meilleurs. Voici la suite qui y arrive."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capita ai migliori. Ecco la sequenza giusta."
+          }
+        }
+      }
+    },
+    "Solved" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résolue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risolto"
+          }
+        }
+      }
+    },
+    "Missed today. The next one is tomorrow." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manquée aujourd'hui. La prochaine, c'est demain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mancato oggi. Il prossimo è domani."
+          }
+        }
+      }
+    },
+    "Round over: you %lld, Hugo %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin de la manche : vous %1$lld, Hugo %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine della smazzata: tu %1$lld, Hugo %2$lld"
+          }
+        }
+      }
+    },
+    "Watch again" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rivedi"
+          }
+        }
+      }
+    },
+    "The answer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La solution"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La soluzione"
+          }
+        }
+      }
+    },
+    "The answer, move by move" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La solution, coup par coup"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La soluzione, mossa per mossa"
+          }
+        }
+      }
+    },
+    "Your try" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre essai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo tentativo"
+          }
+        }
+      }
+    },
+    "Laid" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calata"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

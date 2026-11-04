@@ -6,6 +6,9 @@ import ScopaRewards
 ///
 /// Two sizes. The long one is kept for the first visit, when it has something to teach,
 /// and the walk back from a deal just played. Every other visit it is a third of a row.
+///
+/// Two sides. Once the deal is played the tile turns over to the day's puzzle, the result
+/// showing for a beat the first time it is seen that day.
 struct TodaysDealCard: View {
     @Environment(\.lift) private var lift
     let book: DailyDealBook
@@ -14,10 +17,16 @@ struct TodaysDealCard: View {
     var best: Ladder.Best? = nil
     /// The deal was played out a moment ago, and this is the walk back into the lobby.
     var fresh = false
+    /// The day's puzzle and its book, for the other side. Nil keeps the card one-sided.
+    var puzzle: DailyPuzzle? = nil
+    var puzzles: PuzzleBook? = nil
+    var solve: () -> Void = {}
     let play: () -> Void
 
     /// Set a beat after the card is on screen, so the fanfare is seen happening.
     @State private var landed = false
+    /// The day the tile last turned over, so it turns once a day and then stays turned.
+    @AppStorage("puzzle.turnedOn") private var turnedOn = ""
 
     private var result: DailyDealResult? { book.result(for: day) }
     private var streak: Int { book.streak(endingOn: day) }
@@ -26,6 +35,8 @@ struct TodaysDealCard: View {
     @ViewBuilder var body: some View {
         if isFull {
             full
+        } else if let puzzle, let puzzles, result != nil || DebugLaunch.showsPuzzleSide {
+            puzzleSide(puzzle, puzzles)
         } else if let result {
             playedTile(result)
         } else {
@@ -33,10 +44,28 @@ struct TodaysDealCard: View {
         }
     }
 
+    /// The played tile, turned over to the puzzle a beat after it is first seen today.
+    private func puzzleSide(_ puzzle: DailyPuzzle, _ puzzles: PuzzleBook) -> some View {
+        TurnOver(angle: turnedOn == day || result == nil ? 180 : 0) {
+            if let result { playedTile(result) }
+        } back: {
+            TodaysPuzzleSide(puzzle: puzzle, book: puzzles, open: solve)
+        }
+        .task(id: day) { await turnOver() }
+    }
+
+    private func turnOver() async {
+        guard turnedOn != day, result != nil else { return }
+        try? await Task.sleep(for: .seconds(0.9))
+        guard !Task.isCancelled else { return }
+        withAnimation(.spring(duration: 0.8, bounce: 0.15)) { turnedOn = day }
+        Audio.shared.play(.toggle)
+    }
+
     /// Whether the long version is due. Static because the lobby asks the same question
     /// before laying out the row.
     static func isFull(book: DailyDealBook, day: String, fresh: Bool) -> Bool {
-        book.results.isEmpty || (fresh && book.hasPlayed(day))
+        !DebugLaunch.showsPuzzleSide && (book.results.isEmpty || (fresh && book.hasPlayed(day)))
     }
 
     private var isFull: Bool { Self.isFull(book: book, day: day, fresh: fresh) }

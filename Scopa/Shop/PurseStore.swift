@@ -525,6 +525,19 @@ final class PurseStore {
         }
     }
 
+    /// Pays a day's puzzle solved. Keyed on the day, so solving it again on the iPad pays
+    /// nothing. Nil when that day was already paid.
+    func awardPuzzle(_ amount: Denari, day: String) async -> Denari? {
+        do {
+            let fresh = try await wallet.grant(amount, note: "puzzle", key: "puzzle/\(day)")
+            purse = try await wallet.purse()
+            return fresh.isEmpty ? nil : amount
+        } catch {
+            problem = "Your puzzle reward could not be saved."
+            return nil
+        }
+    }
+
     /// Takes a trade's spares out of the album: one keyed line each, in one write, so they
     /// all leave or none do. True once written; nil when it could not be saved.
     func recordDepartures(_ keys: [String], note: String) async -> Bool? {

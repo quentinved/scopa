@@ -288,6 +288,8 @@ final class TableStore {
     private var reviewTask: Task<Void, Never>?
     /// Every daily deal played on this phone.
     let dailyBook = DailyDealBook()
+    /// Every daily puzzle tried on this phone: the deal's other side.
+    let puzzleBook = PuzzleBook()
     /// The day whose deal is on the table. Nil at any other table.
     private(set) var dailyDay: String?
     /// How today's deal went, once its round has ended.

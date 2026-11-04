@@ -9,6 +9,7 @@ code. What a thing *is* (its rules, its art) is code; what it is *set to* lives 
 |---|---|---|
 | `campaign.json` | The road: every region's title, tagline key, house rule or mode, star gate, pack and prize, and its six tables (place, opponent, pips, target, seats, clock, primiera, house rules, deficit, open hands, torneo rivals). | `CampaignPlan.swift` / `game/campaign/CampaignPlan.kt` |
 | `releases.json` | What's new: each version's pages (art, title key, body key), its gift if any, and the welcome gift. | `Releases.swift` / `books/Releases.kt` |
+| `puzzles.json` | The daily puzzle, one a day for a year from 2026-11-09: a last-deal position with both hands face up (cards as `7d`, rank then the suit's Italian initial), the goal, every move to the end of the round (`7d` laid, `7d:3c+4b` taking), and how many of your moves are asked. Generated: never edit it, run `Tools/make-puzzles.sh`. | `DailyPuzzle.swift`; Android not yet |
 
 `note` fields are design notes for whoever edits the file. No reader decodes them.
 
