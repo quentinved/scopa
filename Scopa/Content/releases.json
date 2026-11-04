@@ -12,6 +12,7 @@
         },
         {
           "art": "puzzle",
+          "only": "ios",
           "title": "A puzzle a day",
           "body": "Once today's deal is played, its tile turns over: a last deal with every card face up, where the obvious move loses. One move on Monday, up to three by Sunday, one try, and a few denari when you find it."
         },
@@ -27,21 +28,25 @@
         },
         {
           "art": "postcard",
+          "only": "ios",
           "title": "Postcards",
           "body": "After a game worth telling, a comeback, four sweeps in a round, a region finished, the summary offers a postcard of it. Send it to whoever should have been there."
         },
         {
           "art": "widget",
+          "only": "ios",
           "title": "Scopa on your home screen",
           "body": "A widget with your league, the days left in the season and today's deal. Touch and hold your home screen, tap Edit, then Add Widget, and pick Scopa."
         },
         {
           "art": "houseRules",
+          "only": "ios",
           "title": "Cirulla, at your own table",
           "body": "Genoa's own game is a house rule now: take what makes fifteen, an ace sweeps the table, and a weak hand scores at the deal. Pick it for a game with friends or on this phone, or learn it at La Superba."
         },
         {
           "art": "cloths",
+          "only": "ios",
           "title": "Light by the hour",
           "body": "The cloth follows the time of day: cool in the morning, golden late in the afternoon, lamplit at night. Prefer daylight? It turns off in Settings."
         },

@@ -33404,6 +33404,7 @@
       }
     },
     "Light by the hour" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -33705,6 +33706,7 @@
       }
     },
     "Scopa on your home screen" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35334,6 +35336,7 @@
       }
     },
     "A puzzle a day" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35350,6 +35353,7 @@
       }
     },
     "Once today's deal is played, its tile turns over: a last deal with every card face up, where the obvious move loses. One move on Monday, up to three by Sunday, one try, and a few denari when you find it." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35366,6 +35370,7 @@
       }
     },
     "Postcards" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35382,6 +35387,7 @@
       }
     },
     "After a game worth telling, a comeback, four sweeps in a round, a region finished, the summary offers a postcard of it. Send it to whoever should have been there." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35398,6 +35404,7 @@
       }
     },
     "A widget with your league, the days left in the season and today's deal. Touch and hold your home screen, tap Edit, then Add Widget, and pick Scopa." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35414,6 +35421,7 @@
       }
     },
     "Cirulla, at your own table" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35430,6 +35438,7 @@
       }
     },
     "Genoa's own game is a house rule now: take what makes fifteen, an ace sweeps the table, and a weak hand scores at the deal. Pick it for a game with friends or on this phone, or learn it at La Superba." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35446,6 +35455,7 @@
       }
     },
     "The cloth follows the time of day: cool in the morning, golden late in the afternoon, lamplit at night. Prefer daylight? It turns off in Settings." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35462,6 +35472,7 @@
       }
     },
     "Caldarroste" : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -35478,6 +35489,7 @@
       }
     },
     "A new song in the shop for November: an osteria tune for St Martin's summer, accordion first, then the mandolin." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {

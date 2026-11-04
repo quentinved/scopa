@@ -13,6 +13,9 @@ code. What a thing *is* (its rules, its art) is code; what it is *set to* lives 
 
 `note` fields are design notes for whoever edits the file. No reader decodes them.
 
+A What's new page with `"only": "ios"` is about something Android does not have yet: Android skips
+it, iOS reads past the field.
+
 ## Words
 
 A tagline, a table's `line` or a page's title and body is a String Catalog key: the English text itself, looked up in
