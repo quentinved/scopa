@@ -96,6 +96,7 @@ extension HouseRule {
         case .reBello: "Re bello"
         case .napola: "Napola"
         case .assoPigliaTutto: "Asso piglia tutto"
+        case .cirulla: "Cirulla"
         }
     }
 
@@ -105,6 +106,7 @@ extension HouseRule {
         case .reBello: "The king of coins is a point, like the settebello"
         case .napola: "Ace, 2 and 3 of coins score 3, and a point more for each coin that follows"
         case .assoPigliaTutto: "An ace takes the whole table, but that is no scopa"
+        case .cirulla: "Genoa's game: take what makes 15, aces sweep, weak hands score"
         }
     }
 }
@@ -247,6 +249,7 @@ extension Coach.Note {
     var advice: LocalizedStringKey {
         switch self {
         case .sweeps: "It clears the table — a scopa, and a point on the spot."
+        case .makesFifteen: "With what it takes, it makes fifteen: at Cirulla that is a take."
         case .takesSettebello: "The seven of coins comes over with it."
         case .takesCoins(let count):
             count == 1 ? "A coin comes over, and the coins are a point."
@@ -268,6 +271,7 @@ extension Coach.Note {
     func telling(_ name: String) -> LocalizedStringKey? {
         switch self {
         case .sweeps: "The table was cleared: that is a point to \(name)."
+        case .makesFifteen: "The card and what it took made fifteen."
         case .takesSettebello: "The seven of coins has gone to \(name)."
         case .takesCoins(let count):
             count == 1 ? "A coin went with it." : "\(count) coins went with it."

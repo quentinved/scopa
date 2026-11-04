@@ -127,6 +127,9 @@ impl Card {
     pub const SETTEBELLO: Card = Card::new(Rank::Seven, Suit::Coins);
     /// The king of coins, a point of its own where re bello is played.
     pub const RE_BELLO: Card = Card::new(Rank::King, Suit::Coins);
+    /// The seven of cups, Cirulla's wild card: whatever helps in a declaration, a plain
+    /// seven everywhere else.
+    pub const MATTA: Card = Card::new(Rank::Seven, Suit::Cups);
 
     /// Position in `Deck::STANDARD`, 0 to 39.
     pub fn index(self) -> usize {

@@ -77,7 +77,8 @@ func house(_ step: Int, losing: Int = 0) -> Seat { .bot(BotStrength.house(atStep
 func gamesFixture() async -> J {
     let rich = [
         Player(id: PlayerID(rawValue: "gc:T1234"), name: "Ada \"la\" Rossa", isBot: false, mark: "rosa", partner: "gc:T9",
-               honour: "2026-W40", cornice: "oro", companion: "gatto", livery: "smeraldo", flourish: "coriandoli"),
+               honour: "2026-W40", cornice: "oro", companion: "gatto", livery: "smeraldo", flourish: "coriandoli",
+               plays: Set(HouseRule.allCases)),
         Player(id: PlayerID(rawValue: "bot-1"), name: "Hugo", isBot: true),
     ]
     var games: [J] = []
@@ -122,5 +123,27 @@ func gamesFixture() async -> J {
     games.append(await gameJ("auto-three", config(3), seed: 9, seats: [.auto, .auto, .auto]))
     games.append(await gameJ("rich-players", config(2, clock: .brisk, players: rich), seed: 27, seats: [normal, easy]))
     games.append(await gameJ("max-seed", config(2), seed: .max, seats: [easy, normal]))
+    games += await cirullaGames()
     return .arr(games)
+}
+
+/// Cirulla at every table size and level, and where it meets the rules it clashes with.
+func cirullaGames() async -> [J] {
+    var games: [J] = []
+    games.append(await gameJ("cirulla", config(2, target: 51, house: [.cirulla]), seed: 41, seats: [normal, normal]))
+    games.append(await gameJ("cirulla-dealer1", config(2, target: 31, house: [.cirulla]), seed: 42, dealer: 1,
+                             seats: [easy, normal]))
+    games.append(await gameJ("cirulla-hard", config(2, target: 31, house: [.cirulla]), seed: 43, seats: [hard, easy]))
+    games.append(await gameJ("cirulla-three", config(3, target: 31, house: [.cirulla, .reBello]), seed: 44,
+                             seats: [normal, hard, easy]))
+    games.append(await gameJ("cirulla-four-teams", config(4, teams: true, target: 31, house: [.cirulla]), seed: 45,
+                             seats: [hard, normal, easy, normal]))
+    games.append(await gameJ("cirulla-auto", config(2, target: 51, house: [.cirulla]), seed: 46, seats: [.auto, .auto]))
+    games.append(await gameJ("cirulla-asso", config(2, target: 31, house: [.cirulla, .assoPigliaTutto, .napola]),
+                             seed: 47, seats: [normal, easy]))
+    games.append(await gameJ("cirulla-scopone", config(4, teams: true, target: 21, house: [.cirulla, .scopone]),
+                             seed: 48, seats: [normal, easy, normal, easy]))
+    games.append(await gameJ("cirulla-house", config(2, target: 31, house: [.cirulla]), seed: 49,
+                             seats: [house(12), .bot(BotStrength(searches: true, follows: 0.8))]))
+    return games
 }

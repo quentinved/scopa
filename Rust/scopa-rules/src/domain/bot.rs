@@ -204,14 +204,14 @@ fn answer(card: Card, table: &[Card], view: &PlayerView) -> i32 {
 }
 
 /// What the table's house rules add to a pile: the re bello is priced like the
-/// settebello, and the low coins a napola is built from count twice.
+/// settebello, and the low coins a napola (or Cirulla's piccola) is built from count twice.
 pub(crate) fn house_value(cards: &[Card], view: &PlayerView) -> i32 {
     let house = view.configuration.house;
     let mut value = 0;
     if house.contains(HouseRule::ReBello) && cards.contains(&Card::RE_BELLO) {
         value += weight::SETTEBELLO;
     }
-    if house.contains(HouseRule::Napola) {
+    if house.scores_napola() {
         value += count(cards, |card| card.suit == Suit::Coins && card.rank <= Rank::Three) * weight::COIN;
     }
     value

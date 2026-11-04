@@ -4,8 +4,200 @@
     "" : {
       "shouldTranslate" : false
     },
+    "3 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 scope"
+          }
+        }
+      }
+    },
+    "10 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 scope"
+          }
+        }
+      }
+    },
     " " : {
       "shouldTranslate" : false
+    },
+    "%@ deals fifteen and takes the table: a scopa" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ donne quinze et prend la table : une scopa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ serve quindici e prende il tavolo: una scopa"
+          }
+        }
+      }
+    },
+    "%@ deals thirty and takes the table: 2 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ donne trente et prend la table : 2 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ serve trenta e prende il tavolo: 2 scope"
+          }
+        }
+      }
+    },
+    "%@ laid the king. Five and ten make fifteen, so your 5 takes it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a posé le roi. Cinq et dix font quinze : votre 5 le prend."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ha calato il re. Cinque e dieci fanno quindici, quindi il tuo 5 lo prende."
+          }
+        }
+      }
+    },
+    "%@ makes fifteen and takes them" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fait quinze et les prend"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fa quindici e le prende"
+          }
+        }
+      }
+    },
+    "%@ needs the latest Scopa on every phone: %@ should update first" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ demande la dernière version de Scopa sur chaque téléphone. À mettre à jour : %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ richiede l'ultima versione di Scopa su ogni telefono. Da aggiornare: %2$@"
+          }
+        }
+      }
+    },
+    "%@ shows nine or less: 3 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ montre neuf ou moins : 3 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mostra nove o meno: 3 scope"
+          }
+        }
+      }
+    },
+    "%@ shows three of a kind: 10 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ montre un brelan : 10 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ mostra un tris: 10 scope"
+          }
+        }
+      }
+    },
+    "A card of its own rank must still be taken first. Then the round is counted." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une carte de même valeur doit toujours être prise en premier. Puis on compte la manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una carta dello stesso valore va sempre presa per prima. Poi si conta la mano."
+          }
+        }
+      }
+    },
+    "A card of the same rank on the table must still be taken first. The piccola is counted, Naples' napola by another name, and the game is played to 51." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une carte de même valeur sur la table doit toujours être prise en premier. La piccola compte, la napola de Naples sous un autre nom, et la partie se joue en 51."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una carta dello stesso valore sul tavolo va sempre presa per prima. Si conta la piccola, la napola di Napoli con un altro nome, e si gioca a 51."
+          }
+        }
+      }
+    },
+    "A card takes what makes fifteen with it, on top of the usual takes. This one cleared the table." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une carte prend ce qui fait quinze avec elle, en plus des prises habituelles. Celle-ci a vidé la table."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una carta prende ciò che fa quindici con lei, oltre alle prese di sempre. Questa ha pulito il tavolo."
+          }
+        }
+      }
     },
     "A new season sets your Gran Maestro points back to zero, but the league stays yours. The lobby no longer shows you with no league when a month begins, and the season's last days no longer ask you to climb." : {
       "extractionState" : "manual",
@@ -20,6 +212,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Una nuova stagione riporta a zero i tuoi punti da Gran Maestro, ma la lega resta tua. La schermata iniziale non ti mostra più senza lega a inizio mese, e la fine della stagione non ti chiede più di salire."
+          }
+        }
+      }
+    },
+    "Ace, 3 and 5 make nine or less, so the table declared it for you: three scope already." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As, 3 et 5 font neuf ou moins, la table l'a donc annoncé pour vous : déjà trois scopas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asso, 3 e 5 fanno nove o meno, così il tavolo l'ha accusato per te: già tre scope."
+          }
+        }
+      }
+    },
+    "An ace only sweeps when there is no ace on the table. Keep one for a full table." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un as ne rafle tout que s'il n'y a pas d'as sur la table. Gardez-en un pour une table bien garnie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'asso piglia tutto solo se sul tavolo non c'è un asso. Tienine uno per un tavolo pieno."
           }
         }
       }
@@ -41,6 +265,102 @@
         }
       }
     },
+    "Cirulla" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirulla"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirulla"
+          }
+        }
+      }
+    },
+    "Cirulla: your hand is worth 9" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirulla : votre main vaut 9"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cirulla: la tua mano vale 9"
+          }
+        }
+      }
+    },
+    "Fifteen, and another scopa" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quinze, et encore une scopa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quindici, e un'altra scopa"
+          }
+        }
+      }
+    },
+    "Fifteen: 5 and 10. A card takes whatever makes fifteen with it, as well as the usual takes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quinze : 5 et 10. Une carte prend tout ce qui fait quinze avec elle, en plus des prises habituelles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quindici: 5 e 10. Una carta prende tutto ciò che fa quindici con lei, oltre alle prese di sempre."
+          }
+        }
+      }
+    },
+    "Genoa's game: take what makes 15, aces sweep, weak hands score" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeu de Gênes : on prend ce qui fait 15, l'as rafle tout, les petites mains marquent"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gioco di Genova: si prende ciò che fa 15, l'asso piglia tutto, le mani basse fanno punti"
+          }
+        }
+      }
+    },
+    "Genoa's own game: fifteens, an ace that sweeps, and hands that score as they are dealt." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeu de Gênes : des quinze, un as qui rafle tout, et des mains qui marquent dès la donne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gioco di Genova: i quindici, un asso che piglia tutto e mani che fanno punti appena servite."
+          }
+        }
+      }
+    },
     "Gran Maestro, every month" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -58,6 +378,54 @@
         }
       }
     },
+    "Hands are declared for you as they are dealt, and shown to the table. The 7 of cups is the matta: in a declaration it counts as any card you need." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les mains sont annoncées pour vous dès la donne, et montrées à la table. Le 7 de coupes est la matta : dans une annonce, il vaut la carte dont vous avez besoin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mani vengono accusate per te appena servite, e mostrate al tavolo. Il 7 di coppe è la matta: in un accuso vale la carta che ti serve."
+          }
+        }
+      }
+    },
+    "If the four cards laid face up make 15 or 30, the dealer takes them: a scopa, or two." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si les quatre cartes posées face visible font 15 ou 30, le donneur les prend : une scopa, ou deux."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se le quattro carte scoperte fanno 15 o 30, il mazziere le prende: una scopa, o due."
+          }
+        }
+      }
+    },
+    "Last card: take the 3" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière carte : prenez le 3"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultima carta: prendi il 3"
+          }
+        }
+      }
+    },
     "League" : {
       "localizations" : {
         "fr" : {
@@ -70,6 +438,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lega"
+          }
+        }
+      }
+    },
+    "Nine or less in hand" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuf ou moins en main"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nove o meno in mano"
+          }
+        }
+      }
+    },
+    "Nine or less in hand: 3 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuf ou moins en main : 3 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nove o meno in mano: 3 scope"
+          }
+        }
+      }
+    },
+    "No ace on the table, so your ace takes all of it. At Cirulla that is a scopa." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun as sur la table : votre as ramasse tout. À la Cirulla, c'est une scopa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun asso sul tavolo, quindi il tuo asso prende tutto. A Cirulla è scopa."
+          }
+        }
+      }
+    },
+    "No ace on the table, so your ace takes the lot. That is a scopa." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun as sur la table : votre as ramasse tout. C'est une scopa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun asso sul tavolo: il tuo asso prende tutto. È scopa."
           }
         }
       }
@@ -107,6 +539,22 @@
         }
       }
     },
+    "Play your ace: it sweeps" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouez votre as : il rafle tout"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gioca il tuo asso: piglia tutto"
+          }
+        }
+      }
+    },
     "Real players at your level. Win to climb the leagues." : {
       "localizations" : {
         "fr" : {
@@ -119,6 +567,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giocatori veri al tuo livello. Vinci per salire di lega."
+          }
+        }
+      }
+    },
+    "Scopa, with an ace" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa, avec un as"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa, con un asso"
+          }
+        }
+      }
+    },
+    "The card and what it took made fifteen." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carte et ce qu'elle a pris faisaient quinze."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La carta e quello che ha preso facevano quindici."
           }
         }
       }
@@ -153,6 +633,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. L'album ha una porta tutta sua, sotto Oggi."
+          }
+        }
+      }
+    },
+    "They make fifteen: all yours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elles font quinze : tout est à vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fanno quindici: tutto tuo"
+          }
+        }
+      }
+    },
+    "Three of a kind" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un brelan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tris"
+          }
+        }
+      }
+    },
+    "Three of a kind in hand: 10 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un brelan en main : 10 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tris in mano: 10 scope"
+          }
+        }
+      }
+    },
+    "With what it takes, it makes fifteen: at Cirulla that is a take." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec ce qu'elle ramasse, elle fait quinze : à la Cirulla, c'est une prise."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con quello che prende fa quindici: a Cirulla è una presa."
+          }
+        }
+      }
+    },
+    "You deal fifteen and take the table: a scopa" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous donnez quinze et prenez la table : une scopa"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servi quindici e prendi il tavolo: una scopa"
+          }
+        }
+      }
+    },
+    "You deal thirty and take the table: 2 scope" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous donnez trente et prenez la table : 2 scopas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servi trenta e prendi il tavolo: 2 scope"
+          }
+        }
+      }
+    },
+    "Your 5 and the king make 15" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre 5 et le roi font 15"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo 5 e il re fanno 15"
+          }
+        }
+      }
+    },
+    "Your declaration is among your scope, and the piccola is counted as the napola." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre annonce compte dans vos scopas, et la piccola compte comme la napola."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accuso è tra le tue scope, e la piccola si conta come la napola."
           }
         }
       }

@@ -31,6 +31,7 @@ public extension HouseRule {
         case .assoPigliaTutto: PracticeDeal.asso
         case .reBello: PracticeDeal.reBello
         case .scopone: PracticeDeal.scopone
+        case .cirulla: PracticeDeal.cirulla
         }
     }
 }
@@ -89,6 +90,23 @@ extension PracticeDeal {
             you(.settebello, c(.three, .cups), c(.four, .swords)),
             seat(1, c(.knave, .clubs)),
             you(c(.two, .swords), c(.two, .clubs)),
+        ])
+
+    /// Your hand of nine is declared at the deal; your ace sweeps a table with no ace on it,
+    /// your 5 makes fifteen with the king laid on the empty table, and your 3 takes the last.
+    static let cirulla = PracticeDeal(
+        rule: .cirulla, seats: 2,
+        deck: Deck.stacked(table: [c(.king, .swords), c(.six, .coins), c(.two, .clubs), c(.knave, .clubs)],
+                           deals: [[[c(.ace, .cups), c(.three, .swords), c(.five, .clubs)],
+                                    [c(.four, .swords), c(.king, .clubs), c(.three, .coins)]]]),
+        moves: [
+            seat(1, c(.four, .swords)),
+            you(c(.ace, .cups), c(.king, .swords), c(.six, .coins), c(.two, .clubs), c(.knave, .clubs),
+                c(.four, .swords)),
+            seat(1, c(.king, .clubs)),
+            you(c(.five, .clubs), c(.king, .clubs)),
+            seat(1, c(.three, .coins)),
+            you(c(.three, .swords), c(.three, .coins)),
         ])
 
     /// An empty table, so the lead is laid; your partner sweeps it, and so do you.

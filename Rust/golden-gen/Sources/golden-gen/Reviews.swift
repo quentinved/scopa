@@ -67,6 +67,12 @@ func reviewsFixture() async -> J {
     }))
     out.append(reviewJ("careless-scopone", await session(config(4, teams: true, target: 5, house: [.scopone]), seed: 12,
                                                          choose: careless)))
+    var cirullaRng = SeededGenerator(seed: 34)
+    out.append(reviewJ("normal-cirulla", await session(config(2, target: 21, house: [.cirulla]), seed: 15) { state in
+        Bot().move(for: state.view(forSeat: state.round!.turnSeat), using: &cirullaRng)!
+    }))
+    out.append(reviewJ("careless-cirulla", await session(config(3, target: 21, house: [.cirulla]), seed: 16,
+                                                         choose: careless)))
     return .arr(out)
 }
 

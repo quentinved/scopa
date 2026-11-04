@@ -880,3 +880,49 @@ private func recordOf(_ u: TableUpdate?) -> GameRecord? { if case .record(let r)
         await host.stop()
     }
 }
+
+/// A guest whose build never said what it plays is an older one, which cannot read Cirulla:
+/// it is never seated at a table that plays it, and Cirulla is never turned on over it.
+@Suite struct CirullaSeating {
+    private static let newer = Player(id: .init(rawValue: "caro"), name: "Caro", plays: Set(HouseRule.allCases))
+
+    private static func guest(_ player: Player, on network: LoopbackNetwork) async -> (GuestClient, Recorder) {
+        let client = GuestClient(transport: network.transport(for: player))
+        let recorder = Recorder()
+        await recorder.listen(client.updates)
+        await client.start()
+        try? await client.join()
+        return (client, recorder)
+    }
+
+    @Test func aCirullaTableRefusesAnOlderBuild() async {
+        let network = LoopbackNetwork()
+        let host = HostCoordinator(transport: network.transport(for: player("Host")))
+        await host.start()
+        await host.addBots(upTo: 4)
+        await host.setHouse([.cirulla])
+        let old = await Self.guest(player("Bea"), on: network)
+        #expect(await old.1.first { if case .joinRefused = $0 { true } else { false } } != nil)
+        // Refused before any bot gave up its chair for it.
+        #expect(await host.lobby.players.count == 4)
+        #expect(await host.lobby.players.allSatisfy { $0.isBot || $0.name == "Host" })
+
+        let newer = await Self.guest(Self.newer, on: network)
+        _ = await newer.1.first { lobbyOf($0)?.players.contains { $0.name == "Caro" } == true }
+        #expect(await host.lobby.players.map(\.name).contains("Caro"))
+        await host.stop()
+    }
+
+    @Test func cirullaIsNotTurnedOnOverAnOlderBuild() async {
+        let network = LoopbackNetwork()
+        let host = HostCoordinator(transport: network.transport(for: player("Host")))
+        await host.start()
+        let old = await Self.guest(player("Bea"), on: network)
+        _ = await old.1.first { (lobbyOf($0)?.players.count ?? 0) == 2 }
+        await host.setHouse([.cirulla, .reBello])
+        #expect(await host.lobby.house == [.reBello])
+        await host.setHouse([.napola])
+        #expect(await host.lobby.house == [.napola])
+        await host.stop()
+    }
+}

@@ -35,6 +35,7 @@ extension RulePractice {
         case .assoPigliaTutto: "No scopa for the aces, but every card they took is in your pile."
         case .reBello: "Look for the re bello: a line of its own, like the settebello."
         case .scopone: "Your partner's cards and yours are counted as one pile."
+        case .cirulla: "Your declaration is among your scope, and the piccola is counted as the napola."
         }
         return PracticeLine(headline: "Here comes the count", detail: detail)
     }
@@ -45,6 +46,7 @@ extension RulePractice {
         case .assoPigliaTutto: asso(hugo: name(1))
         case .reBello: reBello
         case .scopone: scopone(left: name(1), partner: name(2))
+        case .cirulla: cirulla(hugo: name(1))
         }
     }
 
@@ -104,6 +106,26 @@ extension RulePractice {
                          detail: "The seven of coins and the king of coins, a point each when the round is counted."),
             PracticeLine(headline: "Last card: take the 2",
                          detail: "What is left on the table goes to whoever took last. Then the round is counted."),
+        ]
+    }
+
+    private static func cirulla(hugo: String) -> [PracticeLine] {
+        [
+            PracticeLine(headline: "Cirulla: your hand is worth 9",
+                         detail: "Ace, 3 and 5 make nine or less, so the table declared it for you: three scope already.",
+                         waits: true),
+            PracticeLine(headline: "Play your ace: it sweeps",
+                         detail: "No ace on the table, so your ace takes all of it. At Cirulla that is a scopa."),
+            PracticeLine(headline: "Scopa, with an ace",
+                         detail: "An ace only sweeps when there is no ace on the table. Keep one for a full table.",
+                         waits: true),
+            PracticeLine(headline: "Your 5 and the king make 15",
+                         detail: "\(hugo) laid the king. Five and ten make fifteen, so your 5 takes it."),
+            PracticeLine(headline: "Fifteen, and another scopa",
+                         detail: "A card takes what makes fifteen with it, on top of the usual takes. This one cleared the table.",
+                         waits: true),
+            PracticeLine(headline: "Last card: take the 3",
+                         detail: "A card of its own rank must still be taken first. Then the round is counted."),
         ]
     }
 

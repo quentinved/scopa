@@ -39,6 +39,9 @@ public struct Card: Hashable, Codable, Sendable, Identifiable, CustomStringConve
     public static let settebello = Card(.seven, of: .coins)
     /// The king of coins, a point of its own where re bello is played.
     public static let reBello = Card(.king, of: .coins)
+    /// The seven of cups, Cirulla's wild card: whatever helps in a declaration, a plain
+    /// seven everywhere else.
+    public static let matta = Card(.seven, of: .cups)
 }
 
 public extension Sequence where Element == Card {

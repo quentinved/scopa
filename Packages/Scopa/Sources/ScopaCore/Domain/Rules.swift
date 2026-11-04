@@ -4,8 +4,9 @@ public enum Rules {
 
     /// Every legal set of table cards `card` may take. Empty means the card must be laid down.
     /// A single card of equal rank takes priority over any sum of smaller cards; under asso
-    /// piglia tutto an ace takes the lot.
+    /// piglia tutto an ace takes the lot. Cirulla has rules of its own, and they govern.
     public static func captureOptions(for card: Card, on table: [Card], house: Set<HouseRule> = []) -> [[Card]] {
+        if house.contains(.cirulla) { return Cirulla.captureOptions(for: card, on: table) }
         if house.contains(.assoPigliaTutto), card.rank == .ace, !table.isEmpty { return [table] }
         let singles = table.filter { $0.rank == card.rank }
         if !singles.isEmpty { return singles.map { [$0] } }
@@ -67,8 +68,8 @@ public enum Rules {
         deal(shuffledDeck(for: state.configuration, using: &rng), into: state)
     }
 
-    /// A shuffled deck, reshuffled while three or more kings would land on the table, or
-    /// under asso piglia tutto any ace.
+    /// A shuffled deck, reshuffled while three or more kings would land on the table, under
+    /// asso piglia tutto any ace, and at Cirulla two aces.
     public static func shuffledDeck(for config: GameConfiguration? = nil,
                                     using rng: inout some RandomNumberGenerator) -> [Card] {
         let tableSize = config?.tableSize ?? 4
@@ -80,6 +81,7 @@ public enum Rules {
             table = deck.suffix(tableSize)
         } while table.count { $0.rank == .king } >= 3
             || (house.contains(.assoPigliaTutto) && table.contains { $0.rank == .ace })
+            || (house.contains(.cirulla) && Cirulla.misdeals(table))
         return deck
     }
 
@@ -103,11 +105,12 @@ public enum Rules {
             lastCaptureSide: nil
         )
         dealHands(&round, config)
+        let events = [.dealt] + Cirulla.declarations(in: &round, dealer: state.dealerSeat, config)
 
         state.round = round
         state.phase = .playing
         state.roundNumber += 1
-        return (state, [.dealt])
+        return (state, events)
     }
 
     static func dealHands(_ round: inout Round, _ config: GameConfiguration) {
@@ -147,6 +150,7 @@ public enum Rules {
             }
             dealHands(&round, config)
             events.append(.dealt)
+            events += Cirulla.declarations(in: &round, dealer: nil, config)
         }
 
         state.round = round

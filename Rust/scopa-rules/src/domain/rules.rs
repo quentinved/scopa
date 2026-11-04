@@ -1,6 +1,7 @@
 //! Scopa's rules, classic and house, as pure functions over `GameState`.
 
 use crate::domain::card::{Card, CardSet, Rank};
+use crate::domain::cirulla;
 use crate::domain::deck;
 use crate::domain::game_state::{GameState, Phase, Round};
 use crate::domain::house_rule::{HouseRule, HouseRules};
@@ -13,8 +14,11 @@ use crate::random::RandomNumberGenerator;
 
 /// Every legal set of table cards `card` may take. Empty means the card must be laid down.
 /// A single card of equal rank takes priority over any sum of smaller cards; under asso
-/// piglia tutto an ace takes the lot.
+/// piglia tutto an ace takes the lot. Cirulla has rules of its own, and they govern.
 pub fn capture_options(card: Card, table: &[Card], house: HouseRules) -> Vec<Vec<Card>> {
+    if house.contains(HouseRule::Cirulla) {
+        return cirulla::capture_options(card, table);
+    }
     if house.contains(HouseRule::AssoPigliaTutto) && card.rank == Rank::Ace && !table.is_empty() {
         return vec![table.to_vec()];
     }
@@ -104,8 +108,8 @@ pub fn start_round(state: &GameState, rng: &mut impl RandomNumberGenerator) -> (
     deal(&shuffled_deck(Some(&state.configuration), rng), state)
 }
 
-/// A shuffled deck, reshuffled while three or more kings would land on the table, or
-/// under asso piglia tutto any ace.
+/// A shuffled deck, reshuffled while three or more kings would land on the table, under
+/// asso piglia tutto any ace, and at Cirulla two aces.
 pub fn shuffled_deck(config: Option<&GameConfiguration>, rng: &mut impl RandomNumberGenerator) -> Vec<Card> {
     let table_size = config.map_or(4, GameConfiguration::table_size);
     let house = config.map_or(HouseRules::NONE, |config| config.house);
@@ -114,7 +118,8 @@ pub fn shuffled_deck(config: Option<&GameConfiguration>, rng: &mut impl RandomNu
         let table = &deck[deck.len() - table_size..];
         let kings = table.iter().filter(|card| card.rank == Rank::King).count();
         let ace_up = house.contains(HouseRule::AssoPigliaTutto) && table.iter().any(|card| card.rank == Rank::Ace);
-        if kings < 3 && !ace_up {
+        let misdeal = house.contains(HouseRule::Cirulla) && cirulla::misdeals(table);
+        if kings < 3 && !ace_up && !misdeal {
             return deck;
         }
     }
@@ -136,11 +141,13 @@ pub fn deal(deck: &[Card], state: &GameState) -> (GameState, Vec<GameEvent>) {
         last_capture_side: None,
     };
     deal_hands(&mut round, config);
+    let mut events = vec![GameEvent::Dealt];
+    events.extend(cirulla::declarations(&mut round, Some(state.dealer_seat), config));
 
     state.round = Some(round);
     state.phase = Phase::Playing;
     state.round_number += 1;
-    (state, vec![GameEvent::Dealt])
+    (state, events)
 }
 
 /// Each seat's next hand off the end of the stock, seat 0 first.
@@ -181,6 +188,7 @@ pub(crate) fn apply_legal(mv: &Move, state: &GameState) -> (GameState, Vec<GameE
         }
         deal_hands(&mut round, &config);
         events.push(GameEvent::Dealt);
+        events.extend(cirulla::declarations(&mut round, None, &config));
     }
 
     state.round = Some(round);

@@ -60,6 +60,8 @@ func deckFixture() -> J {
         ("asso", config(2, house: [.assoPigliaTutto])),
         ("assoScopone", config(4, teams: true, house: [.scopone, .assoPigliaTutto])),
         ("napolaReBello", config(3, house: [.napola, .reBello])),
+        ("cirulla", config(2, house: [.cirulla])),
+        ("cirullaAsso", config(4, teams: true, house: [.cirulla, .assoPigliaTutto])),
     ]
     var decks: [J] = []
     for (name, table) in tables {

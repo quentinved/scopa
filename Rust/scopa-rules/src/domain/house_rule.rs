@@ -19,11 +19,40 @@ pub enum HouseRule {
     Napola,
     /// An ace takes everything on the table. Taking it all that way is not a scopa.
     AssoPigliaTutto,
+    /// Genoa's game: a card also takes whatever makes fifteen with it, an ace sweeps a table
+    /// with no ace on it, and a weak hand or three of a kind is declared for scope. The
+    /// napola is counted too, as the piccola. See `cirulla`.
+    Cirulla,
 }
 
 impl HouseRule {
-    pub const ALL: [HouseRule; 4] =
-        [HouseRule::Scopone, HouseRule::ReBello, HouseRule::Napola, HouseRule::AssoPigliaTutto];
+    pub const ALL: [HouseRule; 5] =
+        [HouseRule::Scopone, HouseRule::ReBello, HouseRule::Napola, HouseRule::AssoPigliaTutto, HouseRule::Cirulla];
+
+    /// The rules every build has played since house rules came in. A player whose build
+    /// never said what it plays is taken to play these and nothing newer.
+    pub const ORIGINAL: HouseRules = HouseRules(0b1111);
+
+    /// Rules that cannot share a table with this one, so picking it takes them off. Cirulla
+    /// deals three and has its own ace; the napola it already counts, as the piccola.
+    pub fn clashes(self) -> HouseRules {
+        match self {
+            HouseRule::Cirulla => [HouseRule::Scopone, HouseRule::AssoPigliaTutto, HouseRule::Napola].into(),
+            HouseRule::Scopone | HouseRule::AssoPigliaTutto => [HouseRule::Cirulla].into(),
+            HouseRule::ReBello | HouseRule::Napola => HouseRules::NONE,
+        }
+    }
+
+    /// Rules this one plays already, under another name.
+    pub fn includes(self) -> HouseRules {
+        if self == HouseRule::Cirulla { [HouseRule::Napola].into() } else { HouseRules::NONE }
+    }
+
+    /// The score a table playing this rule is played to, where it is not the classic 11:
+    /// Genoa plays Cirulla to 51, a round of it being worth about four classic ones.
+    pub fn played_to(self) -> Option<i32> {
+        (self == HouseRule::Cirulla).then_some(51)
+    }
 
     pub fn raw_value(self) -> &'static str {
         match self {
@@ -31,6 +60,7 @@ impl HouseRule {
             HouseRule::ReBello => "reBello",
             HouseRule::Napola => "napola",
             HouseRule::AssoPigliaTutto => "assoPigliaTutto",
+            HouseRule::Cirulla => "cirulla",
         }
     }
 
@@ -76,9 +106,27 @@ impl HouseRules {
     }
 
     /// Whether playing `card` and clearing the table that way scores a scopa. An ace that
-    /// takes everything because it may is not a sweep anyone earned.
+    /// takes everything because it may is not a sweep anyone earned, except at Cirulla,
+    /// whose ace only sweeps a table with no ace on it, and whose ace governs where both are on.
     pub fn sweep_scores(self, card: Card) -> bool {
-        !(self.contains(HouseRule::AssoPigliaTutto) && card.rank == Rank::Ace)
+        card.rank != Rank::Ace || self.contains(HouseRule::Cirulla) || !self.contains(HouseRule::AssoPigliaTutto)
+    }
+
+    /// Whether the napola is counted: on its own, or as Cirulla's piccola. Once either way.
+    pub fn scores_napola(self) -> bool {
+        self.contains(HouseRule::Napola) || self.contains(HouseRule::Cirulla)
+    }
+
+    /// Whether every rule here is also in `other`.
+    pub fn is_subset(self, other: HouseRules) -> bool {
+        self.0 & !other.0 == 0
+    }
+
+    /// The table's rules with `rule` turned on, and whatever clashes with it turned off.
+    pub fn picking(self, rule: HouseRule) -> HouseRules {
+        let mut rules = HouseRules(self.0 & !rule.clashes().0);
+        rules.insert(rule);
+        rules
     }
 }
 

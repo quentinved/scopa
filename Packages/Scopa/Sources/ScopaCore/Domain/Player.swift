@@ -23,10 +23,15 @@ public struct Player: Hashable, Sendable, Identifiable {
     public var livery: String?
     /// What the table does when they sweep it. Carried like `mark`; nil is the plain band.
     public var flourish: String?
+    /// The house rules their build can play, said by every build from Cirulla on so a host
+    /// never seats them at a table they would misread. Nil is an older build, which plays
+    /// `HouseRule.original`, or a seat this phone made up and plays itself.
+    public var plays: Set<HouseRule>?
 
     public init(id: PlayerID, name: String, isBot: Bool = false, mark: String? = nil,
                 partner: String? = nil, honour: String? = nil, cornice: String? = nil,
-                companion: String? = nil, livery: String? = nil, flourish: String? = nil) {
+                companion: String? = nil, livery: String? = nil, flourish: String? = nil,
+                plays: Set<HouseRule>? = nil) {
         self.id = id
         self.name = name
         self.isBot = isBot
@@ -37,13 +42,19 @@ public struct Player: Hashable, Sendable, Identifiable {
         self.companion = companion
         self.livery = livery
         self.flourish = flourish
+        self.plays = plays
+    }
+
+    /// Whether their build can sit at a table playing `house`. A bot is played by the host.
+    public func canPlay(_ house: Set<HouseRule>) -> Bool {
+        isBot || house.isSubset(of: plays ?? HouseRule.original)
     }
 }
 
 /// Written by hand so a player sent by an older build, with no `isBot`, still decodes.
 extension Player: Codable {
     private enum CodingKeys: String, CodingKey {
-        case id, name, isBot, mark, partner, honour, cornice, companion, livery, flourish
+        case id, name, isBot, mark, partner, honour, cornice, companion, livery, flourish, plays
     }
 
     public init(from decoder: any Decoder) throws {
@@ -58,6 +69,9 @@ extension Player: Codable {
         companion = try container.decodeIfPresent(String.self, forKey: .companion)
         livery = try container.decodeIfPresent(String.self, forKey: .livery)
         flourish = try container.decodeIfPresent(String.self, forKey: .flourish)
+        // Names this build does not know are rules it cannot play anyway.
+        plays = try container.decodeIfPresent([String].self, forKey: .plays)
+            .map { Set($0.compactMap(HouseRule.init(rawValue:))) }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -72,6 +86,7 @@ extension Player: Codable {
         try container.encodeIfPresent(companion, forKey: .companion)
         try container.encodeIfPresent(livery, forKey: .livery)
         try container.encodeIfPresent(flourish, forKey: .flourish)
+        try container.encodeIfPresent(plays?.map(\.rawValue).sorted(), forKey: .plays)
     }
 }
 

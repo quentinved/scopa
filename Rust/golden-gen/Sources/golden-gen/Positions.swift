@@ -168,6 +168,8 @@ func positionsFixture() -> J {
     all += positions(config(2, house: [.reBello, .napola]), seed: 36, every: 2, limit: 10)
     all += positions(config(2, house: [.assoPigliaTutto]), seed: 37, every: 2, limit: 10)
     all += positions(config(3, primiera: .classic, house: [.napola]), seed: 40, every: 2, limit: 8)
+    all += positions(config(2, house: [.cirulla]), seed: 41, every: 2, limit: 14)
+    all += positions(config(4, teams: true, house: [.cirulla, .reBello]), seed: 42, every: 3, limit: 8)
     let started = Date()
     let out = J.arr(all.enumerated().map { positionJ($0.element, index: $0.offset) })
     print("  \(all.count) positions, \(String(format: "%.1f", Date().timeIntervalSince(started)))s")

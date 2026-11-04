@@ -193,7 +193,7 @@ enum Search {
         value += primieraOdds(piles, rule: config.primiera, of: sides)
         if config.house.contains(.reBello) { value += holderOdds(of: .reBello, in: piles, of: sides) }
         // A napola already in a pile is as good as scored; one still to be made is not guessed at.
-        if config.house.contains(.napola) {
+        if config.house.scoresNapola {
             for side in 0..<min(sides, 4) { value[side] += Double(Scoring.napola(of: piles[side])) }
         }
         return value

@@ -61,7 +61,8 @@ public struct RewardTally: Hashable, Codable, Sendable {
         case .gameEnded(let winner):
             outcome = winner == side ? .won : .lost
 
-        case .dealt, .played, .captured, .leftoverSwept:
+        // A declaration is scope by Cirulla's count, never a sweep: it pays nothing here.
+        case .dealt, .played, .captured, .leftoverSwept, .declared:
             break
         }
     }

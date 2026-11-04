@@ -139,6 +139,9 @@ pub fn digest_json(digest: &EventDigest) -> Value {
         "playedCard": digest.played_card.map(|card| json(&card)),
         "captured": json(&digest.captured),
         "sweptSeat": digest.swept_seat,
+        "declarations": digest.declarations.iter().map(|(seat, call, cards)| {
+            serde_json::json!({"seat": seat, "call": call.raw_value(), "cards": json(cards)})
+        }).collect::<Vec<_>>(),
         "leftovers": digest.leftovers.as_ref().map(|(side, cards)| serde_json::json!({"side": side, "cards": json(cards)})),
         "touchesLeftovers": digest.touches_leftovers,
         "roundScore": digest.round_score.as_ref().map(json),

@@ -111,7 +111,7 @@ public enum Scoring {
         }
         // Only on a table that plays them, so a classic round's score reads as it always did.
         if house.contains(.reBello) { sheet.award(.reBello, captures.map { $0.contains(.reBello) ? 1 : 0 }) }
-        if house.contains(.napola) { sheet.add(.napola, captures.map(napola)) }
+        if house.scoresNapola { sheet.add(.napola, captures.map(napola)) }
         return RoundScore(points: sheet.points, categoryWinners: sheet.winners, scope: scope,
                           tallies: sheet.tallies, primieraCards: primieraCards, categoryPoints: sheet.awarded)
     }

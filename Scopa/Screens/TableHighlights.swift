@@ -10,8 +10,12 @@ enum TableHighlight: Equatable {
     case reBello
     /// A napola made or run on, and what it is now worth.
     case napola(points: Int)
-    /// An ace that took the whole table under asso piglia tutto.
+    /// An ace that took the whole table under asso piglia tutto, or at Cirulla.
     case assoPigliaTutto(Card)
+    /// Cirulla: the card played, then what it took, adding up to fifteen.
+    case fifteen([Card])
+    /// Cirulla: a hand, or the dealer's table, declared at the deal. Never a play's.
+    case declared(Declaration, [Card])
 
     /// The one moment a play earns, if any, sweep or not. A napola first made outranks the
     /// seven, which outranks everything after it.
@@ -24,10 +28,13 @@ enum TableHighlight: Equatable {
         if play.tookSettebello { return .settebello }
         if house.contains(.reBello), taken.contains(.reBello) { return .reBello }
         if let napola { return .napola(points: napola.after) }
-        if house.contains(.assoPigliaTutto), play.card.rank == .ace, play.captures.count >= 2 {
+        // At Cirulla an ace that meets an ace may make fifteen instead, and that is said as one.
+        let fifteen = view.makesFifteen(playing: play.card, taking: play.captures)
+        if house.contains(.assoPigliaTutto) || house.contains(.cirulla), play.card.rank == .ace,
+           play.captures.count >= 2, !fifteen {
             return .assoPigliaTutto(play.card)
         }
-        return nil
+        return fifteen ? .fifteen([play.card] + play.captures) : nil
     }
 
     /// The side's napola before and after this take, when the take made it grow.
@@ -51,6 +58,7 @@ enum TableHighlight: Equatable {
         case .reBello: [.reBello]
         case .napola(let points): Rank.allCases.prefix(min(points, 5)).map { Card($0, of: .coins) }
         case .assoPigliaTutto(let ace): [ace]
+        case .fifteen(let cards), .declared(_, let cards): cards
         }
     }
 
@@ -60,6 +68,10 @@ enum TableHighlight: Equatable {
         case .reBello: "Re bello!"
         case .napola: "Napola!"
         case .assoPigliaTutto: "Asso piglia tutto!"
+        case .fifteen, .declared(.quindici, _): "Quindici!"
+        case .declared(.trenta, _): "Trenta!"
+        case .declared(.buona, _): "Buona!"
+        case .declared(.decino, _): "Decino!"
         }
     }
 
@@ -76,6 +88,8 @@ enum TableHighlight: Equatable {
         case .reBello: (18, 0, [Palette.cream, Palette.goldLight, .white])
         case .napola: (16, 4, [Palette.goldLight, Palette.cream, .white])
         case .assoPigliaTutto: (14, 0, [Palette.cream, Palette.goldLight])
+        case .fifteen: (10, 0, [Palette.cream, Palette.goldLight])
+        case .declared(let call, _): (call == .decino ? 24 : 14, 0, [Palette.goldLight, Palette.cream, .white])
         }
     }
 
@@ -90,8 +104,9 @@ enum TableHighlight: Equatable {
             Rumble.shared.theirPrize()
         }
         switch self {
-        case .reBello, .napola: Audio.shared.play(.shine, gain: mine ? 1 : 0.6, after: .milliseconds(140))
-        case .settebello, .assoPigliaTutto: break
+        case .reBello, .napola, .declared: Audio.shared.play(.shine, gain: mine ? 1 : 0.6, after: .milliseconds(140))
+        // A fifteen is an ordinary take at Cirulla, many a round: the take's own sound is enough.
+        case .settebello, .assoPigliaTutto, .fifteen: break
         }
     }
 }
@@ -161,6 +176,18 @@ struct HighlightPlate: View {
         case .reBello: mine ? "The king of coins is yours" : "\(by) takes the king of coins"
         case .napola(let points): mine ? "A napola worth \(points) points" : "\(by) makes a napola worth \(points) points"
         case .assoPigliaTutto: mine ? "Your ace takes the whole table" : "\(by)'s ace takes the whole table"
+        case .fifteen: mine ? "They make fifteen: all yours" : "\(by) makes fifteen and takes them"
+        case .declared(let call, _): declaredSubtitle(call)
+        }
+    }
+
+    /// A declaration, said from the chair that made it.
+    private func declaredSubtitle(_ call: Declaration) -> LocalizedStringKey {
+        switch call {
+        case .buona: mine ? "Nine or less in hand: 3 scope" : "\(by) shows nine or less: 3 scope"
+        case .decino: mine ? "Three of a kind in hand: 10 scope" : "\(by) shows three of a kind: 10 scope"
+        case .quindici: mine ? "You deal fifteen and take the table: a scopa" : "\(by) deals fifteen and takes the table: a scopa"
+        case .trenta: mine ? "You deal thirty and take the table: 2 scope" : "\(by) deals thirty and takes the table: 2 scope"
         }
     }
 
@@ -234,6 +261,8 @@ struct HighlightPlate: View {
         HighlightPlate(highlight: .reBello, by: "Mario")
         HighlightPlate(highlight: .napola(points: 4), by: "")
         HighlightPlate(highlight: .assoPigliaTutto(Card(.ace, of: .cups)), by: "Lucia")
+        HighlightPlate(highlight: .fifteen([Card(.five, of: .clubs), Card(.king, of: .swords)]), by: "")
+        HighlightPlate(highlight: .declared(.buona, [Card(.ace, of: .clubs), Card(.three, of: .cups), .matta]), by: "Hugo")
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background { TableGround() }

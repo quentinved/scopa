@@ -46,6 +46,8 @@ pub enum Note {
     // What a take is worth.
     /// Clears the table: a point, there and then.
     Sweeps,
+    /// Cirulla: the card and what it takes add up to fifteen.
+    MakesFifteen,
     TakesSettebello,
     /// Coins coming over, the settebello counted among them.
     TakesCoins(usize),
@@ -189,6 +191,9 @@ pub fn reading(card: Card, captures: &[Card], sweeps: bool, view: &PlayerView) -
     if sweeps {
         notes.push(Note::Sweeps);
     }
+    if view.makes_fifteen(card, captures) {
+        notes.push(Note::MakesFifteen);
+    }
     let mut taken = captures.to_vec();
     taken.push(card);
     if taken.contains(&Card::SETTEBELLO) && !captures.is_empty() {
@@ -244,6 +249,9 @@ fn reasons(mv: &Move, view: &PlayerView, alone: bool, cheapest: Option<Card>) ->
     taken.push(mv.card);
     if view.is_scopa(mv.card, &mv.captures) {
         notes.push(Note::Sweeps);
+    }
+    if view.makes_fifteen(mv.card, &mv.captures) {
+        notes.push(Note::MakesFifteen);
     }
     if taken.contains(&Card::SETTEBELLO) {
         notes.push(Note::TakesSettebello);

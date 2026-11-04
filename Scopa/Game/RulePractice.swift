@@ -59,6 +59,7 @@ extension HouseRule {
         case .reBello: "Re bello"
         case .napola: "Napola"
         case .assoPigliaTutto: "Asso piglia tutto"
+        case .cirulla: "Cirulla"
         }
     }
 }

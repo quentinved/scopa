@@ -196,7 +196,13 @@ public struct Lobby: Hashable, Codable, Sendable {
     public var isFull: Bool { players.count >= GameConfiguration.playerRange.upperBound }
     public var canStart: Bool {
         GameConfiguration.playerRange.contains(players.count) && (!teams || players.count == 4)
-            && (!house.contains(.scopone) || teams)
+            && (!house.contains(.scopone) || teams) && whoCannotPlay(house).isEmpty
+    }
+
+    /// The guests whose build cannot play `house`, so the table must not be dealt it. The
+    /// host's own build plays whatever it offers.
+    public func whoCannotPlay(_ house: Set<HouseRule>) -> [Player] {
+        players.filter { $0.id != host.id && !$0.canPlay(house) }
     }
 }
 

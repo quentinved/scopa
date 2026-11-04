@@ -164,7 +164,7 @@ private func state(_ house: Set<HouseRule>, hand: [Card], table cards: [Card], s
 
     @Test func aRuleFromALaterBuildIsDropped() throws {
         var json = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(try table([.reBello]))) as! [String: Any]
-        json["house"] = ["reBello", "cirulla"]
+        json["house"] = ["reBello", "briscola"]
         let back = try JSONDecoder().decode(GameConfiguration.self, from: try JSONSerialization.data(withJSONObject: json))
         #expect(back.house == [.reBello])
     }

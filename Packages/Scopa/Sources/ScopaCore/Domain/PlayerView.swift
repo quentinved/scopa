@@ -78,6 +78,11 @@ public struct PlayerView: Hashable, Codable, Sendable {
             && configuration.house.sweepScores(playing: card)
     }
 
+    /// Whether taking `captures` with `card` is one of Cirulla's fifteens, at a table that plays them.
+    public func makesFifteen(playing card: Card, taking captures: [Card]) -> Bool {
+        configuration.house.contains(.cirulla) && Cirulla.isFifteen(playing: card, taking: captures)
+    }
+
     /// Every set of table cards `card` may take here, under this table's rules.
     public func captureOptions(for card: Card) -> [[Card]] {
         Rules.captureOptions(for: card, on: table, house: configuration.house)

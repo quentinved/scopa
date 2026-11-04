@@ -18,6 +18,8 @@ public struct EventDigest: Sendable {
     public let captured: [Card]
     /// The seat that cleared the table, when one did.
     public let sweptSeat: Int?
+    /// What Cirulla declared as the cards went out, in order: hands, or the dealer's table.
+    public let declarations: [(seat: Int, call: Declaration, cards: [Card])]
     /// The round's last cards and the side that swept them up. Nobody plays these, so the
     /// screen has to carry them itself. Nil once a fresh deal has spent them, which is why
     /// the events are read in order rather than merely counted.
@@ -46,6 +48,7 @@ public struct EventDigest: Sendable {
         var playedCard: Card?
         var captured: [Card] = []
         var sweptSeat: Int?
+        var declarations: [(seat: Int, call: Declaration, cards: [Card])] = []
         var leftovers: (side: Int, cards: [Card])?
         var touchesLeftovers = false
         var roundScore: RoundScore?
@@ -71,6 +74,8 @@ public struct EventDigest: Sendable {
                 captured = cards
             case .scopa(let seat):
                 sweptSeat = seat
+            case .declared(let seat, let call, let cards):
+                declarations.append((seat, call, cards))
             case .leftoverSwept(let side, let cards):
                 leftovers = (side, cards)
                 touchesLeftovers = true
@@ -85,6 +90,7 @@ public struct EventDigest: Sendable {
         self.playedCard = playedCard
         self.captured = captured
         self.sweptSeat = sweptSeat
+        self.declarations = declarations
         self.leftovers = leftovers
         self.touchesLeftovers = touchesLeftovers
         self.roundScore = roundScore

@@ -106,6 +106,9 @@ func digestJ(_ digest: EventDigest) -> J {
         ("playedCard", opt(digest.playedCard) { enc($0) }),
         ("captured", enc(digest.captured)),
         ("sweptSeat", opt(digest.sweptSeat) { .int($0) }),
+        ("declarations", .arr(digest.declarations.map {
+            .obj([("seat", .int($0.seat)), ("call", .str($0.call.rawValue)), ("cards", enc($0.cards))])
+        })),
         ("leftovers", opt(digest.leftovers) { .obj([("side", .int($0.side)), ("cards", enc($0.cards))]) }),
         ("touchesLeftovers", .bool(digest.touchesLeftovers)),
         ("roundScore", opt(digest.roundScore) { enc($0) }),
@@ -121,6 +124,7 @@ func noteJ(_ note: Coach.Note) -> J {
     func valued(_ name: String, _ value: Int) -> J { .obj([("note", .str(name)), ("value", .int(value))]) }
     switch note {
     case .sweeps: return plain("sweeps")
+    case .makesFifteen: return plain("makesFifteen")
     case .takesSettebello: return plain("takesSettebello")
     case .takesCoins(let count): return valued("takesCoins", count)
     case .takesCards(let count): return valued("takesCards", count)

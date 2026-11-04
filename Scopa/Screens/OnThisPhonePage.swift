@@ -58,8 +58,16 @@ struct OnThisPhonePage: View {
                 .padding(.vertical, 12)
         }
         .background(TableGround())
+        .onAppear { pick(DebugLaunch.pickedHouse) }
         .navigationTitle("Pass the phone")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The rules `-house` asks for, picked as a tap would pick them.
+    private func pick(_ rules: Set<HouseRule>) {
+        guard house.isEmpty, !rules.isEmpty else { return }
+        target = rules.target(from: house, was: target)
+        house = rules
     }
 
     private var table: Table {
@@ -144,6 +152,7 @@ struct OnThisPhonePage: View {
             // Scopone is only ever four in two teams, so asking for it pairs the table off.
             HouseRulesPicker(selection: house, seats: others.count + 1) { rules in
                 if rules.contains(.scopone) { teams = true }
+                target = rules.target(from: house, was: target)
                 house = rules
             }
             choice("Time to play a card", selection: $clock, cases: TurnClock.allCases)

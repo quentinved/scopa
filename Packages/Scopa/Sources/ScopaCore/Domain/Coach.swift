@@ -26,6 +26,8 @@ public enum Coach {
         // What a take is worth.
         /// Clears the table: a point, there and then.
         case sweeps
+        /// Cirulla: the card and what it takes add up to fifteen.
+        case makesFifteen
         case takesSettebello
         /// Coins coming over, the settebello counted among them.
         case takesCoins(Int)
@@ -149,6 +151,7 @@ public enum Coach {
                                in view: PlayerView) -> Reading {
         var notes: [Note] = []
         if sweeps { notes.append(.sweeps) }
+        if view.makesFifteen(playing: card, taking: captures) { notes.append(.makesFifteen) }
         if (captures + [card]).contains(.settebello), !captures.isEmpty { notes.append(.takesSettebello) }
         if captures.isEmpty {
             notes.append(.nothingMatches)
@@ -185,6 +188,7 @@ public enum Coach {
         }
         let taken = move.captures + [move.card]
         if view.isScopa(playing: move.card, taking: move.captures) { notes.append(.sweeps) }
+        if view.makesFifteen(playing: move.card, taking: move.captures) { notes.append(.makesFifteen) }
         if taken.contains(.settebello) { notes.append(.takesSettebello) }
         if view.isOnLastCard, view.table.count > move.captures.count { notes.append(.takesTheLeftovers) }
         let coins = taken.count { $0.suit == .coins }

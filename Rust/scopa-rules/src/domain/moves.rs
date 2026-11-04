@@ -3,6 +3,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 use crate::domain::card::Card;
+use crate::domain::cirulla::Declaration;
 use crate::domain::scoring::RoundScore;
 use crate::wire::Empty;
 
@@ -90,7 +91,9 @@ impl From<MoveError> for MoveErrorWire {
     }
 }
 
-/// What happened as a result of applying a move or advancing the game.
+/// What happened as a result of applying a move or advancing the game. `Declared` is
+/// Cirulla's: a seat's hand, or the dealer's table, declared for the scope it is worth, only
+/// ever sent at a Cirulla table, which no build that cannot read it sits at.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(from = "GameEventWire", into = "GameEventWire")]
 pub enum GameEvent {
@@ -98,6 +101,7 @@ pub enum GameEvent {
     Played { seat: usize, card: Card },
     Captured { seat: usize, cards: Vec<Card> },
     Scopa { seat: usize },
+    Declared { seat: usize, call: Declaration, cards: Vec<Card> },
     LeftoverSwept { side: usize, cards: Vec<Card> },
     RoundEnded(RoundScore),
     GameEnded { winner_side: usize },
@@ -117,6 +121,11 @@ enum GameEventWire {
     },
     Scopa {
         seat: usize,
+    },
+    Declared {
+        seat: usize,
+        call: Declaration,
+        cards: Vec<Card>,
     },
     LeftoverSwept {
         side: usize,
@@ -139,6 +148,7 @@ impl From<GameEventWire> for GameEvent {
             GameEventWire::Played { seat, card } => GameEvent::Played { seat, card },
             GameEventWire::Captured { seat, cards } => GameEvent::Captured { seat, cards },
             GameEventWire::Scopa { seat } => GameEvent::Scopa { seat },
+            GameEventWire::Declared { seat, call, cards } => GameEvent::Declared { seat, call, cards },
             GameEventWire::LeftoverSwept { side, cards } => GameEvent::LeftoverSwept { side, cards },
             GameEventWire::RoundEnded { score } => GameEvent::RoundEnded(score),
             GameEventWire::GameEnded { winner_side } => GameEvent::GameEnded { winner_side },
@@ -153,6 +163,7 @@ impl From<GameEvent> for GameEventWire {
             GameEvent::Played { seat, card } => GameEventWire::Played { seat, card },
             GameEvent::Captured { seat, cards } => GameEventWire::Captured { seat, cards },
             GameEvent::Scopa { seat } => GameEventWire::Scopa { seat },
+            GameEvent::Declared { seat, call, cards } => GameEventWire::Declared { seat, call, cards },
             GameEvent::LeftoverSwept { side, cards } => GameEventWire::LeftoverSwept { side, cards },
             GameEvent::RoundEnded(score) => GameEventWire::RoundEnded { score },
             GameEvent::GameEnded { winner_side } => GameEventWire::GameEnded { winner_side },

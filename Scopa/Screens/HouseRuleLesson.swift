@@ -130,6 +130,7 @@ struct HouseRulePage: View {
         case .reBello: reBello
         case .napola: napola
         case .assoPigliaTutto: asso
+        case .cirulla: cirulla
         }
     }
 

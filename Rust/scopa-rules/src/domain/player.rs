@@ -48,6 +48,11 @@ pub struct Player {
     /// What the table does when they sweep it. Carried like `mark`; None is the plain band.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub flourish: Option<String>,
+    /// The house rules their build can play, said by every build from Cirulla on so a host
+    /// never seats them at a table they would misread. None is an older build, which plays
+    /// `HouseRule::ORIGINAL`, or a seat this phone made up and plays itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plays: Option<HouseRules>,
 }
 
 impl Player {
@@ -63,11 +68,17 @@ impl Player {
             companion: None,
             livery: None,
             flourish: None,
+            plays: None,
         }
     }
 
     pub fn bot(id: impl Into<String>, name: impl Into<String>) -> Player {
         Player { is_bot: true, ..Player::new(id, name) }
+    }
+
+    /// Whether their build can sit at a table playing `house`. A bot is played by the host.
+    pub fn can_play(&self, house: HouseRules) -> bool {
+        self.is_bot || house.is_subset(self.plays.unwrap_or(HouseRule::ORIGINAL))
     }
 }
 

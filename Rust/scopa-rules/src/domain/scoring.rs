@@ -227,7 +227,7 @@ pub fn score(
             captures.iter().map(|pile| i32::from(pile.contains(&Card::RE_BELLO))).collect(),
         );
     }
-    if house.contains(HouseRule::Napola) {
+    if house.scores_napola() {
         sheet.add(ScoreCategory::Napola, captures.iter().map(|pile| napola(pile)).collect());
     }
     RoundScore {

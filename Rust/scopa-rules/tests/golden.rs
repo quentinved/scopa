@@ -355,6 +355,7 @@ fn note_json(note: &Note) -> Value {
         Note::TakesCoins(count) => ("takesCoins", Some(*count as i64)),
         Note::TakesCards(count) => ("takesCards", Some(*count as i64)),
         Note::TakesTheLeftovers => ("takesTheLeftovers", None),
+        Note::MakesFifteen => ("makesFifteen", None),
         Note::OnlyMove => ("onlyMove", None),
         Note::NothingMatches => ("nothingMatches", None),
         Note::CheapestToLose => ("cheapestToLose", None),

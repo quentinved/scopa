@@ -468,7 +468,7 @@ fn house_rules_on_the_wire() {
     let mut json =
         serde_json::to_value(table(2, TableOptions { house: [HouseRule::ReBello].into(), ..TableOptions::default() }))
             .unwrap();
-    json["house"] = serde_json::json!(["reBello", "cirulla"]);
+    json["house"] = serde_json::json!(["reBello", "briscola"]);
     assert_eq!(serde_json::from_value::<GameConfiguration>(json).unwrap().house, [HouseRule::ReBello].into());
 }
 
@@ -516,7 +516,10 @@ fn every_scripted_move_is_legal_and_read_off_the_view() {
         assert_eq!(deal.rule, rule);
         assert_eq!(deal.moves[0].seat, 1, "seat 1 leads when seat 0 deals");
         let mut session = GameSession::new(practice_config(&deal), 0, SeededGenerator::new(1));
-        assert_eq!(session.start_round_with(deal.deck.clone()), vec![GameEvent::Dealt]);
+        // Cirulla's hand of nine is declared as it is dealt.
+        let dealt = session.start_round_with(deal.deck.clone());
+        assert_eq!(dealt[0], GameEvent::Dealt);
+        assert_eq!(dealt.len(), if rule == HouseRule::Cirulla { 2 } else { 1 });
         assert_eq!(session.record().rounds[0].deck, deal.deck);
         assert!(session.start_round_with(deal.deck.clone()).is_empty());
         for (index, mv) in deal.moves.iter().enumerate() {

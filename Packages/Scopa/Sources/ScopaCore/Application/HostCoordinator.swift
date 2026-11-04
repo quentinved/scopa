@@ -126,9 +126,10 @@ public actor HostCoordinator {
     }
 
     /// Scopone is only ever played four in two teams, so asking for it pairs the table off.
+    /// A rule somebody seated cannot play stays off: their build would misread the table.
     public func setHouse(_ rules: Set<HouseRule>) async {
         guard session == nil else { return }
-        lobby.house = rules
+        lobby.house = rules.filter { lobby.whoCannotPlay([$0]).isEmpty }
         if rules.contains(.scopone), lobby.players.count == 4 { lobby.teams = true }
         await publishLobby()
     }
@@ -332,8 +333,11 @@ public actor HostCoordinator {
             try? await transport.send(.lobby(lobby), to: .player(player.id))
             return
         }
-        makeRoomForAPerson(over: player)
-        guard session == nil, !lobby.isFull, !lobby.players.contains(where: { $0.id == player.id }) else {
+        // A build that cannot play the table's rules would misread every move, so it is
+        // refused as a full table is, and no bot gives up a chair for it.
+        let plays = player.canPlay(lobby.house)
+        if plays { makeRoomForAPerson(over: player) }
+        guard session == nil, plays, !lobby.isFull, !lobby.players.contains(where: { $0.id == player.id }) else {
             try? await transport.send(.joinRefused, to: .player(player.id))
             return
         }

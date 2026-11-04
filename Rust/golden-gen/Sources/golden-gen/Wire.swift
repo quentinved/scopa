@@ -36,13 +36,17 @@ func wireFixture() async -> J {
     for score in scores { sample("RoundScore", score) }
     for event in [GameEvent.dealt, .played(seat: 1, card: three), .captured(seat: 0, cards: [king, three]),
                   .captured(seat: 2, cards: []), .scopa(seat: 3), .leftoverSwept(side: 1, cards: [seven]),
-                  .roundEnded(scores[1]), .gameEnded(winnerSide: 0)] { sample("GameEvent", event) }
+                  .roundEnded(scores[1]), .gameEnded(winnerSide: 0),
+                  .declared(seat: 1, call: .buona, cards: [three, .matta, Card(.ace, of: .swords)]),
+                  .declared(seat: 0, call: .trenta, cards: [king, king, seven, three])] { sample("GameEvent", event) }
     for phase in [Phase.awaitingDeal, .playing, .roundOver(scores[0]), .finished(winnerSide: 1)] { sample("Phase", phase) }
 
     sample("Player", Player(id: PlayerID(rawValue: "a"), name: "A"))
     sample("Player", Player(id: PlayerID(rawValue: "bot-2"), name: "Lucas", isBot: true))
     sample("Player", Player(id: PlayerID(rawValue: "gc:T1"), name: "Ada", mark: "m", partner: "p", honour: "h",
                             cornice: "c", companion: "dog", livery: "l", flourish: "f"))
+    sample("Player", Player(id: PlayerID(rawValue: "gc:T2"), name: "Bea", plays: Set(HouseRule.allCases)))
+    sample("Player", Player(id: PlayerID(rawValue: "gc:T3"), name: "Caro", plays: []))
 
     let tables = [
         config(2),
@@ -50,12 +54,13 @@ func wireFixture() async -> J {
                house: [.scopone, .napola, .reBello, .assoPigliaTutto]),
         config(2, target: 7, clock: .relaxed, headStart: [0, 3], openHands: true),
         config(3, house: [.napola, .reBello]),
+        config(2, target: 51, house: [.cirulla, .reBello]),
     ]
     for table in tables { sample("GameConfiguration", table) }
 
     // States and views at every phase of a game.
     for (table, seed) in [(config(2), UInt64(51)), (config(4, teams: true, openHands: true), 52),
-                          (config(3, house: [.napola]), 53)] {
+                          (config(3, house: [.napola]), 53), (config(2, target: 21, house: [.cirulla]), 54)] {
         let session = GameSession(configuration: table, rng: SeededGenerator(seed: seed))
         var states = [await session.state]
         await session.startRound()

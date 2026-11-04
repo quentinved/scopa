@@ -3,8 +3,10 @@ use std::sync::Arc;
 use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::domain::card::{Card, Rank, Suit};
+use crate::domain::cirulla;
 use crate::domain::deck;
 use crate::domain::game_state::{GameState, Phase};
+use crate::domain::house_rule::HouseRule;
 use crate::domain::player::{GameConfiguration, Player};
 use crate::domain::rules;
 
@@ -137,6 +139,11 @@ impl PlayerView {
             && captures.len() == self.table.len()
             && !self.is_on_last_card()
             && self.configuration.house.sweep_scores(card)
+    }
+
+    /// Whether taking `captures` with `card` is one of Cirulla's fifteens, at a table that plays them.
+    pub fn makes_fifteen(&self, card: Card, captures: &[Card]) -> bool {
+        self.configuration.house.contains(HouseRule::Cirulla) && cirulla::is_fifteen(card, captures)
     }
 
     /// Every set of table cards `card` may take here, under this table's rules.

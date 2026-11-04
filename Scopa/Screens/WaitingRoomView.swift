@@ -340,10 +340,20 @@ struct WaitingRoomView: View {
 
     /// Every phone sees the house rules, since they change what a card may take; only the host sets them.
     private var houseRules: some View {
-        HouseRulesPicker(selection: lobby?.house ?? [], seats: players.count, enabled: store.isHost) {
+        HouseRulesPicker(selection: lobby?.house ?? [], seats: players.count, enabled: store.isHost,
+                         held: heldRules) {
             store.setHouse($0)
         }
         .padding(.horizontal, 4)
+    }
+
+    /// The rules somebody seated is on too old a build to play, with their names.
+    private var heldRules: [HouseRule: [String]] {
+        guard let lobby else { return [:] }
+        return HouseRule.allCases.reduce(into: [:]) { held, rule in
+            let names = lobby.whoCannotPlay([rule]).map(\.name)
+            if !names.isEmpty { held[rule] = names }
+        }
     }
 
     private var targetRow: some View {

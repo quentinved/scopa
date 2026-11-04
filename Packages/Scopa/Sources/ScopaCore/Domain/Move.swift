@@ -26,6 +26,9 @@ public enum GameEvent: Hashable, Codable, Sendable {
     case played(seat: Int, card: Card)
     case captured(seat: Int, cards: [Card])
     case scopa(seat: Int)
+    /// Cirulla: a seat's hand, or the dealer's table, declared for the scope it is worth.
+    /// Only ever sent at a Cirulla table, which no build that cannot read it sits at.
+    case declared(seat: Int, call: Declaration, cards: [Card])
     case leftoverSwept(side: Int, cards: [Card])
     case roundEnded(RoundScore)
     case gameEnded(winnerSide: Int)

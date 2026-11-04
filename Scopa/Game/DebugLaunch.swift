@@ -186,6 +186,15 @@ enum DebugLaunch {
         #endif
     }
 
+    /// `-tableRules` opens the rules book from the table, as its ? does: house rules first.
+    static var opensTableRules: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-tableRules")
+        #else
+        false
+        #endif
+    }
+
     /// `-friends` opens the sheet with every way to play people you know.
     static var showsFriends: Bool {
         #if DEBUG
@@ -324,6 +333,18 @@ enum DebugLaunch {
         #endif
     }
 
+    /// `-house cirulla,reBello` with `-onThisPhone`: the rules already picked on that page.
+    static var pickedHouse: Set<HouseRule> {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        return arguments.firstIndex(of: "-house").map { index in
+            Set((arguments[safe: index + 1] ?? "").split(separator: ",").compactMap { HouseRule(rawValue: String($0)) })
+        } ?? []
+        #else
+        []
+        #endif
+    }
+
     /// `-onThisPhone` opens the page that seats friends and bots on this phone.
     static var showsLocalTable: Bool {
         #if DEBUG
@@ -422,8 +443,8 @@ enum DebugLaunch {
     }
 
     /// `-highlight settebello` puts that plate on the cloth every few seconds, as `-sweep`
-    /// does the band. Also `reBello`, `napola` and `asso`. With `-sweep` it rides above the
-    /// band, as on a sweep that took it.
+    /// does the band. Also `reBello`, `napola`, `asso`, and Cirulla's `fifteen`, `buona`,
+    /// `decino` and `quindici`. With `-sweep` it rides above the band, as on a sweep that took it.
     static var highlight: TableHighlight? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
@@ -432,6 +453,11 @@ enum DebugLaunch {
         case "reBello": return .reBello
         case "napola": return .napola(points: 4)
         case "asso": return .assoPigliaTutto(Card(.ace, of: .cups))
+        case "fifteen": return .fifteen([Card(.five, of: .clubs), Card(.king, of: .swords)])
+        case "buona": return .declared(.buona, [Card(.ace, of: .clubs), Card(.three, of: .swords), .matta])
+        case "decino": return .declared(.decino, [Card(.six, of: .coins), Card(.six, of: .cups), Card(.six, of: .clubs)])
+        case "quindici":
+            return .declared(.quindici, [Card(.two, of: .cups), Card(.three, of: .clubs), Card(.four, of: .swords), Card(.six, of: .coins)])
         default: return nil
         }
         #else
@@ -989,6 +1015,16 @@ enum DebugLaunch {
         store.pretendsInvited = arguments.contains("-invited")
         let seated = arguments.firstIndex(of: "-bots").flatMap { Int(arguments[safe: $0 + 1] ?? "") } ?? 0
         for _ in 0..<seated { store.addBot() }
+        // `-house cirulla` sets the table's rules as the host would, the target with them.
+        let house = Self.house(in: arguments)
+        if !house.isEmpty { Task { try? await Task.sleep(for: .seconds(1)); store.setHouse(house) } }
+    }
+
+    /// `-house scopone,napola`: the raw names, comma separated.
+    private static func house(in arguments: [String]) -> Set<HouseRule> {
+        arguments.firstIndex(of: "-house").map { index in
+            Set((arguments[safe: index + 1] ?? "").split(separator: ",").compactMap { HouseRule(rawValue: String($0)) })
+        } ?? []
     }
 
     /// `-startTable`, taking `-seats`, `-bots`, `-teams`, `-clock`, `-target` and
@@ -1005,9 +1041,7 @@ enum DebugLaunch {
         }
         let clock = arguments.firstIndex(of: "-clock").flatMap { TurnClock(rawValue: arguments[safe: $0 + 1] ?? "") } ?? .default
         let target = arguments.firstIndex(of: "-target").flatMap { Int(arguments[safe: $0 + 1] ?? "") } ?? 11
-        let house = arguments.firstIndex(of: "-house").map { index in
-            Set((arguments[safe: index + 1] ?? "").split(separator: ",").compactMap { HouseRule(rawValue: String($0)) })
-        } ?? []
+        let house = Self.house(in: arguments)
         store.playOnThisDevice(
             seats: chairs,
             teams: arguments.contains("-teams") && names.count == 4,

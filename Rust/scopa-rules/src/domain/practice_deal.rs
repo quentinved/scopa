@@ -49,6 +49,7 @@ impl HouseRule {
             HouseRule::AssoPigliaTutto => asso(),
             HouseRule::ReBello => re_bello(),
             HouseRule::Scopone => scopone(),
+            HouseRule::Cirulla => cirulla(),
         }
     }
 }
@@ -134,6 +135,30 @@ fn re_bello() -> PracticeDeal {
             you(Card::SETTEBELLO, &[c(Three, Cups), c(Four, Swords)]),
             seat(1, c(Knave, Clubs), &[]),
             you(c(Two, Swords), &[c(Two, Clubs)]),
+        ],
+    }
+}
+
+/// Your hand of nine is declared at the deal; your ace sweeps a table with no ace on it,
+/// your 5 makes fifteen with the king laid on the empty table, and your 3 takes the last.
+fn cirulla() -> PracticeDeal {
+    PracticeDeal {
+        rule: HouseRule::Cirulla,
+        seats: 2,
+        deck: deck::stacked(
+            &[c(King, Swords), c(Six, Coins), c(Two, Clubs), c(Knave, Clubs)],
+            &[vec![
+                vec![c(Ace, Cups), c(Three, Swords), c(Five, Clubs)],
+                vec![c(Four, Swords), c(King, Clubs), c(Three, Coins)],
+            ]],
+        ),
+        moves: vec![
+            seat(1, c(Four, Swords), &[]),
+            you(c(Ace, Cups), &[c(King, Swords), c(Six, Coins), c(Two, Clubs), c(Knave, Clubs), c(Four, Swords)]),
+            seat(1, c(King, Clubs), &[]),
+            you(c(Five, Clubs), &[c(King, Clubs)]),
+            seat(1, c(Three, Coins), &[]),
+            you(c(Three, Swords), &[c(Three, Coins)]),
         ],
     }
 }

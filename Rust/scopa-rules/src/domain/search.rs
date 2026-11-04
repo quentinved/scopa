@@ -264,7 +264,7 @@ pub(crate) fn estimate(state: &GameState, round: &Round) -> Lanes {
         value = add(value, holder_odds(Card::RE_BELLO, piles, sides));
     }
     // A napola already in a pile is as good as scored; one still to be made is not guessed at.
-    if config.house.contains(HouseRule::Napola) {
+    if config.house.scores_napola() {
         for side in 0..sides.min(4) {
             value[side] += f64::from(scoring::napola(&piles[side]));
         }

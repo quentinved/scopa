@@ -23,6 +23,7 @@ func messagesFixture() async -> J {
     let ada = Player(id: PlayerID(rawValue: "gc:T1"), name: "Ada", mark: "sail", livery: "iride")
     let bea = Player(id: PlayerID(rawValue: "a_01J"), name: "Bea")
     let bot = Player(id: PlayerID(rawValue: "bot-2"), name: "Lucas", isBot: true)
+    let caro = Player(id: PlayerID(rawValue: "a_02K"), name: "Caro", plays: Set(HouseRule.allCases))
     let three = Card(.three, of: .cups), seven = Card.settebello
 
     // A game to take a view, events and a record from.
@@ -42,10 +43,12 @@ func messagesFixture() async -> J {
                      primiera: .classic, ties: .shared, house: [.napola], gameID: "6F1C2A8E-0000-4000-8000-000000000001",
                      houseStep: 4, takesForfeits: true, leftEarly: bea.id)
     let plain = Lobby(host: ada)
+    let genova = Lobby(host: caro, players: [caro, bot], targetScore: 51, house: [.cirulla, .reBello])
 
     for reaction in Reaction.allCases { sample("Reaction", reaction) }
     sample("Lobby", plain)
     sample("Lobby", full)
+    sample("Lobby", genova)
 
     let messages: [GameMessage] = [
         .join(ada), .join(bot), .leave(bea.id), .play(Move(seat: 1, card: three)),
@@ -53,7 +56,9 @@ func messagesFixture() async -> J {
         .react(.bravo), .react(.confetti), .forfeit, .lobby(plain), .lobby(full), .joinRefused, .view(view),
         .events(events), .events([]), .rejected(.notYourTurn(expectedSeat: 2)), .rejected(.cardNotInHand),
         .playerLeft(bea.id), .reacted(player: ada.id, reaction: .fortuna), .record(record),
-        .playerReturned(bea.id), .tableClosed,
+        .playerReturned(bea.id), .tableClosed, .join(caro), .lobby(genova),
+        .events([.dealt, .declared(seat: 0, call: .quindici, cards: [three, seven, Card(.five, of: .cups)]),
+                 .declared(seat: 1, call: .decino, cards: [three, three, .matta])]),
     ]
     for message in messages { sample("GameMessage", message) }
     for message in [GameMessage.join(ada), .forfeit, .reacted(player: bea.id, reaction: .no)] {

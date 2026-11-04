@@ -333,6 +333,8 @@ struct TableScreen: View {
     /// opponent's, so it can be watched without waiting for a real one. Both together are a
     /// sweep that took the prize; `-holdSweep` plays it once and leaves it up.
     private func repeatMoments() async {
+        // Once the table is dealt, so the book opens on its house rules.
+        if DebugLaunch.opensTableRules { try? await Task.sleep(for: .seconds(2)); showsRules = true }
         let sweeps = DebugLaunch.repeatsSweep
         let kind = DebugLaunch.highlight
         guard sweeps || kind != nil else { return }
@@ -400,6 +402,7 @@ struct TableScreen: View {
             .task(id: flight?.id) { await runFlight() }
             .task(id: pilePop?.id) { await fadePilePop() }
             .task(id: highlight?.id) { await fadeHighlight() }
+            .task(id: store.declarations?.id) { await announceDeclarations() }
             .sensoryFeedback(trigger: store.lastPlay?.id) { _, _ in playFeedback() }
             .sensoryFeedback(trigger: selection.card) { _, picked in picked == nil ? nil : Haptic.pick }
             .onChange(of: view.map(turnIsShown) == true && !gameIsOver) { was, now in feelTurn(was: was, now: now) }
@@ -685,6 +688,19 @@ struct TableScreen: View {
     private func showHighlight(_ kind: TableHighlight, by name: String) {
         withAnimation(.spring(duration: 0.32, bounce: 0.3)) { highlight = HighlightMoment(kind: kind, by: name) }
         kind.feel(mine: name.isEmpty)
+    }
+
+    /// Cirulla's declarations at a deal, one plate after another once the cards are down:
+    /// after the move that emptied the hands and the deal's banner, when there was one.
+    private func announceDeclarations() async {
+        guard let calls = store.declarations, let view else { return }
+        try? await Task.sleep(for: .seconds(calls.afterAPlay ? 3.2 : 1.2))
+        for call in calls.calls where !Task.isCancelled {
+            let kind = TableHighlight.declared(call.call, call.cards)
+            let mine = call.seat == view.seat
+            showHighlight(kind, by: mine ? "" : call.name)
+            try? await Task.sleep(for: .seconds(kind.length(mine: mine) + 0.5))
+        }
     }
 
     /// Shorter than the sweep's banner: a prize is worth stopping for, not worth

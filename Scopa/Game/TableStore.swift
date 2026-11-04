@@ -71,6 +71,8 @@ final class TableStore {
     /// The last card anyone played. Replaced on every move, so the screen keys its callout on
     /// the id rather than the value.
     private(set) var lastPlay: Play?
+    /// Cirulla's declarations at the last deal, for the table to show one by one.
+    private(set) var declarations: TableDeclarations?
     /// How the last round scored. The finished-game summary needs it, because the phase there
     /// carries the winner rather than the breakdown.
     private(set) var lastRoundScore: RoundScore?
@@ -589,7 +591,8 @@ final class TableStore {
     private var localPlayer: Player {
         Player(id: PlayerID(rawValue: Device.id), name: playerName, mark: seatMark.wireValue,
                honour: challenges.honourOnWire, cornice: cornice.wireValue,
-               companion: companion.wireValue, livery: livery.wireValue, flourish: flourish.wireValue)
+               companion: companion.wireValue, livery: livery.wireValue, flourish: flourish.wireValue,
+               plays: Set(HouseRule.allCases))
     }
 
     // MARK: Hosting
@@ -665,7 +668,11 @@ final class TableStore {
 
     func setHouse(_ rules: Set<HouseRule>) {
         guard case .host(let coordinator) = backend else { return }
-        Task { await coordinator.setHouse(rules) }
+        let target = lobby.map { rules.target(from: $0.house, was: $0.targetScore) }
+        Task {
+            await coordinator.setHouse(rules)
+            if let target { await coordinator.setTargetScore(target) }
+        }
     }
 
     func setTargetScore(_ score: Int) {
@@ -1280,6 +1287,8 @@ final class TableStore {
         me.companion = companion.wireValue
         me.livery = livery.wireValue
         me.flourish = flourish.wireValue
+        // So a host never seats this phone at a table its build would misread.
+        me.plays = Set(HouseRule.allCases)
         return me
     }
 
@@ -3293,6 +3302,10 @@ final class TableStore {
             leftovers = digest.leftovers.map { Leftovers(side: $0.side, cards: $0.cards) }
         }
         if let score = digest.roundScore { noteRoundEnd(score) }
+        if !digest.declarations.isEmpty {
+            declarations = TableDeclarations(digest.declarations.map { ($0.seat, name(ofSeat: $0.seat), $0.call, $0.cards) },
+                                             afterAPlay: digest.played != nil)
+        }
         notePlay(digest)
         // A sweep has its own banner, so it keeps the floor.
         if digest.isRefill, !digest.sweeps { notice = .dealt }

@@ -136,12 +136,12 @@ public struct Bot: Hashable, Sendable {
     }
 
     /// What the table's house rules add to a pile: the re bello is priced like the
-    /// settebello, and the low coins a napola is built from count twice.
+    /// settebello, and the low coins a napola (or Cirulla's piccola) is built from count twice.
     static func houseValue(of cards: [Card], in view: PlayerView) -> Int {
         let house = view.configuration.house
         var value = 0
         if house.contains(.reBello), cards.contains(.reBello) { value += Weight.settebello }
-        if house.contains(.napola) { value += cards.count { $0.suit == .coins && $0.rank <= .three } * Weight.coin }
+        if house.scoresNapola { value += cards.count { $0.suit == .coins && $0.rank <= .three } * Weight.coin }
         return value
     }
 

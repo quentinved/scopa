@@ -1,4 +1,5 @@
 use crate::domain::card::Card;
+use crate::domain::cirulla::Declaration;
 use crate::domain::moves::GameEvent;
 use crate::domain::scoring::RoundScore;
 
@@ -16,6 +17,8 @@ pub struct EventDigest {
     pub captured: Vec<Card>,
     /// The seat that cleared the table, when one did.
     pub swept_seat: Option<usize>,
+    /// What Cirulla declared as the cards went out, in order: hands, or the dealer's table.
+    pub declarations: Vec<(usize, Declaration, Vec<Card>)>,
     /// The round's last cards and the side that swept them up. Nobody plays these, so the
     /// screen has to carry them itself. None once a fresh deal has spent them, which is why
     /// the events are read in order rather than merely counted.
@@ -52,6 +55,7 @@ impl EventDigest {
                 }
                 GameEvent::Captured { cards, .. } => digest.captured = cards.clone(),
                 GameEvent::Scopa { seat } => digest.swept_seat = Some(*seat),
+                GameEvent::Declared { seat, call, cards } => digest.declarations.push((*seat, *call, cards.clone())),
                 GameEvent::LeftoverSwept { side, cards } => {
                     digest.leftovers = Some((*side, cards.clone()));
                     digest.touches_leftovers = true;
