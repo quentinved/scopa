@@ -1172,6 +1172,22 @@
         }
       }
     },
+    "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. Today's deal and the weekly bonus share one panel under the doors, each saying what it pays, and the album has a door of its own." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La porte Classé s'appelle maintenant En ligne, et elle passe en premier sur l'accueil : de vrais joueurs à votre niveau, pour la ligue ou une partie amicale. La donne du jour et le bonus de la semaine partagent un panneau sous les portes, chacun avec ce qu'il rapporte, et l'album a sa propre porte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. La smazzata del giorno e il bonus della settimana stanno in un solo riquadro sotto le porte, ognuno con quello che paga, e l'album ha una porta tutta sua."
+          }
+        }
+      }
+    },
     "They make fifteen: all yours" : {
       "localizations" : {
         "fr" : {
