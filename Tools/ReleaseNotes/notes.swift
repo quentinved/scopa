@@ -11,41 +11,57 @@ import Foundation
 let releaseNotes: [String: [String: String]] = [
     "1.5.1": [
         "en-US": """
-        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, and three boosters.
+        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, three boosters, and a puzzle a day.
 
         • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
         • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
         • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • A puzzle a day on the back of today's deal, where the obvious move loses.
+        • Postcards for the games worth telling, and a widget for your home screen.
+        • Cirulla, Genoa's own game, at your own tables too.
+        • The cloth's light follows the hour, and Caldarroste joins the songs for November.
         • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
         • Online comes first in the lobby, and the album has a door of its own.
         """,
 
         "en-GB": """
-        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, and three boosters.
+        Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, three boosters, and a puzzle a day.
 
         • Ten new regions past Lombardia, from Emilia-Romagna to Monte Bianco, then home to Genova for its own game, Cirulla. Each ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some easy, a few just silly.
         • Five lives in the campaign: a loss costs one, a win never does, and one comes back every twenty minutes. Beat a boss and they all come back.
         • Three boosters for campaign games: Undo your last play, a Hint for the best card, a Peek at the deck.
+        • A puzzle a day on the back of today's deal, where the obvious move loses.
+        • Postcards for the games worth telling, and a widget for your home screen.
+        • Cirulla, Genoa's own game, at your own tables too.
+        • The cloth's light follows the hour, and Caldarroste joins the songs for November.
         • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
         • Online comes first in the lobby, and the album has a door of its own.
         """,
 
         "fr-FR": """
-        Merci de jouer à Scopa Bella ! Soixante nouvelles tables de campagne avec un boss au bout de chaque région, des vies, et trois bonus.
+        Merci de jouer à Scopa Bella ! Soixante nouvelles tables de campagne avec un boss au bout de chaque région, des vies, trois bonus, et une énigme par jour.
 
         • Dix nouvelles régions après la Lombardia, de l'Émilie-Romagne au Mont Blanc, puis retour à Gênes pour son jeu à elle, la Cirulla. Chacune se termine par un boss : Nonna Pina, Fra Leone, Nessuno, et même la Bora. Des tables dures, d'autres faciles, et quelques-unes loufoques.
         • Cinq vies dans la campagne : une défaite en coûte une, une victoire jamais, et une vie revient toutes les vingt minutes. Battez un boss et elles reviennent toutes.
         • Trois bonus pour les parties de campagne : Annuler votre dernier coup, un Conseil pour la meilleure carte, un Coup d'œil au talon.
+        • Une énigme par jour au dos de la donne du jour, où le coup évident perd.
+        • Des cartes postales pour les parties qui méritent d'être racontées, et un widget pour votre écran d'accueil.
+        • La Cirulla, le jeu de Gênes, aussi à vos propres tables.
+        • La lumière du tapis suit l'heure, et Caldarroste rejoint les chansons pour novembre.
         • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement.
         • En ligne passe en tête du salon, et l'album a sa propre porte.
         """,
 
         "it": """
-        Grazie di giocare a Scopa Bella! Sessanta nuovi tavoli di campagna con un boss alla fine di ogni regione, le vite, e tre aiuti.
+        Grazie di giocare a Scopa Bella! Sessanta nuovi tavoli di campagna con un boss alla fine di ogni regione, le vite, tre aiuti, e un enigma al giorno.
 
         • Dieci nuove regioni dopo la Lombardia, dall'Emilia-Romagna al Monte Bianco, e poi di nuovo a Genova per il suo gioco, la Cirulla. Ognuna finisce con un boss: Nonna Pina, Fra Leone, Nessuno, perfino la Bora. Tavoli duri, altri facili, e qualcuno proprio sciocco.
         • Cinque vite nella campagna: una sconfitta ne costa una, una vittoria mai, e ne torna una ogni venti minuti. Batti un boss e tornano tutte.
         • Tre aiuti per le partite di campagna: Annulla l'ultima giocata, un Consiglio per la carta migliore, una Sbirciata al mazzo.
+        • Un enigma al giorno sul retro della smazzata del giorno, dove la mossa ovvia perde.
+        • Cartoline per le partite da raccontare, e un widget per la tua schermata Home.
+        • La Cirulla, il gioco di Genova, anche ai tuoi tavoli.
+        • La luce del tappeto segue l'ora, e Caldarroste si aggiunge alle canzoni per novembre.
         • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica.
         • Online viene per primo nella sala, e l'album ha una porta tutta sua.
         """,

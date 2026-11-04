@@ -10,7 +10,7 @@ struct ReleaseNoteArt: View {
     /// Named in `Content/releases.json` by the case's own name.
     enum Kind: String, Hashable, Codable {
         case journey, lobby, volumes, wheel, medals, board, house, cloths, oneTap, videos, codes
-        case houseRules, songs, noAds, patron, lives, boosters
+        case houseRules, songs, noAds, patron, lives, boosters, puzzle, postcard, widget
     }
 
     let kind: Kind
@@ -34,6 +34,9 @@ struct ReleaseNoteArt: View {
         case .patron: patron
         case .lives: lives
         case .boosters: boosters
+        case .puzzle: puzzle
+        case .postcard: postcard
+        case .widget: widget
         }
     }
 

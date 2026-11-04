@@ -35332,6 +35332,166 @@
           }
         }
       }
+    },
+    "A puzzle a day" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une énigme par jour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un enigma al giorno"
+          }
+        }
+      }
+    },
+    "Once today's deal is played, its tile turns over: a last deal with every card face up, where the obvious move loses. One move on Monday, up to three by Sunday, one try, and a few denari when you find it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une fois la donne du jour jouée, sa tuile se retourne : une dernière donne, toutes les cartes à découvert, où le coup évident perd. Un coup le lundi, jusqu'à trois le dimanche, un seul essai, et quelques denari si vous trouvez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giocata la smazzata del giorno, la sua tessera si gira: un'ultima mano con tutte le carte scoperte, dove la mossa ovvia perde. Una mossa il lunedì, fino a tre la domenica, un solo tentativo, e qualche denaro se la trovi."
+          }
+        }
+      }
+    },
+    "Postcards" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes postales"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartoline"
+          }
+        }
+      }
+    },
+    "After a game worth telling, a comeback, four sweeps in a round, a region finished, the summary offers a postcard of it. Send it to whoever should have been there." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après une partie qui mérite d'être racontée, une remontée, quatre scopas dans une manche, une région terminée, le résumé vous en propose une carte postale. Envoyez-la à ceux qui auraient dû être là."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo una partita da raccontare, una rimonta, quattro scope in una mano, una regione finita, il riepilogo te ne offre una cartolina. Mandala a chi avrebbe dovuto esserci."
+          }
+        }
+      }
+    },
+    "A widget with your league, the days left in the season and today's deal. Touch and hold your home screen, tap Edit, then Add Widget, and pick Scopa." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget avec votre ligue, les jours qui restent dans la saison et la donne du jour. Touchez longuement votre écran d'accueil, touchez Modifier, puis Ajouter un widget, et choisissez Scopa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un widget con la tua lega, i giorni che restano nella stagione e la smazzata del giorno. Tieni premuto sulla schermata Home, tocca Modifica, poi Aggiungi widget, e scegli Scopa."
+          }
+        }
+      }
+    },
+    "Cirulla, at your own table" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Cirulla, à votre table"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Cirulla, al tuo tavolo"
+          }
+        }
+      }
+    },
+    "Genoa's own game is a house rule now: take what makes fifteen, an ace sweeps the table, and a weak hand scores at the deal. Pick it for a game with friends or on this phone, or learn it at La Superba." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jeu de Gênes devient une règle maison : on prend ce qui fait quinze, l'as rafle la table, et une main faible marque à la donne. Choisissez-la pour une partie entre amis ou sur ce téléphone, ou apprenez-la à La Superba."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il gioco di Genova ora è una regola della casa: si prende ciò che fa quindici, l'asso piglia tutto, e una mano bassa fa punti alla distribuzione. Sceglila per una partita con gli amici o su questo telefono, o imparala a La Superba."
+          }
+        }
+      }
+    },
+    "The cloth follows the time of day: cool in the morning, golden late in the afternoon, lamplit at night. Prefer daylight? It turns off in Settings." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tapis suit l'heure du jour : frais le matin, doré en fin d'après-midi, sous la lampe le soir. Vous préférez la lumière du jour ? Ça se coupe dans les Réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tappeto segue l'ora del giorno: fresco la mattina, dorato nel tardo pomeriggio, sotto la lampada la sera. Preferisci la luce del giorno? Si spegne nelle Impostazioni."
+          }
+        }
+      }
+    },
+    "Caldarroste" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caldarroste"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caldarroste"
+          }
+        }
+      }
+    },
+    "A new song in the shop for November: an osteria tune for St Martin's summer, accordion first, then the mandolin." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une nouvelle chanson dans la boutique pour novembre : un air d'osteria pour l'été de la Saint-Martin, l'accordéon d'abord, puis la mandoline."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una canzone nuova nel negozio per novembre: un'aria d'osteria per l'estate di San Martino, prima la fisarmonica, poi il mandolino."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
