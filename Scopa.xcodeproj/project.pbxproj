@@ -14,16 +14,71 @@
 		AAB1ABD0304B9708007381E8 /* ScopaRelay in Frameworks */ = {isa = PBXBuildFile; productRef = AAB1ABD1304B9708007381E8 /* ScopaRelay */; };
 		AAB1ABD2304B9708007381E8 /* ScopaProfile in Frameworks */ = {isa = PBXBuildFile; productRef = AAB1ABD3304B9708007381E8 /* ScopaProfile */; };
 		AAB1AD02304B9708007381E8 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = AAB1AD01304B9708007381E8 /* GoogleMobileAds */; };
+		AAB1AE0A304B9708007381E8 /* ScopaCore in Frameworks */ = {isa = PBXBuildFile; productRef = AAB1AE09304B9708007381E8 /* ScopaCore */; };
+		AAB1AE0C304B9708007381E8 /* ScopaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AAB1AE01304B9708007381E8 /* ScopaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AAB1AE0E304B9708007381E8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAB1ABA2304B9708007381E8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AAB1AE00304B9708007381E8;
+			remoteInfo = ScopaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AAB1AE0B304B9708007381E8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AAB1AE0C304B9708007381E8 /* ScopaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		AAB1ABAA304B9708007381E8 /* Scopa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Scopa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAB1AE01304B9708007381E8 /* ScopaWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ScopaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AAB1AE0F304B9708007381E8 /* Exceptions for "Scopa" folder in "ScopaWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Design/LeagueLaurel.swift,
+				Design/LeagueLook.swift,
+				Design/MedalShapes.swift,
+				Design/Palette.swift,
+				Design/StandingWords.swift,
+				Design/TableFelt.swift,
+				Localizable.xcstrings,
+				Widget/WidgetFaces.swift,
+				Widget/WidgetPieces.swift,
+				Widget/WidgetReading.swift,
+				Widget/WidgetSnapshot.swift,
+			);
+			target = AAB1AE00304B9708007381E8 /* ScopaWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AAB1ABAC304B9708007381E8 /* Scopa */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AAB1AE0F304B9708007381E8 /* Exceptions for "Scopa" folder in "ScopaWidget" target */,
+			);
 			path = Scopa;
+			sourceTree = "<group>";
+		};
+		AAB1AE02304B9708007381E8 /* ScopaWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ScopaWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +98,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAB1AE04304B9708007381E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAB1AE0A304B9708007381E8 /* ScopaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -50,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				AAB1ABAC304B9708007381E8 /* Scopa */,
+				AAB1AE02304B9708007381E8 /* ScopaWidget */,
 				AAB1ABAB304B9708007381E8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -58,6 +122,7 @@
 			isa = PBXGroup;
 			children = (
 				AAB1ABAA304B9708007381E8 /* Scopa.app */,
+				AAB1AE01304B9708007381E8 /* ScopaWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,10 +137,12 @@
 				AAB1ABA6304B9708007381E8 /* Sources */,
 				AAB1ABA7304B9708007381E8 /* Frameworks */,
 				AAB1ABA8304B9708007381E8 /* Resources */,
+				AAB1AE0B304B9708007381E8 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				AAB1AE0D304B9708007381E8 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				AAB1ABAC304B9708007381E8 /* Scopa */,
@@ -94,6 +161,29 @@
 			productReference = AAB1ABAA304B9708007381E8 /* Scopa.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AAB1AE00304B9708007381E8 /* ScopaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAB1AE06304B9708007381E8 /* Build configuration list for PBXNativeTarget "ScopaWidget" */;
+			buildPhases = (
+				AAB1AE03304B9708007381E8 /* Sources */,
+				AAB1AE04304B9708007381E8 /* Frameworks */,
+				AAB1AE05304B9708007381E8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AAB1AE02304B9708007381E8 /* ScopaWidget */,
+			);
+			name = ScopaWidget;
+			packageProductDependencies = (
+				AAB1AE09304B9708007381E8 /* ScopaCore */,
+			);
+			productName = ScopaWidget;
+			productReference = AAB1AE01304B9708007381E8 /* ScopaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -106,6 +196,9 @@
 				TargetAttributes = {
 					AAB1ABA9304B9708007381E8 = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					AAB1AE00304B9708007381E8 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -130,12 +223,20 @@
 			projectRoot = "";
 			targets = (
 				AAB1ABA9304B9708007381E8 /* Scopa */,
+				AAB1AE00304B9708007381E8 /* ScopaWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		AAB1ABA8304B9708007381E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAB1AE05304B9708007381E8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -152,7 +253,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAB1AE03304B9708007381E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AAB1AE0D304B9708007381E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AAB1AE00304B9708007381E8 /* ScopaWidget */;
+			targetProxy = AAB1AE0E304B9708007381E8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AAB1ABB3304B970A007381E8 /* Debug */ = {
@@ -368,6 +484,70 @@
 			};
 			name = Release;
 		};
+		AAB1AE07304B9708007381E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ScopaWidget/ScopaWidget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7WBNUC3KR9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ScopaWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Scopa;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.5.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quentinvedrenne.scopa.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AAB1AE08304B9708007381E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ScopaWidget/ScopaWidget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7WBNUC3KR9;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ScopaWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Scopa;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.5.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.quentinvedrenne.scopa.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -385,6 +565,15 @@
 			buildConfigurations = (
 				AAB1ABB6304B970A007381E8 /* Debug */,
 				AAB1ABB7304B970A007381E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAB1AE06304B9708007381E8 /* Build configuration list for PBXNativeTarget "ScopaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAB1AE07304B9708007381E8 /* Debug */,
+				AAB1AE08304B9708007381E8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -444,6 +633,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AAB1AD00304B9708007381E8 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
 			productName = GoogleMobileAds;
+		};
+		AAB1AE09304B9708007381E8 /* ScopaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AAB1ABC0304B9708007381E8 /* XCLocalSwiftPackageReference "Packages/Scopa" */;
+			productName = ScopaCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

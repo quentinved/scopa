@@ -23,6 +23,8 @@ final class ReleaseDesk {
         var version: String?
         /// A first launch rather than an update, which changes the words and not the gift.
         var isWelcome = false
+        /// The widget's gift alone, which is thanked for in words of its own.
+        var isWidget = false
         var startsOpen = false
         var page = 0
         /// Asked for with a debug flag, so closing it writes nothing down.
@@ -45,6 +47,9 @@ final class ReleaseDesk {
     /// The moment has been up and closed since launch, so the lobby clearing again after a
     /// sheet does not bring it back. Static, as the lobby that holds the desk can be rebuilt.
     private static var isDone = false
+    /// The gifts put up since launch. One closed unopened waits for the next launch, but one
+    /// owed since, like the widget's when it is placed with the app in the background, does not.
+    private static var offered: Set<String> = []
 
     /// A phone that has never seen the rules is a fresh install: there is nothing new to it,
     /// so the version is written down at once and only the welcome is owed. A phone that has
@@ -63,18 +68,19 @@ final class ReleaseDesk {
 
     /// Puts the moment up if anything is owed. `paid` is every key in the ledger.
     func check(paid: Set<String>) {
-        guard moment == nil, !Self.isDone else { return }
-        if let forced = Self.forced { moment = forced; return }
+        guard moment == nil else { return }
+        if !Self.isDone, let forced = Self.forced { moment = forced; return }
         guard !Self.isQuiet else { return }
-        let parts = owedGifts(paid: paid)
-        let notes = isUpdate ? Releases.current.flatMap { $0.notes.isEmpty ? nil : $0.version } : nil
+        let parts = owedGifts(paid: paid).filter { !Self.offered.contains($0.key) }
+        let notes = isUpdate && !Self.isDone
+            ? Releases.current.flatMap { $0.notes.isEmpty ? nil : $0.version } : nil
         guard !parts.isEmpty || notes != nil else {
             if isUpdate { markSeen() }
             return
         }
         let onlyWelcome = parts.allSatisfy { $0.key == Releases.welcome.key }
-        moment = Moment(gift: parts.isEmpty ? nil : .together(parts), parts: parts,
-                        version: notes, isWelcome: !isUpdate && onlyWelcome)
+        moment = Moment(gift: parts.isEmpty ? nil : .together(parts), parts: parts, version: notes,
+                        isWelcome: !isUpdate && onlyWelcome, isWidget: parts == [HomeWidget.gift] && notes == nil)
     }
 
     /// Opens the parcel: pays each gift under its own key, and leaves the packs of the ones
@@ -89,6 +95,7 @@ final class ReleaseDesk {
     /// Marks the pages read. A gift is left to the ledger: one not claimed is owed still.
     func close() {
         if moment?.isForced == false { markSeen() }
+        Self.offered.formUnion(moment?.parts.map(\.key) ?? [])
         moment = nil
         Self.isDone = true
     }
@@ -97,6 +104,7 @@ final class ReleaseDesk {
         var owed = [Releases.welcome]
         if let gift = Releases.current?.gift, gift.key != Releases.welcome.key,
            defaults.string(forKey: Key.giftFor) == Releases.version { owed.append(gift) }
+        if HomeWidget.wasPlaced { owed.append(HomeWidget.gift) }
         return owed.filter { !paid.contains($0.key) }
     }
 
@@ -124,6 +132,10 @@ final class ReleaseDesk {
         }
         if let page = DebugLaunch.whatsNewPage {
             return Moment(version: Releases.latestNotes?.version, page: page, isForced: true)
+        }
+        if let gift = DebugLaunch.widgetGift {
+            return Moment(gift: HomeWidget.gift, parts: [HomeWidget.gift], isWidget: true,
+                          startsOpen: gift == .opened, isForced: true)
         }
         #endif
         return nil

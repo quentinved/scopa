@@ -46,6 +46,7 @@ struct SettingsSheet: View {
                     soundGroup
                     lookGroup
                     if LadderIcon.isSupported { iconGroup.id("icons") }
+                    HomeWidgetGroup()
                     gameCenterGroup
                     if ads.adsAreOn || ads.pass.isOwned { AdFreeGroup(pass: ads.pass) }
                     helpGroup

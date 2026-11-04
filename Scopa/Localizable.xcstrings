@@ -32947,6 +32947,22 @@
         }
       }
     },
+    "Dealt, and waiting for you" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servie, elle vous attend"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servita, ti aspetta"
+          }
+        }
+      }
+    },
     "Hint" : {
       "localizations" : {
         "fr" : {
@@ -33027,6 +33043,22 @@
         }
       }
     },
+    "Scopa on your home screen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa sur votre écran d'accueil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa nella schermata Home"
+          }
+        }
+      }
+    },
     "Send a postcard" : {
       "localizations" : {
         "fr" : {
@@ -33055,6 +33087,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riprende la tua ultima carta, e tutto quello che il tavolo ha giocato dopo. Nessuno ha visto niente."
+          }
+        }
+      }
+    },
+    "Thank you for keeping Scopa on your home screen. The house has put something by for you." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci de garder Scopa sur votre écran d'accueil. La maison vous a mis quelque chose de côté."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie di tenere Scopa nella schermata Home. La casa ha messo da parte qualcosa per te."
           }
         }
       }
@@ -33091,6 +33139,22 @@
         }
       }
     },
+    "Touch and hold an empty spot on your home screen, tap Edit › Add Widget (or +), then pick Scopa." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenez le doigt sur un espace vide de l'écran d'accueil, touchez Modifier › Ajouter un widget (ou +), puis choisissez Scopa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca e tieni premuto uno spazio vuoto della schermata Home, tocca Modifica › Aggiungi widget (o +), poi scegli Scopa."
+          }
+        }
+      }
+    },
     "Undo" : {
       "localizations" : {
         "fr" : {
@@ -33123,6 +33187,22 @@
         }
       }
     },
+    "Widget" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
+          }
+        }
+      }
+    },
     "Wish you were here!" : {
       "localizations" : {
         "fr" : {
@@ -33151,6 +33231,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vinta da %lld punti sotto"
+          }
+        }
+      }
+    },
+    "Your league" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre ligue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua lega"
+          }
+        }
+      }
+    },
+    "Your league and today's deal at a glance" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre ligue et la donne du jour en un coup d'œil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua lega e la smazzata del giorno a colpo d'occhio"
+          }
+        }
+      }
+    },
+    "Your league, the days left in the season and today's deal." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre ligue, les jours qui restent à la saison et la donne du jour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua lega, i giorni che restano alla stagione e la smazzata del giorno."
           }
         }
       }

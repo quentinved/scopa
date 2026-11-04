@@ -19,7 +19,10 @@ private struct ReleaseMomentHost: ViewModifier {
     let openPacks: (PackTier.Shelf) -> Void
 
     @State private var desk = ReleaseDesk()
+    /// Each return to the front, for a widget placed while the app was away.
+    @State private var returns = 0
     @Environment(LadderCeremony.self) private var ceremony: LadderCeremony?
+    @Environment(\.scenePhase) private var scenePhase
 
     private var canCheck: Bool { isClear && purse.isReady && ceremony?.showing == nil }
 
@@ -35,13 +38,15 @@ private struct ReleaseMomentHost: ViewModifier {
             }
             .animation(.easeOut(duration: 0.3), value: desk.moment)
             // A beat after the lobby settles, and after the league ceremony has had its turn
-            // to arrive: it asks 1.2 s in.
-            .task(id: canCheck) {
+            // to arrive: it asks 1.2 s in. Asked again on each return to the front.
+            .task(id: canCheck ? returns : -1) {
                 guard canCheck else { return }
+                await HomeWidget.look(paid: purse.purse.keys)
                 try? await Task.sleep(for: .seconds(2))
                 guard !Task.isCancelled else { return }
                 desk.check(paid: purse.purse.keys)
             }
+            .onChange(of: scenePhase) { _, phase in if phase == .active { returns += 1 } }
             .preference(key: ReleaseMomentIsUp.self, value: desk.moment != nil)
     }
 
@@ -136,7 +141,8 @@ struct ReleaseMoment: View {
     @ViewBuilder private var parcelStep: some View {
         heading(moment.isWelcome ? "Welcome to the table" : "A gift from the house")
         Button(action: unwrap) {
-            Parcel(width: 172, isOpen: isOpen, name: name, packs: moment.gift?.packs ?? [])
+            Parcel(width: 172, isOpen: isOpen, name: name, packs: moment.gift?.packs ?? [],
+                   holdsCoins: moment.gift?.denari.isCredit ?? false)
                 .scaleEffect(hop ? 1.04 : 1, anchor: .bottom)
         }
         // Not disabled once open: a disabled button dims what it holds, and this one holds the gift.
@@ -168,6 +174,8 @@ struct ReleaseMoment: View {
             Group {
                 if moment.isWelcome {
                     Text("A few packs to start your album and dress your table. Thank you for sitting down with us.")
+                } else if moment.isWidget {
+                    Text("Thank you for keeping Scopa on your home screen. The house has put something by for you.")
                 } else {
                     Text("Thank you for playing Scopa. It is kind of you to keep a seat at our table, so the house has put something by for you.")
                 }
@@ -191,7 +199,8 @@ struct ReleaseMoment: View {
             }
         } else {
             openButtons(otherwise: "Lovely")
-            secondary("Later") { close(nil) }
+            // Nothing to come back for once a parcel of denari alone is open.
+            if !doors.isEmpty { secondary("Later") { close(nil) } }
         }
     }
 

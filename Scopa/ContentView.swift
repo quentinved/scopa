@@ -44,6 +44,10 @@ struct ContentView: View {
                 CardSheetView()
             } else if let draft = DebugLaunch.deckDraft {
                 DeckDraftSheet(draft: draft.draft, page: draft.page)
+            } else if DebugLaunch.showsWidgets {
+                #if DEBUG
+                WidgetRehearsal(store: store)
+                #endif
             } else if let gift = DebugLaunch.dailyGift {
                 DailyCardReveal(gift: gift, name: store.playerName) {}
             } else {
@@ -180,6 +184,8 @@ struct ContentView: View {
             // still counts towards it.
             .task { Experience.seedFromWhatWasPlayed() }
             .onOpenURL { url in store.open(url) }
+            // The home screen widget, told whenever its name, league or deal changes.
+            .homeWidgetFeed(store)
             // Planned again whenever what the reminders would say changes: the wheel turned,
             // the deal played, a task moved, a pack opened, the language switched.
             .task(id: reminderInputs) { await refreshReminders() }

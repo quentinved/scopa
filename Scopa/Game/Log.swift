@@ -15,6 +15,9 @@ enum Log {
     /// Each reminder as it is planned: when it goes out and what it says.
     static let reminders = Logger(subsystem: "com.quentinvedrenne.scopa", category: "reminders")
 
+    /// The home screen widget's snapshot, when it cannot be written.
+    static let widget = Logger(subsystem: "com.quentinvedrenne.scopa", category: "widget")
+
     /// Every change to the audio session: its category, and when it is claimed and let go.
     /// `nonisolated` because the claim is made off the main actor.
     nonisolated static let audio = Logger(subsystem: "com.quentinvedrenne.scopa", category: "audio")

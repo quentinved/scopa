@@ -14,6 +14,8 @@ struct Parcel: View {
     var name: String
     /// What rises out of it once it is open.
     var packs: [PackTier] = []
+    /// A parcel of denari alone, which has coins to rise out of it instead.
+    var holdsCoins = false
 
     @Environment(\.tableFelt) private var felt
 
@@ -91,10 +93,23 @@ struct Parcel: View {
                     .offset(x: isOpen ? lean * width * 0.27 : 0, y: isOpen ? abs(lean) * width * 0.05 : 0)
                     .zIndex(-Double(abs(lean)))
             }
+            if packs.isEmpty, holdsCoins { coins }
         }
         .frame(height: width * 0.6)
         .offset(y: isOpen ? -boxHeight * 0.72 : boxHeight * 0.1)
         .opacity(isOpen ? 1 : 0)
+    }
+
+    /// Three coins fanned out of the box the way packs are, the middle one highest.
+    private var coins: some View {
+        ForEach(-1...1, id: \.self) { lean in
+            DenariMark(size: width * 0.26)
+                .shadow(color: Palette.ink.opacity(0.3), radius: width * 0.02, y: width * 0.015)
+                .rotationEffect(.degrees(isOpen ? Double(lean) * 14 : 0))
+                .offset(x: isOpen ? CGFloat(lean) * width * 0.24 : 0,
+                        y: isOpen ? CGFloat(abs(lean)) * width * 0.08 - width * 0.06 : width * 0.1)
+                .zIndex(-Double(abs(lean)))
+        }
     }
 }
 

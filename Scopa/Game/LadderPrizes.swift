@@ -48,19 +48,6 @@ enum LadderPrizes {
 }
 
 extension League {
-    /// "Silver", in the interface's language.
-    func title(locale: Locale) -> String {
-        switch self {
-        case .bronze: String(localized: "Bronze", locale: locale)
-        case .silver: String(localized: "Silver", locale: locale)
-        case .gold: String(localized: "Gold", locale: locale)
-        case .platinum: String(localized: "Platinum", locale: locale)
-        case .diamond: String(localized: "Diamond", locale: locale)
-        case .maestro: String(localized: "Maestro", locale: locale)
-        case .granMaestro: String(localized: "Gran Maestro", locale: locale)
-        }
-    }
-
     /// The seat mark this league gives.
     var medal: SeatMark {
         switch self {

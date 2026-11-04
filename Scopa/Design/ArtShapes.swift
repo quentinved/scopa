@@ -359,29 +359,6 @@ struct Sabre: Shape {
     }
 }
 
-/// A leaf, pointed at the top and swelling below the middle.
-///
-/// Each side is one curve cut in half at its widest point, which is the same outline a
-/// single quadratic from tip to tip draws. The halves are there so the two widest points
-/// are on the path rather than implied by a control point: a path whose own points all sit
-/// on one vertical line has a flat bounding box, and a gradient fill given a flat box
-/// paints nothing — the laurel was invisible wherever it was struck in gold.
-struct Leaf: Shape {
-    func path(in r: CGRect) -> Path {
-        func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: r.minX + r.width * x, y: r.minY + r.height * y)
-        }
-        var p = Path()
-        p.move(to: at(0.50, 1.00))
-        p.addQuadCurve(to: at(0.25, 0.54), control: at(0.25, 0.79))
-        p.addQuadCurve(to: at(0.50, 0.00), control: at(0.25, 0.29))
-        p.addQuadCurve(to: at(0.75, 0.54), control: at(0.75, 0.29))
-        p.addQuadCurve(to: at(0.50, 1.00), control: at(0.75, 0.79))
-        p.closeSubpath()
-        return p
-    }
-}
-
 /// A blade: flat shoulders, then straight down.
 struct SwordBlade: Shape {
     func path(in r: CGRect) -> Path {

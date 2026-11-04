@@ -123,6 +123,22 @@ for FRAMEWORK in "$APP"/Frameworks/*.framework; do
   done
 done
 
+# App Store Connect wants every extension at its app's version and build. The widget's are
+# its own two settings in the project, bumped by hand beside the app's, so they are checked.
+echo "==> Checking extensions carry the app's version"
+APP_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
+APP_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")
+for EXTENSION in "$APP"/PlugIns/*.appex; do
+  [[ -d "$EXTENSION" ]] || continue
+  EXT_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$EXTENSION/Info.plist")
+  EXT_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$EXTENSION/Info.plist")
+  echo "    $(basename "$EXTENSION"): $EXT_VERSION ($EXT_BUILD), app $APP_VERSION ($APP_BUILD)"
+  if [[ "$EXT_VERSION" != "$APP_VERSION" || "$EXT_BUILD" != "$APP_BUILD" ]]; then
+    echo "    ^ set MARKETING_VERSION and CURRENT_PROJECT_VERSION on every target, not only the app" >&2
+    exit 1
+  fi
+done
+
 # A privacy manifest that declares tracking has to name the domains it tracks through, or
 # App Store Connect rejects the build with ITMS-91064.
 echo "==> Checking privacy manifests"
