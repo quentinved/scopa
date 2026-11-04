@@ -655,6 +655,7 @@
       }
     },
     "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each. More cost a few denari, or a short video, from the hearts on the map." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1107,6 +1108,7 @@
       }
     },
     "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video brings one back whenever you like. Tap the hearts on the map for every way to get more." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1155,24 +1157,8 @@
         }
       }
     },
-    "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. The album has a door of its own, under Today." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La porte Classé s'appelle maintenant En ligne, et elle passe en premier sur l'accueil : de vrais joueurs à votre niveau, pour la ligue ou une partie amicale. L'album a sa propre porte, sous Aujourd'hui."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. L'album ha una porta tutta sua, sotto Oggi."
-          }
-        }
-      }
-    },
     "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. Today's deal and the weekly bonus share one panel under the doors, each saying what it pays, and the album has a door of its own." : {
+      "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -33933,23 +33919,6 @@
         }
       }
     },
-    "In campaign games, Undo takes back your last play, Hint shows the best card to play, and Peek turns over the next cards of the deck. You start with three of each, and more cost a few denari." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans les parties de campagne, Annuler reprend votre dernier coup, Conseil montre la meilleure carte à jouer, et Coup d'œil retourne les prochaines cartes du talon. Vous commencez avec trois de chaque, et les suivants coûtent quelques deniers."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nelle partite di campagna, Annulla ritira la tua ultima giocata, Consiglio mostra la carta migliore da giocare, e Sbirciata scopre le prossime carte del mazzo. Ne hai tre di ciascuno per cominciare, e gli altri costano qualche denaro."
-          }
-        }
-      }
-    },
     "Light by the hour" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -34380,23 +34349,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La Bora soffia a 150 all'ora e spazza via tutto il tavolo. Tieniti strette le carte."
-          }
-        }
-      }
-    },
-    "The campaign now plays with five lives. A loss costs one, a win never does, and Liguria is always free. One comes back every twenty minutes, beating a boss fills them all, and a short video keeps the one you just lost. Out of lives? Fill them up for a few denari, or play a quick game while they come back." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La campagne se joue maintenant avec cinq vies. Une défaite en coûte une, une victoire jamais, et la Liguria reste toujours gratuite. Une vie revient toutes les vingt minutes, battre un boss les remplit toutes, et une courte vidéo garde celle que vous venez de perdre. Plus de vies ? Remplissez-les pour quelques deniers, ou faites une partie rapide le temps qu'elles reviennent."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La campagna ora si gioca con cinque vite. Una sconfitta ne costa una, una vittoria mai, e la Liguria è sempre gratis. Ne torna una ogni venti minuti, battere un boss le riempie tutte, e un breve video ti fa tenere quella appena persa. Finite le vite? Ricaricale con qualche denaro, o fatti una partita veloce mentre tornano."
           }
         }
       }
