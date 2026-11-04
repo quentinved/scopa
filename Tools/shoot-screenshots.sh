@@ -87,10 +87,11 @@ shot() {
     terminate_quietly
     # -noGameCenter keeps Apple's sign-in sheet off every shot, and the ad flags skip the
     # consent form and the tracking prompt. -AppleLanguages and -AppleLocale are read from
-    # the launch arguments, so one install can be shot in every language.
+    # the launch arguments, so one install can be shot in every language. -hour 12 holds
+    # every shot in plain daylight, so a frame retaken in the evening matches the rest.
     xcrun simctl launch "$device" "$bundle" \
         -AppleLanguages "($language)" -AppleLocale "$region" \
-        -noGameCenter "$@" >/dev/null
+        -noGameCenter -hour 12 "$@" >/dev/null
     sleep "$wait_for"
     xcrun simctl io "$device" screenshot --type=png "$out/$locale/$name.png" >/dev/null 2>&1
     echo "  $locale/$name.png"

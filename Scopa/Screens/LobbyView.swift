@@ -547,17 +547,13 @@ struct LobbyView: View {
 
     // MARK: The goals
 
-    /// Today in one row: the day's deal and the week's tasks. The deal takes a row of its
-    /// own on the two days it has more to say, the first ever and the walk back from a deal
-    /// just played, and the week has the row under it.
+    /// Today in one panel: the day's deal and the week's bonus, a named line each. The deal
+    /// takes a card of its own on the two days it has more to say, the first ever and the
+    /// walk back from a deal just played, and the panel under it keeps the week.
     private var goals: some View {
         VStack(spacing: 10 * lift) {
             if dealTakesTheRow { todaysDeal }
-            HStack(alignment: .top, spacing: 8 * lift) {
-                if !dealTakesTheRow { todaysDeal }
-                weeklyCard
-            }
-            .fixedSize(horizontal: false, vertical: true)
+            todayPanel
             if reminders.offerIsDue(store.dailyBook) {
                 ReminderOffer(reminders: reminders)
                     .padding(.horizontal, 14 * lift)
@@ -578,17 +574,19 @@ struct LobbyView: View {
     private var todaysDeal: some View {
         TodaysDealCard(book: store.dailyBook, day: store.today,
                        best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
-                       fresh: store.freshDailyDay == store.today,
-                       puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
-                       solve: { showsPuzzle = true }) { store.playTodaysDeal() }
+                       fresh: store.freshDailyDay == store.today) { store.playTodaysDeal() }
     }
 
     /// Today, or the day a debug launch rehearses.
     private var puzzleDay: String { DebugLaunch.puzzleDay ?? store.today }
 
-    private var weeklyCard: some View {
-        WeeklyCard(book: store.challenges, name: store.playerName, mark: store.seatMark,
-                   cornice: store.cornice) { showsWeekly = true }
+    private var todayPanel: some View {
+        TodayPanel(showsDeal: !dealTakesTheRow, deals: store.dailyBook, day: store.today,
+                   best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
+                   puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
+                   challenges: store.challenges, name: store.playerName, mark: store.seatMark,
+                   cornice: store.cornice, play: { store.playTodaysDeal() },
+                   solve: { showsPuzzle = true }, openWeek: { showsWeekly = true })
     }
 
     // MARK: The doors

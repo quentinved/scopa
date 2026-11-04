@@ -20,6 +20,22 @@
         }
       }
     },
+    "%lld moves to find, one try" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld coups à trouver, un seul essai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mosse da trovare, un solo tentativo"
+          }
+        }
+      }
+    },
     "3 scope" : {
       "localizations" : {
         "fr" : {
@@ -280,6 +296,22 @@
         }
       }
     },
+    "All %lld tasks done. The week is yours" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les %lld tâches sont faites. La semaine est à vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i %lld compiti fatti. La settimana è tua"
+          }
+        }
+      }
+    },
     "An ace only sweeps when there is no ace on the table. Keep one for a full table." : {
       "localizations" : {
         "fr" : {
@@ -440,6 +472,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cirulla: la tua mano vale 9"
+          }
+        }
+      }
+    },
+    "Deal %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Donne %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smazzata %@"
           }
         }
       }
@@ -880,6 +928,22 @@
         }
       }
     },
+    "One move to find, one try" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un coup à trouver, un seul essai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mossa da trovare, un solo tentativo"
+          }
+        }
+      }
+    },
     "Online, up top" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -961,6 +1025,38 @@
         }
       }
     },
+    "Same deck for everyone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mêmes cartes pour tous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stesso mazzo per tutti"
+          }
+        }
+      }
+    },
+    "Same deck for everyone, one go" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mêmes cartes pour tous, un seul essai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stesso mazzo per tutti, un solo tentativo"
+          }
+        }
+      }
+    },
     "Scopa, with an ace" : {
       "localizations" : {
         "fr" : {
@@ -990,6 +1086,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sestri ha una Baia delle Favole e una del Silenzio. Una smazzata, e acqua in bocca."
+          }
+        }
+      }
+    },
+    "Solve" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résoudre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risolvi"
           }
         }
       }
@@ -1136,6 +1248,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guarda un video"
+          }
+        }
+      }
+    },
+    "Weekly bonus" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus de la semaine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus della settimana"
           }
         }
       }
@@ -23242,6 +23370,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quel tavolo è al completo"
+          }
+        }
+      }
+    },
+    "That table is full." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette table est complète."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel tavolo è al completo."
+          }
+        }
+      }
+    },
+    "No table with that code. Check it, or ask for a new one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune table avec ce code. Vérifiez-le, ou demandez-en un nouveau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun tavolo con questo codice. Controllalo, o chiedine uno nuovo."
+          }
+        }
+      }
+    },
+    "A table code is four letters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un code de table fait quatre lettres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un codice del tavolo ha quattro lettere"
           }
         }
       }
