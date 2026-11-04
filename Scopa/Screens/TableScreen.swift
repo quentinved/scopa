@@ -298,6 +298,7 @@ struct TableScreen: View {
             .confirmation(isPresented: $confirmsLeave) {
                 Confirmation(Text("Leave the table?"), message: leaving.map { Text($0.cost) }, actions: [
                     .init(title: Text(leaving?.action ?? "Leave"), role: .destructive) {
+                        store.chargeWalkOut()
                         store.leaveTable(askedAt: leaveAskedAt)
                     },
                     .init(title: Text("Keep playing"), role: .cancel),
@@ -306,6 +307,8 @@ struct TableScreen: View {
             .overlay { roundOverlay }
             .overlay { keepRunOverlay }
             .task(id: store.keepableRun) { await offerToKeepRun() }
+            // A campaign loss's life, offered back for a video. See `LifeOfferCard`.
+            .overlay { CampaignLifeOffer() }
             .overlay { passCurtain }
             // A deck or a cloth tried for a game is used up by the first one to finish.
             .onChange(of: store.finishedTally?.gameID) { _, id in if let id { store.tryOn.spend(on: id) } }
@@ -1035,6 +1038,8 @@ struct TableScreen: View {
     /// tap is worth a second one.
     private var leaving: (action: LocalizedStringKey, cost: LocalizedStringKey)? {
         guard !gameIsOver else { return nil }
+        // A campaign game under way costs a life to walk out of. See `TableStore+Lives`.
+        if let walkOut = store.campaignWalkOut { return walkOut }
         let free = store.leavesFree(at: leaveAskedAt ?? .now)
         if free, store.stake == nil {
             return ("Leave", "In its first two minutes a ranked game can be left for nothing: no points lost, and your run stands.")
@@ -1631,7 +1636,7 @@ struct TableScreen: View {
         HandCards(
             hand: holdsHand ? [] : view.hand,
             picked: selection.card,
-            marks: store.practice?.marks(in: view)
+            marks: store.practice?.marks(in: view) ?? store.boosterMarks(in: view)
                 ?? Dictionary(counsels.map { ($0.card, $0.standing) }, uniquingKeysWith: { first, _ in first }),
             playsAtOnce: selection.playsOnTap(in: view, oneTap: store.oneTapPlays),
             isMyTurn: view.isMyTurn,
@@ -1774,6 +1779,8 @@ struct TableScreen: View {
                             height: stage.pick(tall: 52, wide: 46)) { scatouch.letBotPlay() }
         } else {
             Color.clear.frame(height: stage.pick(tall: 52, wide: 46))
+                // The campaign's boosters, in the slot no card is picked to fill.
+                .overlay { BoosterTray(store: store, purse: purse, stage: stage, busy: flight != nil || settling != nil || holdsHand, rewound: handleTurn) }
         }
     }
 

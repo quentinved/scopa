@@ -21,6 +21,22 @@ import ScopaCore
 /// 37` a rimonta, `43` una mano, `49` carte scoperte, `56` a torneo's first game (`-campaignTorneo
 /// 2` first for its last). `-houseLesson rimonta,torneo` opens the modes' lesson pages, and
 /// takes house rules and modes mixed.
+///
+/// Lives (`DebugLaunch+Lives`). `-lives 2` leaves two, the next twelve and a half minutes off,
+/// in memory only; `-lives 0` with `-campaignCard 7` shows a table's card out of lives. Out of
+/// Liguria, since its tables never ask for one. `-livesSheet` opens the lives sheet over the
+/// map; `-livesSheet bags` opens it with the bags of denari out, in sample euros, for a purse
+/// set short with `-purse 20` (`-denari 500` for the plain refill). `-lifeOffer` puts the
+/// summary's keep-a-life offer up over the table `-campaignPlay 9` deals, without a loss.
+///
+/// Boosters (`DebugLaunch+Boosters`), at a table `-campaignPlay 61` deals. `-boosters 0` leaves
+/// none of each, written down as uses, so a tap offers to buy one; `-boosters 5` five of each.
+/// `-boosterTap hint 4` taps the Hint chip as soon as it takes a tap four seconds in, `peek`
+/// the Peek chip, `hint,peek` one then the other; with `-boosters 0` that tap opens the offer
+/// to buy one instead. Hint is off at the coached level, so `-assist normal` first. With
+/// `-autoPlay`, `-boosterTap undo 20 3` takes back three turns in a row from twenty seconds
+/// in, writing the table before and after each to `tmp/boosters-journal.txt` in the app's
+/// container, then plays on.
 extension DebugLaunch {
     static var showsCampaign: Bool {
         #if DEBUG
@@ -111,6 +127,7 @@ extension DebugLaunch {
         if let number = campaignOld { book.pretendBeforePiemonte(reached: number) }
         if let number = campaignReturn { book.pretendReturn(from: number, stars: campaignReturnStars) }
         if showsCampaign || showsCampaignFaces { book.showsMap = true }
+        applyLives(to: store)
         if let number = campaignPlay, let stage = Campaign.stage(number: number) { store.playCampaign(stage) }
         if let rule = ruleTutorial { store.playPractice(rule) }
         #endif

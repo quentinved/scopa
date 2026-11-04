@@ -161,6 +161,17 @@ public actor Wallet {
         return current
     }
 
+    /// Denari paid for something the shop does not stock as an item: a campaign life, a
+    /// booster. `key` names the purchase, so the same one written twice costs once.
+    @discardableResult
+    public func spend(_ price: Denari, note: String, key: String, on date: Date = .now) async throws -> Purse {
+        try await loadIfNeeded()
+        guard !current.keys.contains(key) else { return current }
+        guard current.balance >= price else { throw PurchaseError.tooDear(short: price - current.balance) }
+        try await credit([LedgerEntry(date: date, amount: -price, reason: .granted(note), key: key)])
+        return current
+    }
+
     /// The extras on what a game earned: half again for the no-ads pass, the same again
     /// while a bought run has games left. Keyed on the game, so a second settle pays and
     /// uses up nothing.

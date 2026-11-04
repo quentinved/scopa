@@ -17,13 +17,26 @@ enum CampaignPayout {
         guard let stage, tally.isSettled else { return [] }
         let earned = stage.stars(won: tally.outcome == .won, margin: margin(of: tally.side, in: view),
                                  scope: tally.scope)
-        guard store.campaignBook.record(stage, stars: earned, game: tally.gameID) != nil else { return [] }
+        guard let outcome = store.campaignBook.record(stage, stars: earned, game: tally.gameID) else { return [] }
         if earned > 0 { CampaignStandings.report(store.campaignBook, store: store) }
+        settleLives(outcome, lost: tally.outcome == .lost, game: tally.gameID, lives: store.campaignLives)
         var paid: [PayoutLine] = []
         for stage in Campaign.stages {
             paid += await payOwed(stage, store: store, purse: purse, locale: locale)
         }
         return paid
+    }
+
+    /// A loss takes a life, which the summary then offers back for a video (`LifeOfferCard`);
+    /// a boss beaten fills them all, which its prize card says. A torneo's game won short of
+    /// the last is neither.
+    private static func settleLives(_ outcome: CampaignBook.Outcome, lost: Bool, game: UUID,
+                                    lives: CampaignLives) {
+        if lost {
+            lives.spend(for: game, at: outcome.stage)
+        } else if outcome.won, outcome.stage.isFinale {
+            lives.refill()
+        }
     }
 
     /// Your side's points less the best of the rest.

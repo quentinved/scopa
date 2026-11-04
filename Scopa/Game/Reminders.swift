@@ -92,7 +92,9 @@ final class Reminders {
     private func plan() async {
         guard let inputs else { return }
         let center = UNUserNotificationCenter.current()
-        center.removeAllPendingNotificationRequests()
+        // Every knock but the campaign's lives, which `planLivesBack` keeps on its own clock.
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+        center.removePendingNotificationRequests(withIdentifiers: pending.filter { $0 != Self.livesID })
         let calendar = Calendar.current
         for planned in NudgePlanner.plan(inputs.facts, now: .now, calendar: calendar) {
             let content = Self.content(planned, locale: inputs.locale)

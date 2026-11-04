@@ -371,6 +371,12 @@ final class TableStore {
 
     /// The solo campaign's stars, and the way back to its map after a game.
     let campaignBook = CampaignBook()
+    /// The campaign's lives: a game lost on the road costs one. See `TableStore+Lives`.
+    let campaignLives = CampaignLives()
+    /// The campaign's boosters in hand, and what they are doing at this table. See
+    /// `TableStore+Boosters`.
+    let boosters = BoosterBook()
+    let boosterTable = BoosterTable()
     /// How the line to an online table is, for the reconnect banner, and the seat kept on the
     /// phone for coming back to a room after the app was closed. See `TableConnection`.
     let connection = TableConnection()
@@ -2928,7 +2934,9 @@ final class TableStore {
             switch backend {
             case .host(let coordinator): try? await coordinator.play(card, capturing: captures)
             case .guest(let client): try? await client.play(card, capturing: captures)
-            case .hotSeat(let table): try? await table.play(card, capturing: captures)
+            case .hotSeat(let table):
+                await keepTurnForUndo(table)
+                try? await table.play(card, capturing: captures)
             case .none: break
             }
         }
@@ -2959,7 +2967,9 @@ final class TableStore {
         Task {
             switch backend {
             case .host(let coordinator): await coordinator.playAutomatically()
-            case .hotSeat(let table): await table.playAutomatically(for: seat)
+            case .hotSeat(let table):
+                await keepTurnForUndo(table)
+                await table.playAutomatically(for: seat)
             case .guest(let client): try? await client.playAutomatically()
             case .none: break
             }
@@ -3081,6 +3091,31 @@ final class TableStore {
         }
         route = .table
         Log.table.info("Resuming a saved game from round \(saved.state.roundNumber)")
+        Task {
+            consume(await table.updates)
+            await table.resume()
+        }
+    }
+
+    /// The table on this phone, for the campaign's boosters to read. Nil at any other.
+    var localTable: HotSeatTable? {
+        if case .hotSeat(let table) = backend { table } else { nil }
+    }
+
+    /// Puts the table on this phone back the way `snapshot` had it, for the campaign's Undo.
+    /// Built again the way `resumeSavedGame` builds a saved game, with the rest of the table
+    /// — the stage, the seats, the rounds already counted — left where it is. The tally goes
+    /// back too, so a sweep taken back is not paid for.
+    func rewind(to snapshot: HotSeatTable.Snapshot, tally: RewardTally?, strength: BotStrength) {
+        guard case .hotSeat(let old) = backend else { return }
+        pump?.cancel()
+        Task { await old.stop() }
+        let table = HotSeatTable(snapshot: snapshot, bots: botSeats, strength: strength)
+        backend = .hotSeat(table)
+        self.tally = tally
+        lastPlay = nil
+        notice = nil
+        Log.table.info("Rewound to round \(snapshot.state.roundNumber), \(snapshot.state.round?.stock.count ?? 0) in the stock")
         Task {
             consume(await table.updates)
             await table.resume()
@@ -3562,6 +3597,7 @@ final class TableStore {
         campaignStage = nil
         practice = nil
         scatouch = nil
+        boosterTable.reset()
     }
 }
 

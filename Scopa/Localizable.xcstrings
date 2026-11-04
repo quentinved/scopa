@@ -32258,6 +32258,608 @@
           }
         }
       }
+    },
+    "%lld left to use" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora %lld"
+          }
+        }
+      }
+    },
+    "Hint" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conseil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consiglio"
+          }
+        }
+      }
+    },
+    "Next from the stock: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochaines cartes du talon : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le prossime dal mazzo: %@"
+          }
+        }
+      }
+    },
+    "Peek" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coup d'œil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sbirciata"
+          }
+        }
+      }
+    },
+    "Takes back your last card, and whatever the table played after it. Nobody saw a thing." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprend votre dernière carte, et tout ce que la table a joué depuis. Personne n'a rien vu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprende la tua ultima carta, e tutto quello che il tavolo ha giocato dopo. Nessuno ha visto niente."
+          }
+        }
+      }
+    },
+    "The coach stars the card worth playing, for this turn only." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une étoile sur la carte qui vaut le coup, pour ce tour seulement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una stella sulla carta che conviene giocare, solo per questo turno."
+          }
+        }
+      }
+    },
+    "The next three cards of the stock, face up, for this turn. Act natural." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les trois prochaines cartes du talon, face visible, pour ce tour. Faites comme si de rien n'était."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le prossime tre carte del mazzo, scoperte, per questo turno. Fai finta di niente."
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Leave, and lose a life" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter et perdre une vie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci e perdi una vita"
+          }
+        }
+      }
+    },
+    "A campaign game left halfway counts as lost and takes a life, leaving you %lld of %lld. They grow back on their own, one every 20 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie de campagne quittée en route compte comme perdue et coûte une vie : il vous en restera %lld sur %lld. Elles reviennent d'elles-mêmes, une toutes les 20 minutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita della campagna lasciata a metà conta come persa e costa una vita: ne avrai %lld su %lld. Tornano da sole, una ogni 20 minuti."
+          }
+        }
+      }
+    },
+    "All five lives are back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos cinq vies sont revenues"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue cinque vite sono tornate"
+          }
+        }
+      }
+    },
+    "%@: %@ is keeping your chair warm." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : %2$@ vous garde la place au chaud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ ti tiene il posto al caldo."
+          }
+        }
+      }
+    },
+    "Lives: %lld of %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vies : %lld sur %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vite: %lld su %lld"
+          }
+        }
+      }
+    },
+    "Life kept" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie sauvée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vita salva"
+          }
+        }
+      }
+    },
+    "−1 life · %lld left" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 life · %lld left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 life · %lld left"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 vie · il en reste %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 vie · il en reste %lld"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 vita · ne resta %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "−1 vita · ne restano %lld"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Watch a short video and it comes back. The game still counts as lost." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une courte vidéo et elle vous revient. La partie, elle, reste perdue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un breve video e torna da te. La partita, però, resta persa."
+          }
+        }
+      }
+    },
+    "It grows back on its own in 20 minutes." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle revient d'elle-même d'ici 20 minutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna da sola entro 20 minuti."
+          }
+        }
+      }
+    },
+    "Back in the row. Have another go." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La revoilà à sa place. Retentez votre chance."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eccola di nuovo al suo posto. Ritenta pure."
+          }
+        }
+      }
+    },
+    "Watch a video to keep it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une vidéo pour la garder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un video e tienila"
+          }
+        }
+      }
+    },
+    "Carry on" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanti"
+          }
+        }
+      }
+    },
+    "Next life in %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochaine vie dans %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossima vita tra %@"
+          }
+        }
+      }
+    },
+    "All five back by %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les cinq de retour d'ici %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte e cinque di nuovo qui per le %@"
+          }
+        }
+      }
+    },
+    "Out of lives" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus une seule vie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vite esaurite"
+          }
+        }
+      }
+    },
+    "All five lives" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos cinq vies, au complet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte e cinque le vite"
+          }
+        }
+      }
+    },
+    "Lives on the mend" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vies en convalescence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vite in convalescenza"
+          }
+        }
+      }
+    },
+    "Refill all five" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplir les cinq"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricarica tutte e cinque"
+          }
+        }
+      }
+    },
+    "Get denari" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obtenir des deniers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendi dei denari"
+          }
+        }
+      }
+    },
+    "A refill is %lld denari and your purse holds %lld. Pick a bag and the lives follow by themselves." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plein coûte %lld deniers et votre bourse en contient %lld. Choisissez un sac, et les vies suivent d'elles-mêmes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ricarica costa %lld denari e nel borsellino ne hai %lld. Scegli un sacchetto e le vite arrivano da sole."
+          }
+        }
+      }
+    },
+    "Bags of denari are not on sale here. Your lives grow back on their own, and a game anywhere else fills the purse." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sacs de deniers ne sont pas en vente ici. Vos vies reviennent d'elles-mêmes, et une partie ailleurs remplit la bourse."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui i sacchetti di denari non sono in vendita. Le vite tornano da sole, e una partita altrove riempie il borsellino."
+          }
+        }
+      }
+    },
+    "Watch a video · +1 life" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une vidéo · +1 vie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda un video · +1 vita"
+          }
+        }
+      }
+    },
+    "Play a quick game meanwhile" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie rapide en attendant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita veloce nel frattempo"
+          }
+        }
+      }
+    },
+    "Tell me when they're back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévenez-moi quand elles reviennent"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvisami quando tornano"
+          }
+        }
+      }
+    },
+    "I'll let you know when all five are back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je vous préviens dès que les cinq sont revenues"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti avviso appena tornano tutte e cinque"
+          }
+        }
+      }
+    },
+    "A game lost on the road costs a life, and one grows back every 20 minutes. Wins never cost one, Liguria is on the house, and beating a region's last table fills them all." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une partie perdue en route coûte une vie, et il en revient une toutes les 20 minutes. Une victoire n'en coûte jamais, la Liguria est offerte par la maison, et gagner la dernière table d'une région les remplit toutes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una partita persa per strada costa una vita, e ne torna una ogni 20 minuti. Vincere non ne costa mai, la Liguria la offre la casa, e battere l'ultimo tavolo di una regione le riempie tutte."
+          }
+        }
+      }
+    },
+    "And all five lives, full again" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et vos cinq vies, de nouveau pleines"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E tutte e cinque le vite, di nuovo piene"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

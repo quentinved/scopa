@@ -9,6 +9,10 @@ struct CampaignStageCard: View {
     let stage: CampaignStage
     let stars: Int
     let run: Torneo
+    /// When the next life is back, while there are none to play this table with. The Play
+    /// button then counts down to it, and opens the lives sheet.
+    var nextLife: Date? = nil
+    var showLives: () -> Void = {}
     let close: () -> Void
     /// Opens the lesson for these pages.
     let explain: ([LessonPage]) -> Void
@@ -23,14 +27,30 @@ struct CampaignStageCard: View {
             houseRules
             goals
             reward
+            playButton
+        }
+        .padding(16)
+        .glassPanel(tint: stage.region.ground.deep.opacity(0.55))
+        .shadow(color: Palette.ink.opacity(0.4), radius: 16, y: 6)
+    }
+
+    @ViewBuilder private var playButton: some View {
+        if let nextLife {
+            Button(action: showLives) {
+                Label {
+                    Text("Next life in \(LifeCountdownText.text(until: nextLife))")
+                        .monospacedDigit()
+                } icon: {
+                    Image(systemName: "heart")
+                }
+            }
+            .buttonStyle(FilledButtonStyle(tint: LivesPalette.heartDeep, minHeight: 50))
+        } else {
             Button(action: play) {
                 Label(stars > 0 ? "Play again" : "Play", systemImage: "play.fill")
             }
             .buttonStyle(FilledButtonStyle(minHeight: 50))
         }
-        .padding(16)
-        .glassPanel(tint: stage.region.ground.deep.opacity(0.55))
-        .shadow(color: Palette.ink.opacity(0.4), radius: 16, y: 6)
     }
 
     private var header: some View {

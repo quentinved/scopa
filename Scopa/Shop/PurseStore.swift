@@ -465,6 +465,22 @@ final class PurseStore {
         }
     }
 
+    /// Denari for a campaign life or a booster. False, with the shortfall in `problem`, when
+    /// the purse cannot cover it.
+    func spend(_ price: Denari, note: String, key: String) async -> Bool {
+        do {
+            purse = try await wallet.spend(price, note: note, key: key)
+            problem = nil
+            return true
+        } catch PurchaseError.tooDear(let short) {
+            problem = "You are \(short.coins) denari short."
+            return false
+        } catch {
+            problem = "That purchase could not be saved."
+            return false
+        }
+    }
+
     /// The extras on what a game just earned. Only what landed, so a second settle is empty.
     func boost(_ earned: Denari, gameID: UUID, withPass: Bool) async -> [LedgerEntry] {
         do {

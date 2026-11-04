@@ -26,6 +26,10 @@ struct CampaignView: View {
     @State private var dealsAfterLesson: CampaignStage?
     /// The rule to practise once the lesson that asked for it is gone.
     @State private var practisesAfterLesson: HouseRule?
+    /// The lives sheet, from the header's hearts or a table's card once they have run out.
+    @State private var showsLives = DebugLaunch.livesSheet != nil
+    /// A quick game to deal once the lives sheet is gone, as the map closes.
+    @State private var quickAfterLives = false
 
     struct Lesson: Identifiable {
         let id = UUID()
@@ -35,6 +39,7 @@ struct CampaignView: View {
     }
 
     private var book: CampaignBook { store.campaignBook }
+    private var lives: CampaignLives { store.campaignLives }
     /// A phone's width, centred on an iPad.
     private static let maxWidth: CGFloat = 560
     /// The column the road is laid in.
@@ -43,7 +48,7 @@ struct CampaignView: View {
     var body: some View {
         ScrollViewReader { proxy in
             SheetScaffold(title: "Campaign", subtitle: "Sixty tables across Italy. Win one to open the road to the next.",
-                          close: close, bleeds: true, accessory: AnyView(boardButton)) {
+                          close: close, bleeds: true, accessory: AnyView(headerButtons)) {
                 content(proxy)
             } bottom: {
                 card(proxy)
@@ -59,8 +64,12 @@ struct CampaignView: View {
                 }, practise: { practisesAfterLesson = $0 })
                 .coversBanner()
             }
+            .sheet(isPresented: $showsLives, onDismiss: quickGameAfterLives) {
+                LivesSheet(lives: lives) { quickAfterLives = true }
+            }
             .task { showDebugLesson() }
             .environment(\.practiseRule) { practise($0) }
+            .livesClock(lives)
         }
     }
 
@@ -110,7 +119,8 @@ struct CampaignView: View {
 
     @ViewBuilder private func card(_ proxy: ScrollViewProxy) -> some View {
         if let selected {
-            CampaignStageCard(stage: selected, stars: book.stars(of: selected), run: book.run(at: selected)) {
+            CampaignStageCard(stage: selected, stars: book.stars(of: selected), run: book.run(at: selected),
+                              nextLife: lives.canPlay(selected) ? nil : lives.nextLife, showLives: openLives) {
                 withAnimation(.spring(duration: 0.35, bounce: 0.15)) { self.selected = nil }
             } explain: { pages in
                 lesson = Lesson(pages: pages)
@@ -122,6 +132,14 @@ struct CampaignView: View {
             .padding(.bottom, 8)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .id(selected.id)
+        }
+    }
+
+    /// The lives and the board, in the header beside the close button.
+    private var headerButtons: some View {
+        HStack(spacing: 8) {
+            LivesPill(lives: lives, open: openLives)
+            boardButton
         }
     }
 
@@ -163,13 +181,28 @@ struct CampaignView: View {
     private static let overCard = UnitPoint(x: 0.5, y: 0.3)
 
     /// A rule or mode nobody has taught this phone yet is taught first, and the cards follow.
+    /// Out of lives, the lives sheet stands in front instead.
     private func play(_ stage: CampaignStage) {
+        guard lives.canPlay(stage) else { return openLives() }
         let unlearned = HouseRuleLessons.unlearned(at: stage)
         guard unlearned.isEmpty else {
             lesson = Lesson(pages: unlearned, stage: stage)
             return
         }
         deal(stage)
+    }
+
+    private func openLives() {
+        showsLives = true
+    }
+
+    /// The lives sheet's quick game: the map goes, and the lobby's own deal follows.
+    private func quickGameAfterLives() {
+        guard quickAfterLives else { return }
+        quickAfterLives = false
+        book.showsMap = false
+        dismiss()
+        store.playQuickGame()
     }
 
     private func dealAfterLesson() {

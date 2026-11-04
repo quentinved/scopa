@@ -194,7 +194,7 @@ struct DenariPriceTag: View {
         if let product = sale.products[bag] { return product.displayPrice }
         #if DEBUG
         // A simulator launched outside Xcode never hears from the App Store.
-        if DebugLaunch.showsDenariSheet { return Self.samplePrices[bag] }
+        if DebugLaunch.showsDenariSheet || DebugLaunch.livesSheet == .bags { return Self.samplePrices[bag] }
         #endif
         return nil
     }

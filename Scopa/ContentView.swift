@@ -79,6 +79,8 @@ struct ContentView: View {
         .environment(store)
         .environment(purse)
         .environment(sale)
+        // For the lives sheet's "tell me when they're back".
+        .environment(reminders)
         .tint(Palette.terracotta)
         .overlay(alignment: .top) { NoticeBar(store: store) }
         // Over the table and its notices: a line in trouble wants an answer before another card.
@@ -177,6 +179,8 @@ struct ContentView: View {
             // Planned again whenever what the reminders would say changes: the wheel turned,
             // the deal played, a task moved, a pack opened, the language switched.
             .task(id: reminderInputs) { await refreshReminders() }
+            // The campaign's one knock, for when all five lives are back.
+            .campaignLivesNudge(store: store, reminders: reminders)
             // A turn just taken goes up now rather than on the next launch, so it is on
             // everyone else's strip under the wheel while it is still news.
             .onChange(of: wheelSpentToday) { was, now in

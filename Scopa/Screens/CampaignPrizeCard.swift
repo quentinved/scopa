@@ -25,6 +25,13 @@ struct CampaignPrizeCard: View {
                 .foregroundStyle(Palette.inkSoft)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            // A boss beaten fills them, the replays too: see `CampaignPayout.settleLives`.
+            HStack(spacing: 10) {
+                HeartRow(filled: CampaignLives.most, size: 13)
+                Text("And all five lives, full again")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Palette.inkSoft)
+            }
             Button("Lovely", action: done)
                 .buttonStyle(FilledButtonStyle(minHeight: 50))
         }
