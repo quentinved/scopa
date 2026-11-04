@@ -22,6 +22,8 @@ struct PackOpening: View {
     let opening: AlbumBook.Opening
     /// The player's own name, for previewing a mark or a colour they have just won.
     var name = "?"
+    /// Shown once everything is counted, so the purse a pack came out of is in sight again.
+    var purse: PurseStore?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -468,6 +470,12 @@ struct PackOpening: View {
 
     private var tally: some View {
         VStack(spacing: 0) {
+            // Top right, where the shop's bar keeps it. Not before the tally: the purse is
+            // paid the moment the pack is drawn, and would give away a spare before its card.
+            if let purse {
+                PurseChip(purse: purse)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
             // Measured so the haul can sit in the middle of what is left when a pack was
             // three cards and no bonuses, and still scroll when it finished a suit.
             GeometryReader { proxy in

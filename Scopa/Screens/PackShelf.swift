@@ -143,7 +143,7 @@ private struct PackTillModifier: ViewModifier {
             .fullScreenCover(item: $till.opening) { opened in
                 // Drawn in the volume's own deck, whatever the table is dressed in.
                 // No strip over a pack being torn open.
-                PackOpening(opening: opened, name: name)
+                PackOpening(opening: opened, name: name, purse: purse)
                     .environment(\.cardTheme, opened.volume.theme)
                     .coversBanner(carries: false)
             }
