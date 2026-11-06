@@ -9,6 +9,44 @@ import Foundation
 // Never mention the passphrases, and leave the rating prompt out.
 
 let releaseNotes: [String: [String: String]] = [
+    "1.7": [
+        "en-US": """
+        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+
+        • Two doors in the lobby: Solo for the campaign and quick games against the bots, Multiplayer for the online league and every way to play with friends.
+        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
+        • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
+        """,
+
+        "en-GB": """
+        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+
+        • Two doors in the lobby: Solo for the campaign and quick games against the bots, Multiplayer for the online league and every way to play with friends.
+        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
+        • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
+        """,
+
+        "fr-FR": """
+        Merci de jouer à Scopa Bella ! Un salon plus simple, deux nouveaux albums, et Campione au bout de la route.
+
+        • Deux portes dans le salon : Solo pour la campagne et les parties rapides contre les bots, Multijoueur pour la ligue en ligne et toutes les façons de jouer entre amis.
+        • Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner.
+        • Deux albums de plus : Carretto, peint comme une charrette sicilienne avec les paladins pour figures, et Vetrata, un vitrail d'église serti de plomb.
+        • Campione est maintenant la dernière étape de la route, avec les points qu'il vous reste à gagner, et le classement de la saison d'un Gran Maestro s'ouvre sur l'onglet Gran Maestro.
+        """,
+
+        "it": """
+        Grazie di giocare a Scopa Bella! Una sala più semplice, due nuovi album, e Campione in fondo alla strada.
+
+        • Due porte nella sala: Da solo per la campagna e le partite veloci contro i bot, Multigiocatore per la lega online e tutti i modi di giocare con gli amici.
+        • Oggi tiene la smazzata, il suo enigma e il bonus della settimana, accanto all'album e alle sue carte da collezionare.
+        • Altri due album: Carretto, dipinto come un carretto siciliano con i paladini per figure, e Vetrata, una vetrata di chiesa in vetro e piombo.
+        • Campione ora è l'ultima tappa della strada, con i punti che ti mancano, e la classifica della stagione di un Gran Maestro si apre sulla scheda Gran Maestro.
+        """,
+    ],
+
     "1.6": [
         "en-US": """
         Thank you for playing Scopa Bella! Sixty new campaign tables with a boss at the end of every region, lives, three boosters, and a puzzle a day.
@@ -20,9 +58,8 @@ let releaseNotes: [String: [String: String]] = [
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
-        • Two doors in the lobby, Solo and Multiplayer, with today's deal and the album side by side under them.
-        • Two more albums: Carretto, painted like a Sicilian cart, and Vetrata, in stained glass.
-        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder and at the end of the road.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
+        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
         """,
 
         "en-GB": """
@@ -35,9 +72,8 @@ let releaseNotes: [String: [String: String]] = [
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
-        • Two doors in the lobby, Solo and Multiplayer, with today's deal and the album side by side under them.
-        • Two more albums: Carretto, painted like a Sicilian cart, and Vetrata, in stained glass.
-        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder and at the end of the road.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
+        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
         """,
 
         "fr-FR": """
@@ -50,9 +86,8 @@ let releaseNotes: [String: [String: String]] = [
         • Des cartes postales pour les parties qui méritent d'être racontées, et un widget pour votre écran d'accueil.
         • La Cirulla, le jeu de Gênes, aussi à vos propres tables.
         • La lumière du tapis suit l'heure, et Caldarroste rejoint les chansons pour novembre.
-        • Deux portes dans le salon, Solo et Multijoueur, avec la donne du jour et l'album côte à côte en dessous.
-        • Deux albums de plus : Carretto, peint comme une charrette sicilienne, et Vetrata, en vitrail.
-        • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement et au bout de la route.
+        • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement.
+        • En ligne passe en tête du salon, la donne du jour et le bonus de la semaine partagent un panneau où la carte du jour vous attend, et l'album a sa propre porte.
         """,
 
         "it": """
@@ -65,9 +100,8 @@ let releaseNotes: [String: [String: String]] = [
         • Cartoline per le partite da raccontare, e un widget per la tua schermata Home.
         • La Cirulla, il gioco di Genova, anche ai tuoi tavoli.
         • La luce del tappeto segue l'ora, e Caldarroste si aggiunge alle canzoni per novembre.
-        • Due porte nella sala, Da solo e Multigiocatore, con la smazzata del giorno e l'album uno accanto all'altro sotto.
-        • Altri due album: Carretto, dipinto come un carretto siciliano, e Vetrata, in vetro colorato.
-        • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica e in fondo alla strada.
+        • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica.
+        • Online viene per primo nella sala, la smazzata del giorno e il bonus della settimana stanno in un solo riquadro dove ti aspetta la carta del giorno, e l'album ha una porta tutta sua.
         """,
     ],
 

@@ -539,6 +539,38 @@
         }
       }
     },
+    "Campione is a title, not a league: the season's ten best Gran Maestri with 300 points or more. The road now ends on it, with the points you still need, and a Gran Maestro's ladder opens on the Campioni." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campione est un titre, pas une ligue : les dix meilleurs Gran Maestri de la saison avec 300 points ou plus. La route se termine maintenant dessus, avec les points qu'il vous reste à gagner, et le classement d'un Gran Maestro s'ouvre sur les Campioni."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Campione è un titolo, non una lega: i dieci migliori Gran Maestri della stagione con almeno 300 punti. La strada ora finisce lì, con i punti che ti mancano, e la classifica di un Gran Maestro si apre sui Campioni."
+          }
+        }
+      }
+    },
+    "The road to Campione" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La route vers Campione"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La strada per Campione"
+          }
+        }
+      }
+    },
     "Campioni, in plain sight" : {
       "extractionState" : "manual",
       "localizations" : {
