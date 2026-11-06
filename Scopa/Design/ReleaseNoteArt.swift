@@ -295,8 +295,8 @@ private struct JourneySketch: View {
     }
 }
 
-/// The lobby as it now stands: the Solo door in the campaign's sea glaze, the Multiplayer
-/// door in its league's metal, and Today beside the album under them.
+/// The lobby as it now stands: the campaign under Solo with the quick game inside it, the
+/// league under Multiplayer with friends inside it, and Today beside the album under them.
 private struct LobbySketch: View {
     private let league = League.gold.rawValue
     private let width: CGFloat = 236
@@ -313,47 +313,60 @@ private struct LobbySketch: View {
         .frame(width: width)
     }
 
-    /// Playing alone: the map on a sea-glaze door.
+    /// The campaign's door in sea glaze, the quick game on the line under it.
     private var solo: some View {
-        door("Solo") {
+        door("Campaign", foot: "Quick game against the bots") {
             Image(systemName: "map.fill")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(Palette.goldLight)
-                .frame(width: 32, height: 32)
-                .background { Circle().fill(Palette.seaGlaze).overlay { Circle().strokeBorder(Palette.goldSheen, lineWidth: 2) } }
+                .frame(width: 22, height: 22)
+                .background { Circle().fill(Palette.seaGlaze).overlay { Circle().strokeBorder(Palette.goldSheen, lineWidth: 1.5) } }
         }
         .glassPanel(radius: 14, tint: Palette.seaGlaze.opacity(0.55))
     }
 
-    /// Playing with people: the medal, rimmed in its metal.
+    /// The league's door, rimmed in its metal, friends on the line under it.
     private var multiplayer: some View {
-        door("Multiplayer") { LeagueMedal(league: league, size: 32) }
+        door("Online", foot: "Play with friends") { LeagueMedal(league: league, size: 22) }
             .glassPanel(radius: 14, tint: LeagueMetal.league(league).base.opacity(0.16), hairline: false)
             .overlay {
                 LeagueRim(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), league: league, weight: 0.7)
             }
     }
 
-    private func door(_ title: LocalizedStringKey, @ViewBuilder mark: () -> some View) -> some View {
-        HStack(spacing: 10) {
-            mark()
-            Text(title)
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(Palette.onTable)
-                .lineLimit(1)
-            Spacer(minLength: 4)
-            HStack(spacing: 3) {
-                Image(systemName: "play.fill").font(.system(size: 7, weight: .bold))
-                Text("Play").textCase(.uppercase).font(.system(size: 9, weight: .heavy))
+    private func door(_ title: LocalizedStringKey, foot: LocalizedStringKey,
+                      @ViewBuilder mark: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 8) {
+                mark()
+                Text(title)
+                    .font(.system(size: 13.5, weight: .bold))
+                    .foregroundStyle(Palette.onTable)
+                    .lineLimit(1)
+                Spacer(minLength: 4)
+                pill
             }
-            .foregroundStyle(Palette.ink)
-            .padding(.horizontal, 7)
-            .frame(height: 18)
-            .background { Capsule().fill(Palette.goldSheen) }
+            Rectangle().fill(Palette.onTableSoft.opacity(0.22)).frame(height: 1)
+            Text(foot)
+                .font(.system(size: 10.5, weight: .semibold))
+                .foregroundStyle(Palette.onTableSoft)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 7)
+        .padding(.vertical, 4)
         .frame(width: width, alignment: .leading)
+    }
+
+    private var pill: some View {
+        HStack(spacing: 3) {
+            Image(systemName: "play.fill").font(.system(size: 7, weight: .bold))
+            Text("Play").textCase(.uppercase).font(.system(size: 9, weight: .heavy))
+        }
+        .foregroundStyle(Palette.ink)
+        .padding(.horizontal, 7)
+        .frame(height: 18)
+        .background { Capsule().fill(Palette.goldSheen) }
     }
 
     private func tile(_ symbol: String, _ title: LocalizedStringKey) -> some View {
@@ -368,7 +381,7 @@ private struct LobbySketch: View {
                 .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 6)
-        .frame(maxWidth: .infinity, minHeight: 32)
+        .frame(maxWidth: .infinity, minHeight: 28)
         .glassPanel(radius: 10)
     }
 }

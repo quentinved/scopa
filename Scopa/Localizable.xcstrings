@@ -376,22 +376,6 @@
         }
       }
     },
-    "Against the bots: the road through Italy, or a quick game." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contre les bots : la route à travers l'Italie, ou une partie rapide."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contro i bot: la strada attraverso l'Italia, o una partita veloce."
-          }
-        }
-      }
-    },
     "All %lld tasks done. The week is yours" : {
       "localizations" : {
         "fr" : {
@@ -424,18 +408,18 @@
         }
       }
     },
-    "Ask them to a table from Multiplayer" : {
+    "Ask them to a table from Play with friends" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proposez-lui une partie depuis Multijoueur"
+            "value" : "Proposez-lui une partie depuis Jouer entre amis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proponigli una partita da Multigiocatore"
+            "value" : "Proponigli una partita da Gioca con gli amici"
           }
         }
       }
@@ -1121,18 +1105,18 @@
         }
       }
     },
-    "Nothing arrives on this phone: friends sit down from theirs, in Multiplayer → Join a friend's table → Nearby. Both phones need the same Wi-Fi." : {
+    "Nothing arrives on this phone: friends sit down from theirs, in Play with friends → Join a friend's table → Nearby. Both phones need the same Wi-Fi." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rien n'arrive sur ce téléphone : vos amis s'assoient depuis le leur, dans Multijoueur → Rejoindre la table d'un ami → À proximité. Les deux téléphones doivent être sur le même Wi-Fi."
+            "value" : "Rien n'arrive sur ce téléphone : vos amis s'assoient depuis le leur, dans Jouer entre amis → Rejoindre la table d'un ami → À proximité. Les deux téléphones doivent être sur le même Wi-Fi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Su questo telefono non arriva nulla: gli amici si siedono dal loro, in Multigiocatore → Unisciti al tavolo di un amico → Nelle vicinanze. Entrambi i telefoni devono essere sulla stessa rete Wi-Fi."
+            "value" : "Su questo telefono non arriva nulla: gli amici si siedono dal loro, in Gioca con gli amici → Unisciti al tavolo di un amico → Nelle vicinanze. Entrambi i telefoni devono essere sulla stessa rete Wi-Fi."
           }
         }
       }
@@ -1282,18 +1266,18 @@
         }
       }
     },
-    "Real players online, or a table with friends." : {
+    "Open a table, join a friend's, or pass the phone round." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De vrais joueurs en ligne, ou une table entre amis."
+            "value" : "Ouvrez une table, rejoignez celle d'un ami, ou faites passer le téléphone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giocatori veri online, o un tavolo con gli amici."
+            "value" : "Apri un tavolo, unisciti a quello di un amico, o passa il telefono."
           }
         }
       }
@@ -1524,18 +1508,18 @@
         }
       }
     },
-    "The campaign, or a quick game against the bots." : {
+    "Quick game against the bots" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La campagne, ou une partie rapide contre les bots."
+            "value" : "Partie rapide contre les bots"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La campagna, o una partita veloce contro i bot."
+            "value" : "Partita veloce contro i bot"
           }
         }
       }
@@ -1622,34 +1606,34 @@
         }
       }
     },
-    "The lobby has two doors now. Solo holds the campaign and quick games against the bots. Multiplayer holds the online league and every way to play with friends. Under them, Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect." : {
+    "The lobby is in two parts, each one tap from a table. Solo is the campaign, with a quick game against the bots just under it. Multiplayer is the online league, with your friends' tables just under it. Below them, Today and the album sit side by side." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le salon a maintenant deux portes. Solo réunit la campagne et les parties rapides contre les bots. Multijoueur réunit la ligue en ligne et toutes les façons de jouer entre amis. En dessous, Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner."
+            "value" : "Le salon est en deux parties, chacune à un geste d'une table. Solo, c'est la campagne, avec une partie rapide contre les bots juste en dessous. Multijoueur, c'est la ligue en ligne, avec les tables entre amis juste en dessous. Plus bas, Aujourd'hui et l'album, côte à côte."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sala ha due porte adesso. Da solo raccoglie la campagna e le partite veloci contro i bot. Multigiocatore raccoglie la lega online e tutti i modi di giocare con gli amici. Sotto, Oggi tiene la smazzata, il suo enigma e il bonus della settimana, accanto all'album e alle sue carte da collezionare."
+            "value" : "La sala è in due parti, ognuna a un tocco da un tavolo. Da solo è la campagna, con una partita veloce contro i bot subito sotto. Multigiocatore è la lega online, con i tavoli con gli amici subito sotto. Più giù, Oggi e l'album, uno accanto all'altro."
           }
         }
       }
     },
-    "The online league, or a table with friends." : {
+    "Play with friends" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La ligue en ligne, ou une table entre amis."
+            "value" : "Jouer entre amis"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La lega online, o un tavolo con gli amici."
+            "value" : "Gioca con gli amici"
           }
         }
       }
@@ -1846,18 +1830,18 @@
         }
       }
     },
-    "Whoever else is looking for a table of the same size. Nothing is at stake and nothing is rated. Your Game Center name is the one shown at the table — to play someone you know, open a table further down Multiplayer and send them the code." : {
+    "Whoever else is looking for a table of the same size. Nothing is at stake and nothing is rated. Your Game Center name is the one shown at the table — to play someone you know, open a table from Play with friends and send them the code." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "N'importe quel joueur qui cherche une table de la même taille. Rien n'est en jeu et rien n'est classé. C'est votre nom Game Center qui s'affiche à la table — pour jouer avec quelqu'un que vous connaissez, ouvrez une table plus bas dans Multijoueur et envoyez-lui le code."
+            "value" : "N'importe quel joueur qui cherche une table de la même taille. Rien n'est en jeu et rien n'est classé. C'est votre nom Game Center qui s'affiche à la table — pour jouer avec quelqu'un que vous connaissez, ouvrez une table depuis Jouer entre amis et envoyez-lui le code."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiunque altro stia cercando un tavolo della stessa dimensione. Non c'è nulla in palio e nulla viene valutato. Il tuo nome Game Center è quello mostrato al tavolo — per giocare con qualcuno che conosci, apri un tavolo più in basso in Multigiocatore e mandagli il codice."
+            "value" : "Chiunque altro stia cercando un tavolo della stessa dimensione. Non c'è nulla in palio e nulla viene valutato. Il tuo nome Game Center è quello mostrato al tavolo — per giocare con qualcuno che conosci, apri un tavolo da Gioca con gli amici e mandagli il codice."
           }
         }
       }

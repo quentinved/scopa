@@ -2,19 +2,17 @@ import SwiftUI
 import ScopaCore
 import ScopaRelay
 
-/// Behind the lobby's Multiplayer door: the online league at the head, with its own sheet
-/// above for the search, then every way to play a friend, near or far, laid out by who does
-/// what: one of you opens a table, the others join it, by code from anywhere or over the same
-/// Wi-Fi. Or one phone passed round. The league is for strangers and has no codes on it.
+/// Every way to play a friend, near or far, from the line under the lobby's league: laid
+/// out by who does what. One of you opens a table, the others join it, by code from anywhere
+/// or over the same Wi-Fi. Or one phone passed round. The league is for strangers and has no
+/// codes on it.
 ///
 /// It used to be split by distance — anywhere, then the same room — which put "open" and
 /// "host" side by side (both "Ouvrir une table" in French) and left whoever hosted nearby
 /// waiting for an invitation that never comes: the host does not invite, the others join.
-struct MultiplayerSheet: View {
+struct FriendsSheet: View {
     let store: TableStore
     @Binding var path: [Page]
-    /// The online sheet, held by the lobby, which puts it away once a search finds somebody.
-    @Binding var showsOnline: Bool
 
     @Environment(\.dismiss) private var dismiss
     @State private var detent = PresentationDetent.large
@@ -33,11 +31,9 @@ struct MultiplayerSheet: View {
         NavigationStack(path: $path) {
             // The root wears the play sheets' own headline; the pages pushed from it keep a
             // navigation bar, which is where their back button lives.
-            SheetScaffold(title: "Multiplayer", subtitle: "Real players online, or a table with friends.",
+            SheetScaffold(title: "Play with friends", subtitle: "Open a table, join a friend's, or pass the phone round.",
                           close: { dismiss() }) {
                 VStack(alignment: .leading, spacing: 12) {
-                    RankedHero(rank: store.rank) { showsOnline = true }
-                        .padding(.bottom, 6)
                     openSection
                     joinSection
                     phoneSection
@@ -53,13 +49,6 @@ struct MultiplayerSheet: View {
             .navigationDestination(for: Page.self) { destination($0).safeAreaPadding(.bottom, bannerClearance) }
         }
         .presentationDetents([.medium, .large], selection: $detent)
-        .sound(trigger: showsOnline) { _, open in open ? .tap : nil }
-        .sheet(isPresented: $showsOnline, onDismiss: {
-            if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
-        }) {
-            OnlineSheet(store: store)
-                .coversBanner()
-        }
     }
 
     @ViewBuilder private func destination(_ page: Page) -> some View {

@@ -135,7 +135,7 @@ struct WaitingRoomView: View {
                 Text("Your table is open nearby")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Palette.onTable)
-                Text("Nothing arrives on this phone: friends sit down from theirs, in Multiplayer → Join a friend's table → Nearby. Both phones need the same Wi-Fi.")
+                Text("Nothing arrives on this phone: friends sit down from theirs, in Play with friends → Join a friend's table → Nearby. Both phones need the same Wi-Fi.")
                     .font(.system(size: 13))
                     .foregroundStyle(Palette.onTableSoft)
                     .fixedSize(horizontal: false, vertical: true)

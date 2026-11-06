@@ -237,36 +237,41 @@ struct QuickTableChip: View {
 /// the way. Sea glaze rather than felt or metal, so it reads as a journey and not a grade.
 ///
 /// Laid out as the ranked door is, a seal where the medal stands and the road where the
-/// division bar runs. Both head their sheets now, Solo and Multiplayer, under the lobby's
-/// two doors.
-struct CampaignDoor: View {
+/// division bar runs. The lobby hangs the quick game under it, inside the same plate, so
+/// both ways to play alone are one tap from the lobby.
+struct CampaignDoor<Foot: View>: View {
     @Environment(\.lift) private var lift
     let book: CampaignBook
     let open: () -> Void
+    /// A second way through, under a rule inside the plate. Its own buttons, not the door's.
+    @ViewBuilder var foot: Foot
 
     private var started: Bool { book.totalStars > 0 }
 
     var body: some View {
-        Button(action: open) {
-            HStack(spacing: 14 * lift) {
-                CampaignSeal(size: 54 * lift)
-                    .frame(width: 58 * lift)
-                VStack(alignment: .leading, spacing: 5 * lift) {
-                    heading
-                    VStack(alignment: .leading, spacing: 6 * lift) {
-                        place
-                        RoadMotif().frame(height: 14 * lift)
-                        footer
+        VStack(spacing: 0) {
+            Button(action: open) {
+                HStack(spacing: 14 * lift) {
+                    CampaignSeal(size: 54 * lift)
+                        .frame(width: 58 * lift)
+                    VStack(alignment: .leading, spacing: 5 * lift) {
+                        heading
+                        VStack(alignment: .leading, spacing: 6 * lift) {
+                            place
+                            RoadMotif().frame(height: 14 * lift)
+                            footer
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14 * lift)
+                .padding(.vertical, 14 * lift)
+                .contentShape(.rect)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14 * lift)
-            .padding(.vertical, 14 * lift)
-            .glassPanel(radius: GlassRadius.panel, tint: Palette.seaGlaze.opacity(0.55))
-            .contentShape(.rect)
+            .buttonStyle(.plain)
+            foot
         }
-        .buttonStyle(.plain)
+        .glassPanel(radius: GlassRadius.panel, tint: Palette.seaGlaze.opacity(0.55))
     }
 
     private var heading: some View {
@@ -304,6 +309,12 @@ struct CampaignDoor: View {
             .foregroundStyle(Palette.goldLight.opacity(0.9))
             .lineLimit(1)
             .minimumScaleFactor(0.8)
+    }
+}
+
+extension CampaignDoor where Foot == EmptyView {
+    init(book: CampaignBook, open: @escaping () -> Void) {
+        self.init(book: book, open: open) { EmptyView() }
     }
 }
 
@@ -400,19 +411,21 @@ struct PlayPill: View {
     }
 }
 
-/// Ranked, at the head of the Multiplayer sheet: the medal, the grade, how often you win
-/// and what the next division costs.
+/// Ranked, as the lobby's Multiplayer door: the medal, the grade, how often you win and what
+/// the next division costs, with the way to friends' tables hung under it.
 ///
 /// It was a small square in a row of three, under a plate beneath the wordmark that said the
 /// grade a second time. The league is what keeps a player coming back past the first week,
 /// so it has the width now, and the plate has folded into it. It is called Online on the
 /// door: "ranked" is a word from other games, and this one is played by people who never
 /// learnt it.
-struct RankedHero: View {
+struct RankedHero<Foot: View>: View {
     @Environment(\.lift) private var lift
     @Environment(\.locale) private var locale
     let rank: Ladder.RankAnswer?
     let open: () -> Void
+    /// A second way through, under a rule inside the plate. Its own buttons, not the door's.
+    @ViewBuilder var foot: Foot
 
     /// A new season answers no games, but the league it kept is still there in the rating:
     /// read on games alone, a Gran Maestro opened the month as unranked.
@@ -422,6 +435,23 @@ struct RankedHero: View {
     private var league: Int? { played ? rank?.standing.league : nil }
 
     var body: some View {
+        VStack(spacing: 0) {
+            door
+            foot
+        }
+        .glassPanel(radius: GlassRadius.panel, tint: league.map { LeagueMetal.league($0).base.opacity(0.16) },
+                    hairline: league == nil)
+        .overlay {
+            if let league {
+                LeagueRim(shape: RoundedRectangle(cornerRadius: GlassRadius.panel, style: .continuous),
+                          league: league, weight: lift)
+                    .allowsHitTesting(false)
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: league)
+    }
+
+    private var door: some View {
         Button(action: open) {
             HStack(spacing: 14 * lift) {
                 LeagueMedal(league: league ?? 0, size: 54 * lift)
@@ -436,14 +466,6 @@ struct RankedHero: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 14 * lift)
             .padding(.vertical, 14 * lift)
-            .glassPanel(radius: GlassRadius.panel, tint: league.map { LeagueMetal.league($0).base.opacity(0.16) },
-                        hairline: league == nil)
-            .overlay {
-                if let league {
-                    LeagueRim(shape: RoundedRectangle(cornerRadius: GlassRadius.panel, style: .continuous),
-                              league: league, weight: lift)
-                }
-            }
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -451,7 +473,6 @@ struct RankedHero: View {
         .accessibilityValue(Text(verbatim: played
                                  ? rank?.standing.leagueTitle(locale: locale) ?? ""
                                  : String(localized: "No league yet", locale: locale)))
-        .animation(.easeInOut(duration: 0.3), value: league)
     }
 
     private var heading: some View {
@@ -521,6 +542,57 @@ struct RankedHero: View {
             .foregroundStyle(Palette.onTable)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
+    }
+}
+
+extension RankedHero where Foot == EmptyView {
+    init(rank: Ladder.RankAnswer?, open: @escaping () -> Void) {
+        self.init(rank: rank, open: open) { EmptyView() }
+    }
+}
+
+/// The second way through a lobby door, as a line under a rule inside the door's plate:
+/// the quick game under the campaign, friends' tables under the league. A shortcut to a
+/// table, never a third door.
+struct DoorFoot<Mark: View, Trailing: View>: View {
+    @Environment(\.lift) private var lift
+    let title: LocalizedStringKey
+    /// Ends the line in a chevron, as part of its button: for a line that opens a sheet.
+    var opens = false
+    let action: () -> Void
+    @ViewBuilder var mark: Mark
+    @ViewBuilder var trailing: Trailing
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(Palette.onTableSoft.opacity(0.22))
+                .frame(height: 1)
+                .padding(.horizontal, 14 * lift)
+            HStack(spacing: 10 * lift) {
+                Button(action: action) {
+                    HStack(spacing: 10 * lift) {
+                        mark.frame(width: 26 * lift, height: 26 * lift)
+                        Text(title)
+                            .font(.system(size: 14.5 * lift, weight: .semibold))
+                            .foregroundStyle(Palette.onTable)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                        Spacer(minLength: 4 * lift)
+                        if opens {
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 13 * lift, weight: .bold))
+                                .foregroundStyle(Palette.onTableSoft)
+                        }
+                    }
+                    .padding(.vertical, 9 * lift)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                trailing
+            }
+            .padding(.horizontal, 14 * lift)
+        }
     }
 }
 

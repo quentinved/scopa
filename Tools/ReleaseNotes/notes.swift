@@ -13,7 +13,7 @@ let releaseNotes: [String: [String: String]] = [
         "en-US": """
         Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
 
-        • Two doors in the lobby: Solo for the campaign and quick games against the bots, Multiplayer for the online league and every way to play with friends.
+        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
         • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
@@ -22,7 +22,7 @@ let releaseNotes: [String: [String: String]] = [
         "en-GB": """
         Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
 
-        • Two doors in the lobby: Solo for the campaign and quick games against the bots, Multiplayer for the online league and every way to play with friends.
+        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
         • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
@@ -31,7 +31,7 @@ let releaseNotes: [String: [String: String]] = [
         "fr-FR": """
         Merci de jouer à Scopa Bella ! Un salon plus simple, deux nouveaux albums, et Campione au bout de la route.
 
-        • Deux portes dans le salon : Solo pour la campagne et les parties rapides contre les bots, Multijoueur pour la ligue en ligne et toutes les façons de jouer entre amis.
+        • Le salon en deux parties, chacune à un geste d'une table : Solo pour la campagne, avec une partie rapide contre les bots juste en dessous, et Multijoueur pour la ligue en ligne, avec les tables entre amis juste en dessous.
         • Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner.
         • Deux albums de plus : Carretto, peint comme une charrette sicilienne avec les paladins pour figures, et Vetrata, un vitrail d'église serti de plomb.
         • Campione est maintenant la dernière étape de la route, avec les points qu'il vous reste à gagner, et le classement de la saison d'un Gran Maestro s'ouvre sur l'onglet Gran Maestro.
@@ -40,7 +40,7 @@ let releaseNotes: [String: [String: String]] = [
         "it": """
         Grazie di giocare a Scopa Bella! Una sala più semplice, due nuovi album, e Campione in fondo alla strada.
 
-        • Due porte nella sala: Da solo per la campagna e le partite veloci contro i bot, Multigiocatore per la lega online e tutti i modi di giocare con gli amici.
+        • La sala in due parti, ognuna a un tocco da un tavolo: Da solo per la campagna, con una partita veloce contro i bot subito sotto, e Multigiocatore per la lega online, con i tavoli con gli amici subito sotto.
         • Oggi tiene la smazzata, il suo enigma e il bonus della settimana, accanto all'album e alle sue carte da collezionare.
         • Altri due album: Carretto, dipinto come un carretto siciliano con i paladini per figure, e Vetrata, una vetrata di chiesa in vetro e piombo.
         • Campione ora è l'ultima tappa della strada, con i punti che ti mancano, e la classifica della stagione di un Gran Maestro si apre sulla scheda Gran Maestro.

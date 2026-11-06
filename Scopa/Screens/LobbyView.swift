@@ -6,7 +6,8 @@ import ScopaRewards
 /// The front door: who you are, what is on today, and the ways to sit down.
 ///
 /// The identity row stays at the top and the rest scrolls. Under the wordmark come the two
-/// ways to play, Solo and Multiplayer, then the day and the album side by side.
+/// ways to play, Solo and Multiplayer, each one tap to its table, then the day and the album
+/// side by side.
 struct LobbyView: View {
     @Bindable var store: TableStore
     let ads: AdsStore
@@ -14,10 +15,8 @@ struct LobbyView: View {
     let reminders: Reminders
     let account: AccountSync
     @State private var isEditingSettings = false
-    @State private var showsSolo = false
-    /// The Multiplayer sheet, which was the friends sheet and still holds its pages.
+    @State private var showsCampaign = false
     @State private var showsFriends = false
-    /// The online sheet, over the Multiplayer one.
     @State private var showsOnline = false
     @State private var showsToday = false
     /// What was tapped in the Today sheet, done once the sheet is down.
@@ -46,7 +45,7 @@ struct LobbyView: View {
     /// Asked before throwing away a saved game with denari on it: the stake would go too.
     @State private var confirmsForget = false
     /// Which page the friends sheet opens on; the debug launch can ask for the second.
-    @State private var friendsPath: [MultiplayerSheet.Page] = []
+    @State private var friendsPath: [FriendsSheet.Page] = []
     /// A season that ended while the app was closed, held until it has been collected.
     @State private var finishedSeason: Ladder.RankAnswer.Finish?
     @State private var isCollectingSeason = false
@@ -99,7 +98,7 @@ struct LobbyView: View {
 
     /// A sheet hides the lobby, so its turning rims can stop until it comes down.
     private var isUnderSheet: Bool {
-        [isEditingSettings, showsSolo, showsFriends, showsOnline, showsToday, showsWager, showsShop, showsAdFree,
+        [isEditingSettings, showsCampaign, showsFriends, showsOnline, showsToday, showsWager, showsShop, showsAdFree,
          showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, showsWheel, showsPatron,
          showsPuzzle, revealedCard != nil].contains(true)
     }
@@ -107,7 +106,7 @@ struct LobbyView: View {
     /// Nothing else on screen asking to be looked at, so a gift or a version's news can
     /// have its turn: the first launch's walkthrough is done, and no card or sheet is up.
     private var isClearForNews: Bool {
-        let sheets = [isEditingSettings, showsSolo, showsFriends, showsOnline, showsToday, showsWager, showsShop,
+        let sheets = [isEditingSettings, showsCampaign, showsFriends, showsOnline, showsToday, showsWager, showsShop,
                       showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached,
                       showsWheel, showsUpdate, showsPuzzle, revealedCard != nil]
         return store.hasSeenRules && finishedSeason == nil && store.finishedChallenge == nil
@@ -217,8 +216,8 @@ struct LobbyView: View {
                                 name: store.playerName, day: store.today)
                     .coversBanner()
             }
-            .sheet(isPresented: $showsSolo) {
-                SoloSheet(store: store)
+            .sheet(isPresented: $showsCampaign) {
+                CampaignView().environment(store)
                     .coversBanner()
             }
             .sheet(isPresented: $showsToday, onDismiss: doTodayNext) {
@@ -254,8 +253,14 @@ struct LobbyView: View {
                 WagerSheet(store: store, purse: purse)
                     .coversBanner()
             }
+            .sheet(isPresented: $showsOnline, onDismiss: {
+                if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
+            }) {
+                OnlineSheet(store: store)
+                    .coversBanner()
+            }
             .sheet(isPresented: $showsFriends, onDismiss: handleFriendsDismissed) {
-                MultiplayerSheet(store: store, path: $friendsPath, showsOnline: $showsOnline)
+                FriendsSheet(store: store, path: $friendsPath)
                     .coversBanner()
             }
     }
@@ -270,8 +275,8 @@ struct LobbyView: View {
         if !asksName, !asksCoach { dealCoachedHandIfAsked() }
     }
 
-    /// The Multiplayer sheet opens online tables too, so leaving it stops a search, unless
-    /// it went because the search found somebody.
+    /// The friends sheet opens online tables too, so leaving it stops a search, unless it
+    /// went because a search found somebody.
     private func handleFriendsDismissed() {
         if store.isBrowsing { store.stopBrowsing() }
         if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
@@ -324,12 +329,11 @@ struct LobbyView: View {
             if DebugLaunch.ladderOpensOnTheWeek { showsWeekly = true } else { showsLadder = true }
         }
         if DebugLaunch.showsFriends { showsFriends = true }
-        if DebugLaunch.showsSolo { showsSolo = true }
         if DebugLaunch.showsToday { showsToday = true }
         if DebugLaunch.showsStakes { showsWager = true }
-        if DebugLaunch.showsOnlineSheet || DebugLaunch.showsSeasonBoard { openOnlineOverMultiplayer() }
+        if DebugLaunch.showsOnlineSheet || DebugLaunch.showsSeasonBoard { showsOnline = true }
         if DebugLaunch.showsRankedSearch {
-            openOnlineOverMultiplayer()
+            showsOnline = true
             #if DEBUG
             store.pretendSearching()
             #endif
@@ -348,16 +352,6 @@ struct LobbyView: View {
         }
     }
 
-    /// A debug launch's online sheet, once the Multiplayer sheet under it has arrived: a
-    /// sheet asked for on the way in is dropped.
-    private func openOnlineOverMultiplayer() {
-        showsFriends = true
-        Task {
-            try? await Task.sleep(for: .seconds(0.8))
-            showsOnline = true
-        }
-    }
-
     /// Seated, whichever way: the sheet that seated you has nothing left to say.
     private func closePlaySheets(for route: TableStore.Route) {
         guard route != .lobby else { return }
@@ -365,15 +359,13 @@ struct LobbyView: View {
         showsLadder = false
         showsWager = false
         showsFriends = false
-        showsSolo = false
+        showsCampaign = false
         showsToday = false
     }
 
     /// The sheets a search runs in, put away as soon as it finds somebody. The seating goes on.
     private func closeSearchSheets() {
-        // The Multiplayer sheet under the online one goes too: it would hide the moment.
         showsOnline = false
-        showsFriends = false
         showsWager = false
     }
 
@@ -405,8 +397,8 @@ struct LobbyView: View {
     private var column: some View {
         VStack(spacing: 0 * lift) {
             masthead.padding(.top, room.top(lift))
-            doors.padding(.top, room.after(lift))
-            tiles.padding(.top, 10 * lift)
+            doors.padding(.top, room.after(lift) + room.spread)
+            tiles.padding(.top, 10 * lift + room.spread)
         }
         .padding(.horizontal, 20 * lift)
         .padding(.bottom, 10 * lift)
@@ -626,23 +618,26 @@ struct LobbyView: View {
 
     /// Two ways to play, each across the width: alone, or with people.
     ///
-    /// There were three, the league, the campaign and "Friends & bots", and with the day's
-    /// panel, the album and the board under them a player no longer knew where to tap. Who
-    /// else is at the table is the one question the two doors ask; the tables are on the
-    /// sheets behind them. A game saved on this phone goes over both until it is played out
-    /// or thrown away.
+    /// There were three doors, the league, the campaign and "Friends & bots", and with the
+    /// day's panel, the album and the board under them a player no longer knew where to tap.
+    /// Then two doors that each opened a sheet, which was one tap too many to a table. Now
+    /// each is its table: the campaign under Solo with the quick game on a line inside it, the
+    /// league under Multiplayer with friends' tables on a line inside it. A game saved on this
+    /// phone goes over both until it is played out or thrown away.
     private var doors: some View {
         VStack(spacing: 10 * lift) {
             comebackDoor
-            SoloDoor(book: store.campaignBook) { showsSolo = true }
-            MultiplayerDoor(rank: store.rank) {
-                friendsPath = []
-                showsFriends = true
+            section("Solo") {
+                CampaignDoor(book: store.campaignBook) { showsCampaign = true } foot: { quickGameFoot }
             }
+            section("Multiplayer") {
+                RankedHero(rank: store.rank) { showsOnline = true } foot: { friendsFoot }
+            }
+            .padding(.top, stage.isWide ? 0 : room.spread)
             if Self.offersWagers { denariDoor.fixedSize(horizontal: false, vertical: true) }
         }
         // Only on the way open: read as one flag, the close of a sheet would tap too.
-        .sound(trigger: showsWager || showsFriends || showsSolo) { _, open in open ? .tap : nil }
+        .sound(trigger: showsWager || showsFriends || showsOnline || showsCampaign) { _, open in open ? .tap : nil }
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.savedGame == nil)
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.connection.ticket)
         // A seat the room has since closed is not offered.
@@ -654,6 +649,38 @@ struct LobbyView: View {
                 .init(title: Text("Forget it, and lose the stake"), role: .destructive) { forgetSavedGame() },
                 .init(title: Text("Keep it"), role: .cancel),
             ])
+        }
+    }
+
+    /// A caption over a door, naming who else is at the table.
+    private func section(_ title: LocalizedStringKey, @ViewBuilder door: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 6 * lift) {
+            Caption(text: title)
+                .padding(.leading, 4 * lift)
+            door()
+        }
+    }
+
+    /// The bots at whichever table the chip shows, dealt at once, under the campaign.
+    private var quickGameFoot: some View {
+        DoorFoot(title: "Quick game against the bots", action: { store.playQuickGame() }) {
+            BotFace(tint: Palette.goldLight, size: 24 * lift)
+        } trailing: {
+            QuickTableChip(table: $store.quickTable)
+        }
+    }
+
+    /// Every way to play people you know, under the league.
+    private var friendsFoot: some View {
+        DoorFoot(title: "Play with friends", opens: true, action: {
+            friendsPath = []
+            showsFriends = true
+        }) {
+            Image(systemName: "person.2.fill")
+                .font(.system(size: 17 * lift, weight: .semibold))
+                .foregroundStyle(Palette.goldLight)
+        } trailing: {
+            EmptyView()
         }
     }
 
