@@ -36,6 +36,38 @@
         }
       }
     },
+    "%lld pts held · a place in the top %lld to go" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld pts atteints · reste une place dans les %2$lld premiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld punti raggiunti · manca un posto tra i primi %2$lld"
+          }
+        }
+      }
+    },
+    "%lld pts to go, and a place in the top %lld" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %1$lld pts, et une place dans les %2$lld premiers"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora %1$lld punti, e un posto tra i primi %2$lld"
+          }
+        }
+      }
+    },
     "3 scope" : {
       "localizations" : {
         "fr" : {
@@ -247,6 +279,54 @@
         }
       }
     },
+    "A cart wheel, painted on the back of every card" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une roue de charrette, peinte au dos de chaque carte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruota di carretto, dipinta sul retro di ogni carta"
+          }
+        }
+      }
+    },
+    "A cart wheel, painted spoke by spoke" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une roue de charrette, peinte rayon par rayon"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ruota di carretto, dipinta raggio per raggio"
+          }
+        }
+      }
+    },
+    "A deal everyone plays, a puzzle on its back, and the week's bonus." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une donne jouée par tous, une énigme au dos, et le bonus de la semaine."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una smazzata uguale per tutti, un enigma sul retro, e il bonus della settimana."
+          }
+        }
+      }
+    },
     "A game lost on the road takes a life. A win never does." : {
       "localizations" : {
         "fr" : {
@@ -296,6 +376,22 @@
         }
       }
     },
+    "Against the bots: the road through Italy, or a quick game." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contre les bots : la route à travers l'Italie, ou une partie rapide."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contro i bot: la strada attraverso l'Italia, o una partita veloce."
+          }
+        }
+      }
+    },
     "All %lld tasks done. The week is yours" : {
       "localizations" : {
         "fr" : {
@@ -324,6 +420,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'asso piglia tutto solo se sul tavolo non c'è un asso. Tienine uno per un tavolo pieno."
+          }
+        }
+      }
+    },
+    "Ask them to a table from Multiplayer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposez-lui une partie depuis Multijoueur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponigli una partita da Multigiocatore"
           }
         }
       }
@@ -440,6 +552,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I Campioni, in bella vista"
+          }
+        }
+      }
+    },
+    "Cards to collect" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cartes à collectionner"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte da collezionare"
           }
         }
       }
@@ -601,6 +729,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il gioco di Genova: i quindici, un asso che piglia tutto e mani che fanno punti appena servite."
+          }
+        }
+      }
+    },
+    "Glass blues and rose stone. Very quiet, please" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleu vitrail et pierre rose. Silence, on prie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blu vetrata e pietra rosa. Silenzio, prego"
           }
         }
       }
@@ -768,6 +912,22 @@
         }
       }
     },
+    "Lemon yellow and cart red. Loud, and proud of it" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaune citron et rouge charrette. Ça ne chuchote pas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giallo limone e rosso carretto. Non passa inosservato"
+          }
+        }
+      }
+    },
     "Liguria's tables teach the game, and never take one." : {
       "localizations" : {
         "fr" : {
@@ -829,6 +989,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mugugno parte con sei punti di vantaggio, e trova comunque da mugugnare."
+          }
+        }
+      }
+    },
+    "Multiplayer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multijoueur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multigiocatore"
           }
         }
       }
@@ -909,6 +1085,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ancora nessuna lega"
+          }
+        }
+      }
+    },
+    "Nothing arrives on this phone: friends sit down from theirs, in Multiplayer → Join a friend's table → Nearby. Both phones need the same Wi-Fi." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n'arrive sur ce téléphone : vos amis s'assoient depuis le leur, dans Multijoueur → Rejoindre la table d'un ami → À proximité. Les deux téléphones doivent être sur le même Wi-Fi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su questo telefono non arriva nulla: gli amici si siedono dal loro, in Multigiocatore → Unisciti al tavolo di un amico → Nelle vicinanze. Entrambi i telefoni devono essere sulla stessa rete Wi-Fi."
           }
         }
       }
@@ -994,6 +1186,22 @@
         }
       }
     },
+    "Painted for a cart in Palermo. Mind the donkey" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peint pour une charrette de Palerme. Attention à l'âne"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dipinto per un carretto di Palermo. Occhio all'asino"
+          }
+        }
+      }
+    },
     "Play your ace: it sweeps" : {
       "localizations" : {
         "fr" : {
@@ -1038,6 +1246,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giocatori veri al tuo livello. Vinci per salire di lega."
+          }
+        }
+      }
+    },
+    "Real players online, or a table with friends." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De vrais joueurs en ligne, ou une table entre amis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giocatori veri online, o un tavolo con gli amici."
+          }
+        }
+      }
+    },
+    "Rose windows in leaded glass, under every hand" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des rosaces serties de plomb, sous chaque main"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosoni in vetro e piombo, sotto ogni mano"
+          }
+        }
+      }
+    },
+    "Rose windows. No need to whisper" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Des rosaces partout. Inutile de chuchoter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosoni ovunque. Non serve bisbigliare"
+          }
+        }
+      }
+    },
+    "Ruota" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruota"
           }
         }
       }
@@ -1107,6 +1379,38 @@
         }
       }
     },
+    "Six leagues, then Gran Maestro and its Campioni, and what each one gives. Only ranked climbs it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Six ligues, puis Gran Maestro et ses Campioni, et ce que chacun donne. Seul le classé y fait monter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei leghe, poi Gran Maestro e i suoi Campioni, e cosa dà ognuno. Si sale solo in classificata."
+          }
+        }
+      }
+    },
+    "Solo or Multiplayer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo ou Multijoueur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da solo o Multigiocatore"
+          }
+        }
+      }
+    },
     "Solve" : {
       "localizations" : {
         "fr" : {
@@ -1119,6 +1423,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Risolvi"
+          }
+        }
+      }
+    },
+    "Stained glass. Hold it up to the light, not the cat" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du vitrail. Pas de ballon dans la nef"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una vetrata. Niente pallonate in chiesa"
+          }
+        }
+      }
+    },
+    "The Rosoni cloth for your table, and this deck to play with" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tapis Rosoni pour votre table, et ce jeu pour jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tappeto Rosoni per il tuo tavolo, e questo mazzo per giocarci"
+          }
+        }
+      }
+    },
+    "The Ruota card back, and this deck to play with" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dos Roue, et ce jeu pour jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il dorso Ruota, e questo mazzo per giocarci"
           }
         }
       }
@@ -1136,6 +1488,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La campagna ora si gioca con cinque vite. Una sconfitta ne costa una, una vittoria mai, e la Liguria è sempre gratis. Ne torna una ogni venti minuti, battere un boss le riempie tutte, e un breve video te ne ridà una quando vuoi. Tocca i cuori sulla mappa per tutti i modi di averne di più."
+          }
+        }
+      }
+    },
+    "The campaign, or a quick game against the bots." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagne, ou une partie rapide contre les bots."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La campagna, o una partita veloce contro i bot."
           }
         }
       }
@@ -1186,6 +1554,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La porta Classificata ora si chiama Online, e viene per prima nella schermata iniziale: giocatori veri al tuo livello, per la lega o una partita amichevole. La smazzata del giorno e il bonus della settimana stanno in un solo riquadro sotto le porte, ognuno con quello che paga, e la carta vinta alla smazzata ti aspetta lì finché non la apri. L'album ha una porta tutta sua."
+          }
+        }
+      }
+    },
+    "The good cards are behind the glass. Look, don't touch" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les belles cartes sont derrière la vitre. On regarde, on ne touche pas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le carte buone sono dietro il vetro. Si guarda e non si tocca"
+          }
+        }
+      }
+    },
+    "The good cards are hiding in a cart. Follow the donkey" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les belles cartes se cachent dans une charrette. Suivez l'âne"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le carte buone si nascondono in un carretto. Segui l'asino"
+          }
+        }
+      }
+    },
+    "The lobby has two doors now. Solo holds the campaign and quick games against the bots. Multiplayer holds the online league and every way to play with friends. Under them, Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le salon a maintenant deux portes. Solo réunit la campagne et les parties rapides contre les bots. Multijoueur réunit la ligue en ligne et toutes les façons de jouer entre amis. En dessous, Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sala ha due porte adesso. Da solo raccoglie la campagna e le partite veloci contro i bot. Multigiocatore raccoglie la lega online e tutti i modi di giocare con gli amici. Sotto, Oggi tiene la smazzata, il suo enigma e il bonus della settimana, accanto all'album e alle sue carte da collezionare."
+          }
+        }
+      }
+    },
+    "The online league, or a table with friends." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ligue en ligne, ou une table entre amis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lega online, o un tavolo con gli amici."
+          }
+        }
+      }
+    },
+    "The top %lld of Gran Maestro, from %lld pts" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les %1$lld premiers de Gran Maestro, dès %2$lld pts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I primi %1$lld di Gran Maestro, da %2$lld punti"
           }
         }
       }
@@ -1254,6 +1702,70 @@
         }
       }
     },
+    "Today's deal to play" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La donne du jour à jouer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La smazzata del giorno da giocare"
+          }
+        }
+      }
+    },
+    "Today's puzzle to solve" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'énigme du jour à résoudre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'enigma del giorno da risolvere"
+          }
+        }
+      }
+    },
+    "Two more albums" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deux albums de plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altri due album"
+          }
+        }
+      }
+    },
+    "Volume XI, Carretto, is painted like a Sicilian cart, with the paladins for its court. Volume XII, Vetrata, is a church window in leaded glass. Fill them for the Ruota card back and the Rosoni cloth, and each deck to play with." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le volume XI, Carretto, est peint comme une charrette sicilienne, avec les paladins pour figures. Le volume XII, Vetrata, est un vitrail d'église serti de plomb. Complétez-les pour le dos Roue et le tapis Rosoni, et chaque jeu pour jouer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il volume XI, Carretto, è dipinto come un carretto siciliano, con i paladini per figure. Il volume XII, Vetrata, è una vetrata di chiesa in vetro e piombo. Completali per il dorso Ruota e il tappeto Rosoni, e ogni mazzo per giocarci."
+          }
+        }
+      }
+    },
     "Watch a video" : {
       "localizations" : {
         "fr" : {
@@ -1282,6 +1794,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bonus della settimana"
+          }
+        }
+      }
+    },
+    "Weekly bonus won" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus de la semaine gagné"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bonus della settimana vinto"
+          }
+        }
+      }
+    },
+    "Whoever else is looking for a table of the same size. Nothing is at stake and nothing is rated. Your Game Center name is the one shown at the table — to play someone you know, open a table further down Multiplayer and send them the code." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N'importe quel joueur qui cherche une table de la même taille. Rien n'est en jeu et rien n'est classé. C'est votre nom Game Center qui s'affiche à la table — pour jouer avec quelqu'un que vous connaissez, ouvrez une table plus bas dans Multijoueur et envoyez-lui le code."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiunque altro stia cercando un tavolo della stessa dimensione. Non c'è nulla in palio e nulla viene valutato. Il tuo nome Game Center è quello mostrato al tavolo — per giocare con qualcuno che conosci, apri un tavolo più in basso in Multigiocatore e mandagli il codice."
           }
         }
       }
@@ -1366,6 +1910,22 @@
         }
       }
     },
+    "Your card to open" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre carte à ouvrir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua carta da aprire"
+          }
+        }
+      }
+    },
     "Your declaration is among your scope, and the piccola is counted as the napola." : {
       "localizations" : {
         "fr" : {
@@ -1394,6 +1954,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il tuo borsellino"
+          }
+        }
+      }
+    },
+    "on top, each season" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en plus, par saison"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in più, a stagione"
           }
         }
       }
@@ -21550,7 +22126,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Singolo"
+            "value" : "Da solo"
           }
         }
       }

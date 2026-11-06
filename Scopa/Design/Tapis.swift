@@ -26,6 +26,8 @@ enum Tapis: String, CaseIterable, Codable, Sendable, Identifiable {
     case velluto = "broccato"
     /// Sorrento parquet: cubes inlaid in three woods. Never sold; the Intarsio album pays it.
     case cubi
+    /// Rose windows in leaded glass. Never sold; the Vetrata album pays it.
+    case rosoni
 
     static let `default` = Tapis.liscio
 
@@ -47,6 +49,7 @@ enum Tapis: String, CaseIterable, Codable, Sendable, Identifiable {
         case .ventaglio: "Ventaglio"
         case .velluto: "Velluto"
         case .cubi: "Cubi"
+        case .rosoni: "Rosoni"
         }
     }
 
@@ -60,6 +63,7 @@ enum Tapis: String, CaseIterable, Codable, Sendable, Identifiable {
         case .ventaglio: "Deco scales, with a fan open here and there"
         case .velluto: "Velvet, powdered with roses couched in gold"
         case .cubi: "Cubes inlaid in three woods, laid all over"
+        case .rosoni: "Rose windows in leaded glass, laid all over"
         }
     }
 
@@ -73,6 +77,7 @@ enum Tapis: String, CaseIterable, Codable, Sendable, Identifiable {
         case .ventaglio: "Deco fans. A spritz is recommended"
         case .velluto: "Velvet and gold roses. Little finger up"
         case .cubi: "Inlaid cubes. Don't try to climb them"
+        case .rosoni: "Rose windows. No need to whisper"
         }
     }
 }
@@ -116,6 +121,7 @@ struct TapisWeave: View {
             case .ventaglio: ventaglio(&context, whole: whole, visible: visible)
             case .velluto: velluto(&context, whole: whole, visible: visible)
             case .cubi: cubi(&context, whole: whole, visible: visible)
+            case .rosoni: rosoni(&context, whole: whole, visible: visible)
             }
         }
         .allowsHitTesting(false)

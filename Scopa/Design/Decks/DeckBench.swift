@@ -24,7 +24,7 @@ struct DeckBench: View {
     }
 
     private static let styles: [CardStyle] = [.classica, .litografia, .maiolica, .mosaico, .carnevale, .intarsio,
-                                              .merletto, .tarocchi]
+                                              .merletto, .tarocchi, .carretto, .vetrata]
     private static let widths: [CGFloat] = [62, 96]
 
     private static func line(_ style: CardStyle, width: CGFloat) -> String {

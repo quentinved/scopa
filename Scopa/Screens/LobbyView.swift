@@ -5,8 +5,8 @@ import ScopaRewards
 
 /// The front door: who you are, what is on today, and the ways to sit down.
 ///
-/// The identity row stays at the top and the rest scrolls. Under the wordmark come the ways
-/// to play, the league first, then the day's goals, the album and the day's board.
+/// The identity row stays at the top and the rest scrolls. Under the wordmark come the two
+/// ways to play, Solo and Multiplayer, then the day and the album side by side.
 struct LobbyView: View {
     @Bindable var store: TableStore
     let ads: AdsStore
@@ -14,8 +14,14 @@ struct LobbyView: View {
     let reminders: Reminders
     let account: AccountSync
     @State private var isEditingSettings = false
+    @State private var showsSolo = false
+    /// The Multiplayer sheet, which was the friends sheet and still holds its pages.
     @State private var showsFriends = false
+    /// The online sheet, over the Multiplayer one.
     @State private var showsOnline = false
+    @State private var showsToday = false
+    /// What was tapped in the Today sheet, done once the sheet is down.
+    @State private var todayNext: TodaySheet.Action?
     @State private var showsWager = false
     @State private var showsShop = false
     /// The no-ads purchase, opened from its coin beside the wordmark.
@@ -28,7 +34,6 @@ struct LobbyView: View {
     /// Today's card, being turned over. See `TableStore+DailyCard`.
     @State private var revealedCard: DailyGift?
     @State private var showsAlbum = false
-    @State private var showsCampaign = false
     /// The day's puzzle, opened from the other side of today's deal.
     @State private var showsPuzzle = false
     /// Asked once, after the rules on a first launch, if the name is still the stand-in.
@@ -41,7 +46,7 @@ struct LobbyView: View {
     /// Asked before throwing away a saved game with denari on it: the stake would go too.
     @State private var confirmsForget = false
     /// Which page the friends sheet opens on; the debug launch can ask for the second.
-    @State private var friendsPath: [FriendsSheet.Page] = []
+    @State private var friendsPath: [MultiplayerSheet.Page] = []
     /// A season that ended while the app was closed, held until it has been collected.
     @State private var finishedSeason: Ladder.RankAnswer.Finish?
     @State private var isCollectingSeason = false
@@ -94,17 +99,17 @@ struct LobbyView: View {
 
     /// A sheet hides the lobby, so its turning rims can stop until it comes down.
     private var isUnderSheet: Bool {
-        [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsAdFree, showsRules,
-         showsLadder, showsWeekly, showsAlbum, showsCampaign, asksName, asksCoach, showsWheel, showsPatron,
+        [isEditingSettings, showsSolo, showsFriends, showsOnline, showsToday, showsWager, showsShop, showsAdFree,
+         showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, showsWheel, showsPatron,
          showsPuzzle, revealedCard != nil].contains(true)
     }
 
     /// Nothing else on screen asking to be looked at, so a gift or a version's news can
     /// have its turn: the first launch's walkthrough is done, and no card or sheet is up.
     private var isClearForNews: Bool {
-        let sheets = [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsRules,
-                      showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached, showsWheel,
-                      showsUpdate, showsPuzzle, revealedCard != nil]
+        let sheets = [isEditingSettings, showsSolo, showsFriends, showsOnline, showsToday, showsWager, showsShop,
+                      showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached,
+                      showsWheel, showsUpdate, showsPuzzle, revealedCard != nil]
         return store.hasSeenRules && finishedSeason == nil && store.finishedChallenge == nil
             && !sheets.contains(true) && store.onlineStatus == nil
     }
@@ -212,9 +217,16 @@ struct LobbyView: View {
                                 name: store.playerName, day: store.today)
                     .coversBanner()
             }
-            .sheet(isPresented: $showsCampaign) {
-                CampaignView().environment(store)
+            .sheet(isPresented: $showsSolo) {
+                SoloSheet(store: store)
                     .coversBanner()
+            }
+            .sheet(isPresented: $showsToday, onDismiss: doTodayNext) {
+                TodaySheet(store: store, purse: purse, reminders: reminders, puzzleDay: puzzleDay) { action in
+                    todayNext = action
+                    showsToday = false
+                }
+                .coversBanner()
             }
             .sheet(isPresented: $showsPuzzle) {
                 if let puzzle = DailyPuzzle.on(puzzleDay) {
@@ -238,18 +250,12 @@ struct LobbyView: View {
                 CoachChoiceSheet(dealsNext: startsCoached) { store.assist = $0 }
                     .coversBanner(carries: false)
             }
-            .sheet(isPresented: $showsOnline, onDismiss: {
-                if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
-            }) {
-                OnlineSheet(store: store)
-                    .coversBanner()
-            }
             .sheet(isPresented: $showsWager) {
                 WagerSheet(store: store, purse: purse)
                     .coversBanner()
             }
             .sheet(isPresented: $showsFriends, onDismiss: handleFriendsDismissed) {
-                FriendsSheet(store: store, path: $friendsPath)
+                MultiplayerSheet(store: store, path: $friendsPath, showsOnline: $showsOnline)
                     .coversBanner()
             }
     }
@@ -264,10 +270,25 @@ struct LobbyView: View {
         if !asksName, !asksCoach { dealCoachedHandIfAsked() }
     }
 
-    /// The friends sheet opens online tables too, so leaving it stops a search.
+    /// The Multiplayer sheet opens online tables too, so leaving it stops a search, unless
+    /// it went because the search found somebody.
     private func handleFriendsDismissed() {
         if store.isBrowsing { store.stopBrowsing() }
-        if store.route == .lobby { store.cancelOnline() }
+        if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
+    }
+
+    /// What the Today sheet was closed to do. Each takes the whole screen, so it waits for
+    /// the sheet to be down.
+    private func doTodayNext() {
+        guard let action = todayNext else { return }
+        todayNext = nil
+        switch action {
+        case .play: store.playTodaysDeal()
+        case .solve: showsPuzzle = true
+        case .openCard: openDailyCard()
+        case .week: showsWeekly = true
+        case .board: showsLadder = true
+        }
     }
 
     private func handleAppear() {
@@ -303,10 +324,12 @@ struct LobbyView: View {
             if DebugLaunch.ladderOpensOnTheWeek { showsWeekly = true } else { showsLadder = true }
         }
         if DebugLaunch.showsFriends { showsFriends = true }
+        if DebugLaunch.showsSolo { showsSolo = true }
+        if DebugLaunch.showsToday { showsToday = true }
         if DebugLaunch.showsStakes { showsWager = true }
-        if DebugLaunch.showsOnlineSheet || DebugLaunch.showsSeasonBoard { showsOnline = true }
+        if DebugLaunch.showsOnlineSheet || DebugLaunch.showsSeasonBoard { openOnlineOverMultiplayer() }
         if DebugLaunch.showsRankedSearch {
-            showsOnline = true
+            openOnlineOverMultiplayer()
             #if DEBUG
             store.pretendSearching()
             #endif
@@ -325,6 +348,16 @@ struct LobbyView: View {
         }
     }
 
+    /// A debug launch's online sheet, once the Multiplayer sheet under it has arrived: a
+    /// sheet asked for on the way in is dropped.
+    private func openOnlineOverMultiplayer() {
+        showsFriends = true
+        Task {
+            try? await Task.sleep(for: .seconds(0.8))
+            showsOnline = true
+        }
+    }
+
     /// Seated, whichever way: the sheet that seated you has nothing left to say.
     private func closePlaySheets(for route: TableStore.Route) {
         guard route != .lobby else { return }
@@ -332,12 +365,15 @@ struct LobbyView: View {
         showsLadder = false
         showsWager = false
         showsFriends = false
-        showsCampaign = false
+        showsSolo = false
+        showsToday = false
     }
 
     /// The sheets a search runs in, put away as soon as it finds somebody. The seating goes on.
     private func closeSearchSheets() {
+        // The Multiplayer sheet under the online one goes too: it would hide the moment.
         showsOnline = false
+        showsFriends = false
         showsWager = false
     }
 
@@ -370,9 +406,7 @@ struct LobbyView: View {
         VStack(spacing: 0 * lift) {
             masthead.padding(.top, room.top(lift))
             doors.padding(.top, room.after(lift))
-            goals.padding(.top, 10 * lift)
-            albumDoor.padding(.top, 10 * lift)
-            ladderPeek.padding(.top, 10 * lift)
+            tiles.padding(.top, 10 * lift)
         }
         .padding(.horizontal, 20 * lift)
         .padding(.bottom, 10 * lift)
@@ -398,9 +432,7 @@ struct LobbyView: View {
                 ScrollView {
                     VStack(spacing: 12 * lift) {
                         doors
-                        goals
-                        albumDoor
-                        ladderPeek
+                        tiles
                     }
                     .padding(.vertical, 12 * lift)
                 }
@@ -558,50 +590,23 @@ struct LobbyView: View {
         .padding(.horizontal, stage.isWide ? 0 : -room.bleed(lift))
     }
 
-    // MARK: The goals
+    // MARK: The day and the album
 
-    /// Today in one panel: the day's deal and the week's bonus, a named line each. The deal
-    /// takes a card of its own on the two days it has more to say, the first ever and the
-    /// walk back from a deal just played, and the panel under it keeps the week.
-    private var goals: some View {
-        VStack(spacing: 10 * lift) {
-            if dealTakesTheRow { todaysDeal }
-            todayPanel
-            if reminders.offerIsDue(store.dailyBook) {
-                ReminderOffer(reminders: reminders)
-                    .padding(.horizontal, 14 * lift)
-                    .padding(.vertical, 10 * lift)
-                    .glassPanel(radius: GlassRadius.control)
-            }
+    /// Today and the album, half a row each: what the day still holds, and the cards to
+    /// collect. The deal, its puzzle, the week and the day's board are all behind Today.
+    private var tiles: some View {
+        HStack(spacing: 10 * lift) {
+            TodayTile(deals: store.dailyBook, day: store.today, puzzle: DailyPuzzle.on(puzzleDay),
+                      puzzles: store.puzzleBook, card: store.dailyCardWaiting(in: purse.purse),
+                      challenges: store.challenges) { showsToday = true }
+            AlbumTile(book: store.albumBook) { showsAlbum = true }
         }
-        .animation(.snappy, value: dealTakesTheRow)
-    }
-
-    /// The card answers the same question for itself, but the lobby needs it before
-    /// laying out the row.
-    private var dealTakesTheRow: Bool {
-        TodaysDealCard.isFull(book: store.dailyBook, day: store.today,
-                              fresh: store.freshDailyDay == store.today)
-    }
-
-    private var todaysDeal: some View {
-        TodaysDealCard(book: store.dailyBook, day: store.today,
-                       best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
-                       fresh: store.freshDailyDay == store.today) { store.playTodaysDeal() }
+        .fixedSize(horizontal: false, vertical: true)
+        .sound(trigger: showsToday) { _, open in open ? .tap : nil }
     }
 
     /// Today, or the day a debug launch rehearses.
     private var puzzleDay: String { DebugLaunch.puzzleDay ?? store.today }
-
-    private var todayPanel: some View {
-        TodayPanel(showsDeal: !dealTakesTheRow, deals: store.dailyBook, day: store.today,
-                   best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
-                   puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
-                   card: store.dailyCardWaiting(in: purse.purse),
-                   challenges: store.challenges, name: store.playerName, mark: store.seatMark,
-                   cornice: store.cornice, play: { store.playTodaysDeal() },
-                   solve: { showsPuzzle = true }, openCard: openDailyCard, openWeek: { showsWeekly = true })
-    }
 
     /// `-dailyCardWaiting open`: the waiting card tapped, a beat after the lobby is up.
     private func openDebugCard() async {
@@ -619,26 +624,25 @@ struct LobbyView: View {
 
     // MARK: The doors
 
-    /// Three ways to play, each across the width: the league, the road, and people you know.
+    /// Two ways to play, each across the width: alone, or with people.
     ///
-    /// The quick game had a door of its own, and with the league, the campaign and friends
-    /// beside it that was four answers to "what now?" before a card was dealt. It deals from
-    /// the foot of the campaign now, against the same bots, so a player alone is sent down
-    /// the road. A game saved on this phone goes over the three until it is played out or
-    /// thrown away.
+    /// There were three, the league, the campaign and "Friends & bots", and with the day's
+    /// panel, the album and the board under them a player no longer knew where to tap. Who
+    /// else is at the table is the one question the two doors ask; the tables are on the
+    /// sheets behind them. A game saved on this phone goes over both until it is played out
+    /// or thrown away.
     private var doors: some View {
         VStack(spacing: 10 * lift) {
             comebackDoor
-            RankedHero(rank: store.rank) { showsOnline = true }
-            CampaignDoor(book: store.campaignBook) { showsCampaign = true }
-            FriendsDoor {
+            SoloDoor(book: store.campaignBook) { showsSolo = true }
+            MultiplayerDoor(rank: store.rank) {
                 friendsPath = []
                 showsFriends = true
             }
             if Self.offersWagers { denariDoor.fixedSize(horizontal: false, vertical: true) }
         }
         // Only on the way open: read as one flag, the close of a sheet would tap too.
-        .sound(trigger: showsWager || showsFriends || showsOnline || showsCampaign) { _, open in open ? .tap : nil }
+        .sound(trigger: showsWager || showsFriends || showsSolo) { _, open in open ? .tap : nil }
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.savedGame == nil)
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.connection.ticket)
         // A seat the room has since closed is not offered.
@@ -693,21 +697,6 @@ struct LobbyView: View {
         } else if let saved = store.savedGame, !DebugLaunch.hidesResume {
             resumeDoor(saved)
         }
-    }
-
-    /// The way into the album, on the lobby rather than three taps down a settings page.
-    ///
-    /// A pack used to arrive as a line of small print on the end-of-game summary and then
-    /// wait, unmentioned, behind a row in Settings — so the one reward the game hands out
-    /// for simply playing was the one nobody found. It is a door now, under the goals that
-    /// fill it, and it wears a count of what is unopened until the album has been looked at.
-    private var albumDoor: some View {
-        AlbumDoor(book: store.albumBook) { showsAlbum = true }
-    }
-
-    /// Today's board as one line: who leads, and the whole board a tap away.
-    private var ladderPeek: some View {
-        LadderPeek(store: store, oneLine: true) { showsLadder = true }
     }
 
     // MARK: Actions

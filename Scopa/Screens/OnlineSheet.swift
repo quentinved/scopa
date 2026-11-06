@@ -6,7 +6,7 @@ import ScopaRelay
 import ScopaRewards
 
 /// A table over the internet against people you do not know: for the league, or for
-/// nothing. Playing a friend lives behind the friends door, where the codes are.
+/// nothing. Opened from the head of the Multiplayer sheet, whose friends' tables have the codes.
 struct OnlineSheet: View {
     @Bindable var store: TableStore
 
@@ -177,7 +177,7 @@ struct OnlineSheet: View {
                 GlassSegments(options: Array(GameConfiguration.playerRange), selection: $players,
                               title: { LocalizedStringKey("\($0)") }, isEnabled: !isBusy)
             }
-            Text("Whoever else is looking for a table of the same size. Nothing is at stake and nothing is rated. Your Game Center name is the one shown at the table — to play someone you know, open a table behind the friends door and send them the code.")
+            Text("Whoever else is looking for a table of the same size. Nothing is at stake and nothing is rated. Your Game Center name is the one shown at the table — to play someone you know, open a table further down Multiplayer and send them the code.")
                 .font(.system(size: 13))
                 .foregroundStyle(Palette.onTableSoft)
                 .fixedSize(horizontal: false, vertical: true)

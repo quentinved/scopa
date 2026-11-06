@@ -25,6 +25,17 @@ enum Releases {
     /// This build's entry, if it has one.
     static var current: Release? { all.first { $0.version == version } }
 
+    /// What a phone writes down once this build's pages are read: the version, stamped with
+    /// its pages' titles, so a later build of the same version whose pages were rewritten
+    /// (one TestFlight build to the next) shows them again. A stable hash, never `hashValue`,
+    /// which changes from one launch to the next.
+    static var seenMark: String {
+        let titles = current?.notes.map(\.stamp).joined(separator: "\n") ?? ""
+        var hash: UInt32 = 2_166_136_261
+        for byte in titles.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
+        return "\(version)#\(String(hash, radix: 36))"
+    }
+
     /// The newest pages there are, for Settings: this build's, or the last that had any.
     static var latestNotes: Release? {
         current.flatMap { $0.notes.isEmpty ? nil : $0 } ?? all.first { !$0.notes.isEmpty }
@@ -74,6 +85,8 @@ struct ReleaseNote {
     let art: ReleaseNoteArt.Kind
     let title: LocalizedStringKey
     let body: LocalizedStringKey
+    /// The title as the file spells it, which `Releases.seenMark` is stamped from.
+    var stamp = ""
 }
 
 // MARK: - Read from the file
@@ -123,8 +136,9 @@ extension ReleaseNote: Decodable {
     /// The words are String Catalog keys, looked up as literal ones are.
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: Keys.self)
+        let title = try values.decode(String.self, forKey: .title)
         self.init(art: try values.decode(ReleaseNoteArt.Kind.self, forKey: .art),
-                  title: LocalizedStringKey(try values.decode(String.self, forKey: .title)),
-                  body: LocalizedStringKey(try values.decode(String.self, forKey: .body)))
+                  title: LocalizedStringKey(title),
+                  body: LocalizedStringKey(try values.decode(String.self, forKey: .body)), stamp: title)
     }
 }

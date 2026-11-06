@@ -13,20 +13,11 @@ extension DebugLaunch {
     }
 }
 
-/// Gran Maestro, for screenshots. `-season grand` opens the season's board on its Gran
-/// Maestro tab, filled with a sample. `-rank 2140` already plants a Gran Maestro at 340
-/// points; `-rankPlace 4` gives it a place on the season's board, which makes it a Campione
-/// at 300 points or more, and the sample board pins the reader at that place.
+/// Gran Maestro, for screenshots. `-rank 2140` plants a Gran Maestro at 340 points, and the
+/// season's board (`-season`) opens on its Gran Maestro tab as it does for any Gran Maestro;
+/// `-rankPlace 4` gives it a place on that board, which makes it a Campione at 300 points or
+/// more, and the sample board pins the reader at that place.
 extension DebugLaunch {
-    static var seasonOpensOnGrand: Bool {
-        #if DEBUG
-        let arguments = ProcessInfo.processInfo.arguments
-        return arguments.firstIndex(of: "-season").flatMap { arguments[safe: $0 + 1] } == "grand"
-        #else
-        false
-        #endif
-    }
-
     static var grandPlace: Int? {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments

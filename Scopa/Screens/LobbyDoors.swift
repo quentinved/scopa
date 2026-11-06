@@ -233,37 +233,12 @@ struct QuickTableChip: View {
     }
 }
 
-/// Everything that is not the league or the road, across the width like them: a quick game
-/// against the bots, or a table with friends on this phone, by a code, or through Game Center.
-struct FriendsDoor: View {
-    @Environment(\.lift) private var lift
-    let open: () -> Void
-
-    var body: some View {
-        Button(action: open) {
-            HStack(spacing: 12 * lift) {
-                DoorWords(title: "Friends & bots", detail: "A quick game against the bots, or a table with friends.") {
-                    Image(systemName: "person.2.fill")
-                        .font(.system(size: 22 * lift, weight: .semibold))
-                        .foregroundStyle(Palette.goldLight)
-                }
-                PlayPill()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14 * lift)
-            .padding(.vertical, 12 * lift)
-            .glassPanel(radius: GlassRadius.panel)
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// The solo campaign: a road through Italy, stage after stage, the bots getting sharper on
 /// the way. Sea glaze rather than felt or metal, so it reads as a journey and not a grade.
 ///
 /// Laid out as the ranked door is, a seal where the medal stands and the road where the
-/// division bar runs, so the two ways to play alone stand at one size.
+/// division bar runs. Both head their sheets now, Solo and Multiplayer, under the lobby's
+/// two doors.
 struct CampaignDoor: View {
     @Environment(\.lift) private var lift
     let book: CampaignBook
@@ -334,7 +309,7 @@ struct CampaignDoor: View {
 
 /// The campaign's answer to the league medal: the map struck on a sea-glaze coin with a
 /// gold rim. Metal on the edge only, since the road is a journey and not a grade.
-private struct CampaignSeal: View {
+struct CampaignSeal: View {
     let size: CGFloat
 
     var body: some View {
@@ -398,7 +373,7 @@ private struct RoadMotif: View {
     }
 }
 
-/// "Play" on a gold pill, at the end of each of the three ways to play. A chevron there read
+/// "Play" on a gold pill, at the end of each way to play. A chevron there read
 /// as "more about this", so the league looked like a stats card rather than a game to sit at.
 /// The door around it is the button; this only says what it does. The album's says Open.
 struct PlayPill: View {
@@ -425,8 +400,8 @@ struct PlayPill: View {
     }
 }
 
-/// Ranked, as the lobby's first door: the medal, the grade, how often you win and what the
-/// next division costs.
+/// Ranked, at the head of the Multiplayer sheet: the medal, the grade, how often you win
+/// and what the next division costs.
 ///
 /// It was a small square in a row of three, under a plate beneath the wordmark that said the
 /// grade a second time. The league is what keeps a player coming back past the first week,
@@ -577,7 +552,6 @@ struct LeagueBar: View {
     VStack(spacing: 10) {
         RankedHero(rank: nil) {}
         CampaignDoor(book: CampaignBook()) {}
-        FriendsDoor {}
         QuickTableChip(table: $table)
     }
     .padding(20)

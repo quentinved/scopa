@@ -2,17 +2,19 @@ import SwiftUI
 import ScopaCore
 import ScopaRelay
 
-/// A quick game against the bots, then every way to play a friend, near or far, laid out by
-/// who does what: one of you opens a table, the others join it, by code from anywhere or
-/// over the same Wi-Fi. Or one phone passed round. The online door is for strangers and has
-/// no codes on it.
+/// Behind the lobby's Multiplayer door: the online league at the head, with its own sheet
+/// above for the search, then every way to play a friend, near or far, laid out by who does
+/// what: one of you opens a table, the others join it, by code from anywhere or over the same
+/// Wi-Fi. Or one phone passed round. The league is for strangers and has no codes on it.
 ///
 /// It used to be split by distance — anywhere, then the same room — which put "open" and
 /// "host" side by side (both "Ouvrir une table" in French) and left whoever hosted nearby
 /// waiting for an invitation that never comes: the host does not invite, the others join.
-struct FriendsSheet: View {
+struct MultiplayerSheet: View {
     let store: TableStore
     @Binding var path: [Page]
+    /// The online sheet, held by the lobby, which puts it away once a search finds somebody.
+    @Binding var showsOnline: Bool
 
     @Environment(\.dismiss) private var dismiss
     @State private var detent = PresentationDetent.large
@@ -31,10 +33,11 @@ struct FriendsSheet: View {
         NavigationStack(path: $path) {
             // The root wears the play sheets' own headline; the pages pushed from it keep a
             // navigation bar, which is where their back button lives.
-            SheetScaffold(title: "Friends & bots", subtitle: "A quick game against the bots, or a table with friends.",
+            SheetScaffold(title: "Multiplayer", subtitle: "Real players online, or a table with friends.",
                           close: { dismiss() }) {
                 VStack(alignment: .leading, spacing: 12) {
-                    quickGame
+                    RankedHero(rank: store.rank) { showsOnline = true }
+                        .padding(.bottom, 6)
                     openSection
                     joinSection
                     phoneSection
@@ -50,6 +53,13 @@ struct FriendsSheet: View {
             .navigationDestination(for: Page.self) { destination($0).safeAreaPadding(.bottom, bannerClearance) }
         }
         .presentationDetents([.medium, .large], selection: $detent)
+        .sound(trigger: showsOnline) { _, open in open ? .tap : nil }
+        .sheet(isPresented: $showsOnline, onDismiss: {
+            if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
+        }) {
+            OnlineSheet(store: store)
+                .coversBanner()
+        }
     }
 
     @ViewBuilder private func destination(_ page: Page) -> some View {
@@ -65,28 +75,6 @@ struct FriendsSheet: View {
         case .scorePad:
             ScorePadPage(you: store.playerName)
         }
-    }
-
-    /// The bots at whichever table the chip shows, dealt at once. It had a door of its own on
-    /// the lobby, which made four answers to "what now?" before a card was dealt.
-    private var quickGame: some View {
-        HStack(spacing: 12) {
-            Button {
-                dismiss()
-                store.playQuickGame()
-            } label: {
-                DoorWords(title: "Quick game", detail: "Deals against the bots") {
-                    BotFace(tint: Palette.goldLight, size: 30)
-                }
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            QuickTableChip(table: Bindable(store).quickTable)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .glassPanel(radius: GlassRadius.panel, tint: Palette.terracotta.opacity(0.78))
-        .padding(.bottom, 6)
     }
 
     /// The two ways to be the one others join: a code that reaches anywhere, or a table put

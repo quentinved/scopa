@@ -26,8 +26,9 @@ struct SeasonBoardSheet: View {
     init(store: TableStore) {
         self.store = store
         let isGrand = store.rank?.standing.isGrand == true
-        _who = State(initialValue: DebugLaunch.seasonOpensOnFriends ? .friends
-                                   : DebugLaunch.seasonOpensOnGrand && isGrand ? .grand : .everyone)
+        // A Gran Maestro opens on their own board, where the Campioni are: on Everyone they
+        // looked for the title they were told they were close to, and it was not there.
+        _who = State(initialValue: DebugLaunch.seasonOpensOnFriends ? .friends : isGrand ? .grand : .everyone)
     }
 
     /// Gran Maestro's board is for the people on it: below it, the tab is not there at all.

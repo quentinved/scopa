@@ -9,8 +9,9 @@ import SwiftUI
 /// The first four are printed in drawings the game already had, the later ones in drawings
 /// made for them, so every volume looks unlike the last, and each pays a different kind of
 /// thing: a mark, a card back, a flourish, a companion, a song, a frame for the badge, things
-/// to say, a cloth, a colour for the badge and an app icon. None of them is sold. Finishing a
-/// volume also hands over the deck it was printed in.
+/// to say, a cloth, a colour for the badge and an app icon, then a second back and a second
+/// cloth for the last two. None of them is sold. Finishing a volume also hands over the deck
+/// it was printed in.
 extension Volume {
     /// The deck the forty cards are printed in.
     var theme: CardTheme {
@@ -31,6 +32,10 @@ extension Volume {
         case .merletto: CardTheme(style: .merletto, skin: .buranella)
         // Ultramarine and gold leaf, what a Visconti painter spent the most on.
         case .tarocchi: CardTheme(style: .tarocchi, skin: .milanese)
+        // A cart's lemon yellow and its red, the two it is never painted without.
+        case .carretto: CardTheme(style: .carretto, skin: .palermitana)
+        // Assisi's blue glass and the pink stone round it.
+        case .vetrata: CardTheme(style: .vetrata, skin: .assisana)
         }
     }
 
@@ -51,6 +56,8 @@ extension Volume {
         case .intarsio: "VIII"
         case .merletto: "IX"
         case .tarocchi: "X"
+        case .carretto: "XI"
+        case .vetrata: "XII"
         }
     }
 
@@ -81,6 +88,8 @@ extension Volume {
         case .intarsio: .tapis(.cubi)
         case .merletto: .livery(.trina)
         case .tarocchi: .icon
+        case .carretto: .back(.ruota)
+        case .vetrata: .tapis(.rosoni)
         }
     }
 
@@ -159,6 +168,8 @@ extension Volume {
         case .intarsio: "Cubes of inlaid wood, under every hand"
         case .merletto: "Needle lace round your badge, thread by thread"
         case .tarocchi: "Your home screen icon in gold leaf, tooled by hand"
+        case .carretto: "A cart wheel, painted on the back of every card"
+        case .vetrata: "Rose windows in leaded glass, under every hand"
         }
     }
 
@@ -176,7 +187,9 @@ extension Volume {
         case 1: "The good cards hide better in this one"
         case 2: "The good cards hide better still in this one"
         case 3: "The good cards are playing hide and seek, and winning"
-        default: "The good cards have gone to the seaside. No postcard"
+        case 4: "The good cards have gone to the seaside. No postcard"
+        case 5: "The good cards are hiding in a cart. Follow the donkey"
+        default: "The good cards are behind the glass. Look, don't touch"
         }
     }
 

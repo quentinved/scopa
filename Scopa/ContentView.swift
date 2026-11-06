@@ -292,7 +292,7 @@ struct ContentView: View {
             ? String(localized: "\(first.name) is on Scopa", locale: locale)
             : String(localized: "^[\(news.count) friends](inflect: true) are on Scopa", locale: locale)
         let detail = news.count == 1
-            ? String(localized: "Ask them to a table from Friends & bots", locale: locale)
+            ? String(localized: "Ask them to a table from Multiplayer", locale: locale)
             : news.map(\.name).formatted(.list(type: .and).locale(locale))
         toaster.post(Toast(symbol: "person.2.fill", tint: Palette.live, title: title, detail: detail))
     }

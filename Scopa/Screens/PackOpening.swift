@@ -623,6 +623,8 @@ struct PackOpening: View {
         case .intarsio: String(localized: "The Cubi cloth for your table, and this deck to play with", locale: locale)
         case .merletto: String(localized: "The Trina lace for your badge, and this deck to play with", locale: locale)
         case .tarocchi: String(localized: "The Visconti app icon, and this deck to play with", locale: locale)
+        case .carretto: String(localized: "The Ruota card back, and this deck to play with", locale: locale)
+        case .vetrata: String(localized: "The Rosoni cloth for your table, and this deck to play with", locale: locale)
         }
     }
 

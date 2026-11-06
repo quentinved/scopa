@@ -37,6 +37,12 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
     /// A Visconti tarot: gold leaf, lapis and tooled frames. The album's tenth volume is
     /// printed in it.
     case tarocchi
+    /// A Sicilian cart: painted panels on yellow, the court as the paladins. The album's
+    /// eleventh volume is printed in it.
+    case carretto
+    /// A church window: jewel-coloured panes in lead. The album's twelfth volume is
+    /// printed in it.
+    case vetrata
 
     var id: String { rawValue }
 
@@ -52,6 +58,8 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
         case .intarsio: "Intarsio"
         case .merletto: "Merletto"
         case .tarocchi: "Tarocchi"
+        case .carretto: "Carretto"
+        case .vetrata: "Vetrata"
         }
     }
 
@@ -68,6 +76,8 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
         case .intarsio: "Sorrento marquetry, every card in inlaid wood"
         case .merletto: "Burano lace, every card in needlepoint"
         case .tarocchi: "A Visconti tarot: gold leaf, lapis and tooled frames"
+        case .carretto: "A Sicilian cart, painted panel by panel, the paladins for its court"
+        case .vetrata: "A church window, every card in leaded glass"
         }
     }
 
@@ -76,7 +86,7 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
     /// The colourway still dresses the back.
     var paintsItsOwnFace: Bool {
         switch self {
-        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: true
+        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: true
         case .moderna, .classica, .antica, .litografia: false
         }
     }
@@ -108,7 +118,7 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
         case .classica: 0.42
         case .antica: 0.92
         case .litografia: 0.85
-        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: 0.42
+        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: 0.42
         }
     }
 
@@ -119,7 +129,7 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
         case .classica: 0.016
         case .antica: 0.030
         case .litografia: 0.020
-        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: 0.016
+        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: 0.016
         }
     }
 
@@ -130,7 +140,7 @@ enum CardStyle: String, Codable, Sendable, CaseIterable, Identifiable {
         case .antica: .heavy
         case .litografia: .double
         // Painted on the card by its own face.
-        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: .none
+        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: .none
         }
     }
 }

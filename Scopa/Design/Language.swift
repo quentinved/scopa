@@ -189,6 +189,8 @@ extension CardStyle {
         case .intarsio: "Inlaid by hand in Sorrento. Coasters, please"
         case .merletto: "Burano lace, stitch by stitch. Clean hands only"
         case .tarocchi: "Gilded like a duke's tarot. Fortunes not included"
+        case .carretto: "Painted for a cart in Palermo. Mind the donkey"
+        case .vetrata: "Stained glass. Hold it up to the light, not the cat"
         }
     }
 }
@@ -206,6 +208,8 @@ extension CardSkin {
         case .sorrentina: "Walnut and lemonwood. Polished on Sundays"
         case .buranella: "Burano colours. Visible through fog"
         case .milanese: "Ultramarine and gold. Very Milan, very dear"
+        case .palermitana: "Lemon yellow and cart red. Loud, and proud of it"
+        case .assisana: "Glass blues and rose stone. Very quiet, please"
         }
     }
 }

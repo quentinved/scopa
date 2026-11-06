@@ -92,11 +92,11 @@ let frames: [Frame] = [
     ]),
     Frame(shot: "11-album", name: "09-album", captions: [
         "en": Caption(headline: "Collect *every card*",
-                      line: "Ten volumes, each in a deck of its own"),
+                      line: "Twelve volumes, each in a deck of its own"),
         "fr-FR": Caption(headline: "Collectionnez *toutes les cartes*",
-                         line: "Dix volumes, chacun dans son propre jeu"),
+                         line: "Douze volumes, chacun dans son propre jeu"),
         "it": Caption(headline: "Colleziona *tutte le carte*",
-                      line: "Dieci volumi, ognuno con il suo mazzo"),
+                      line: "Dodici volumi, ognuno con il suo mazzo"),
     ]),
     Frame(shot: "7-rules", name: "10-rules", captions: [
         "en": Caption(headline: "New to *Scopa*?",

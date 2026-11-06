@@ -38,9 +38,9 @@ enum Cosmetics {
         case .classica: 300
         case .antica: 400
         case .litografia: 550
-        // The decks drawn for albums V to X are never sold: finishing the album is the only
+        // The decks drawn for albums V to XII are never sold: finishing the album is the only
         // way to one, at the owner's word. Zero is how the shop says "not for sale".
-        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: .zero
+        case .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: .zero
         }
     }
 
@@ -54,8 +54,8 @@ enum Cosmetics {
         case .bergamasca: 150
         case .pergamena: 200
         case .notturna: 250
-        // The colourways made for albums VII to X come with their album, like its deck.
-        case .veneziana, .sorrentina, .buranella, .milanese: .zero
+        // The colourways made for albums VII to XII come with their album, like its deck.
+        case .veneziana, .sorrentina, .buranella, .milanese, .palermitana, .assisana: .zero
         }
     }
 
@@ -66,7 +66,7 @@ enum Cosmetics {
         switch style {
         case .moderna: .comune
         case .classica, .antica: .raro
-        case .litografia, .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi: .prezioso
+        case .litografia, .maiolica, .mosaico, .carnevale, .intarsio, .merletto, .tarocchi, .carretto, .vetrata: .prezioso
         }
     }
 
@@ -81,8 +81,8 @@ enum Cosmetics {
     /// paper rather than the ink are not.
     private static func grade(of skin: CardSkin) -> Grade {
         switch skin {
-        case .riviera, .napoletana, .piacentina, .bergamasca, .veneziana, .buranella: .comune
-        case .pergamena, .notturna, .sorrentina, .milanese: .raro
+        case .riviera, .napoletana, .piacentina, .bergamasca, .veneziana, .buranella, .palermitana: .comune
+        case .pergamena, .notturna, .sorrentina, .milanese, .assisana: .raro
         }
     }
 
@@ -139,9 +139,9 @@ enum Cosmetics {
         case .maiolica: 220
         case .ventaglio: 260
         case .velluto: 900
-        // Earned rather than bought: the Intarsio album hands it over, and the zero price is
-        // what lets the ledger record it as owned.
-        case .cubi: .zero
+        // Earned rather than bought: the Intarsio and Vetrata albums hand them over, and the
+        // zero price is what lets the ledger record them as owned.
+        case .cubi, .rosoni: .zero
         }
     }
 
@@ -154,7 +154,7 @@ enum Cosmetics {
         case .ventaglio: .prezioso
         case .velluto: .leggendario
         // Graded like the other things only an album gives.
-        case .cubi: .prezioso
+        case .cubi, .rosoni: .prezioso
         }
     }
 
@@ -245,8 +245,9 @@ enum Cosmetics {
     /// art seen most often.
     private static func price(of back: CardBackPattern) -> Denari? {
         if back == .free { return nil }
-        // Earned rather than bought: the Napoli album hands it over, the shop only shows it.
-        if back == .golfo { return .zero }
+        // Earned rather than bought: the Napoli and Carretto albums hand them over, the shop
+        // only shows them.
+        if back.isAlbumPrize { return .zero }
         return 150
     }
 
@@ -255,7 +256,7 @@ enum Cosmetics {
         // The album's back is graded like the other things only an album gives.
         return ShopItem(id: ShopItem.ID("back.\(back.rawValue)"), kind: .cardBack,
                         title: back.name, detail: "card back \(back.rawValue)", price: price,
-                        grade: back == .golfo ? .prezioso : .comune)
+                        grade: back.isAlbumPrize ? .prezioso : .comune)
     }
 
     // MARK: The colour of your mark

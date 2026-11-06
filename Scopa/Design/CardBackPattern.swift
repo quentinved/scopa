@@ -8,6 +8,8 @@ enum CardBackPattern: String, CaseIterable, Identifiable {
     case lattice, chevron, rosette, weave, stars
     /// The bay's waves. Never sold: finishing the Napoli album is the only way to it.
     case golfo
+    /// A Sicilian cart's painted wheel. Never sold: the Carretto album hands it over.
+    case ruota
 
     var id: String { rawValue }
 
@@ -25,6 +27,7 @@ enum CardBackPattern: String, CaseIterable, Identifiable {
         case .weave: String(localized: "Weave")
         case .stars: String(localized: "Stars")
         case .golfo: String(localized: "Golfo")
+        case .ruota: String(localized: "Ruota")
         }
     }
 
@@ -36,8 +39,12 @@ enum CardBackPattern: String, CaseIterable, Identifiable {
         case .weave: "Woven squares, picnic style"
         case .stars: "A sky full of stars, face down"
         case .golfo: "Waves rolling in across the bay"
+        case .ruota: "A cart wheel, painted spoke by spoke"
         }
     }
+
+    /// Handed over by an album, never sold.
+    var isAlbumPrize: Bool { self == .golfo || self == .ruota }
 }
 
 /// Every back pattern as one shape, so a card draws exactly one path whichever is chosen.
@@ -55,6 +62,7 @@ struct BackPattern: Shape {
         case .weave: weave(in: rect)
         case .stars: stars(in: rect)
         case .golfo: golfo(in: rect)
+        case .ruota: ruota(in: rect)
         }
     }
 

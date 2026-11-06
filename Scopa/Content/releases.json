@@ -6,6 +6,18 @@
       "version": "1.6",
       "notes": [
         {
+          "art": "lobby",
+          "only": "ios",
+          "title": "Solo or Multiplayer",
+          "body": "The lobby has two doors now. Solo holds the campaign and quick games against the bots. Multiplayer holds the online league and every way to play with friends. Under them, Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect."
+        },
+        {
+          "art": "newVolumes",
+          "only": "ios",
+          "title": "Two more albums",
+          "body": "Volume XI, Carretto, is painted like a Sicilian cart, with the paladins for its court. Volume XII, Vetrata, is a church window in leaded glass. Fill them for the Ruota card back and the Rosoni cloth, and each deck to play with."
+        },
+        {
           "art": "journey",
           "title": "Sixty more tables",
           "body": "The campaign runs on past Lombardia through ten more regions, up to Monte Bianco and then home to Genova for its own game, Cirulla. Every region ends at a boss: Nonna Pina, Fra Leone, Nessuno, even the Bora. Some tables are hard, some are easy, and a few are just silly."
@@ -66,11 +78,6 @@
           "art": "medals",
           "title": "Gran Maestro, every month",
           "body": "A new season sets your Gran Maestro points back to zero, but the league stays yours. The lobby no longer shows you with no league when a month begins, and the season's last days no longer ask you to climb."
-        },
-        {
-          "art": "lobby",
-          "title": "Online, up top",
-          "body": "The Ranked door is called Online now, and it comes first in the lobby: real players at your level, for the league or a casual game. Today's deal and the weekly bonus share one panel under the doors, each saying what it pays, and the card a deal wins waits there until you open it. The album has a door of its own."
         }
       ]
     },

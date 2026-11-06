@@ -19,6 +19,7 @@ import ScopaCore
         #expect(!Volume.mosaico.isOpen(given: albums))
         #expect(!Volume.intarsio.isOpen(given: albums))
         #expect(!Volume.tarocchi.isOpen(given: albums))
+        #expect(!Volume.vetrata.isOpen(given: albums))
     }
 
     /// The last card of one volume is what opens the next, and packs follow it there.
@@ -35,7 +36,7 @@ import ScopaCore
     /// last one and is spares, which is what a finished album always did.
     @Test func withEveryVolumeFullPacksGoToTheLast() {
         let album = full()
-        #expect(Volume.open(given: { _ in album }) == .tarocchi)
+        #expect(Volume.open(given: { _ in album }) == .vetrata)
     }
 
     /// Maiolica arrived after some players had filled all four, their packs going to
@@ -92,6 +93,20 @@ import ScopaCore
         #expect(Volume(rawValue: "tarocchi") == .tarocchi)
     }
 
+    /// Carretto and Vetrata after them: whoever filled all ten has their next pack start the
+    /// eleventh, and the twelfth waits for it.
+    @Test func theEleventhAndTwelfthOpenInTurn() {
+        let album = full()
+        let ten: (Volume) -> Album = { $0 >= .carretto ? Album() : album }
+        #expect(Volume.open(given: ten) == .carretto)
+        #expect(!Volume.vetrata.isOpen(given: ten))
+        let eleven: (Volume) -> Album = { $0 == .vetrata ? Album() : album }
+        #expect(Volume.open(given: eleven) == .vetrata)
+        #expect(Volume(rawValue: "carretto") == .carretto)
+        #expect(Volume(rawValue: "vetrata") == .vetrata)
+        #expect(Volume.carretto.number == 11 && Volume.vetrata.number == 12)
+    }
+
     /// The raw value names a volume's cards on the phone ("album.maiolica.cards"), in the
     /// synced profile ("maiolica/7d") and in the ledger's departures, so it never changes.
     @Test func theFifthIsStoredUnderItsOwnName() {
@@ -112,7 +127,7 @@ import ScopaCore
     }
 
     @Test func volumesAreCountedFromOneInOrder() {
-        #expect(Volume.allCases.map(\.number) == Array(1...10))
+        #expect(Volume.allCases.map(\.number) == Array(1...12))
         #expect(Volume.riviera.previous == nil)
         #expect(Volume.pergamena.previous == .napoli)
         #expect(Volume.maiolica.previous == .notturna)
@@ -124,6 +139,8 @@ import ScopaCore
         #expect(Volume.intarsio.previous == .carnevale)
         #expect(Volume.merletto.previous == .intarsio)
         #expect(Volume.tarocchi.previous == .merletto)
+        #expect(Volume.carretto.previous == .tarocchi)
+        #expect(Volume.vetrata.previous == .carretto)
     }
 
     // MARK: Scarcity
@@ -138,6 +155,8 @@ import ScopaCore
         #expect(Volume.intarsio.scarcity > Volume.carnevale.scarcity)
         #expect(Volume.merletto.scarcity > Volume.intarsio.scarcity)
         #expect(Volume.tarocchi.scarcity > Volume.merletto.scarcity)
+        #expect(Volume.carretto.scarcity > Volume.tarocchi.scarcity)
+        #expect(Volume.vetrata.scarcity > Volume.carretto.scarcity)
         for tier in PackTier.on(.album) {
             #expect(Pack.chance(of: .court, in: tier, volume: .tarocchi)
                     < Pack.chance(of: .court, in: tier, volume: .merletto))
@@ -180,8 +199,10 @@ import ScopaCore
         }
         let mosaico = average(.mosaico), carnevale = average(.carnevale), intarsio = average(.intarsio)
         let merletto = average(.merletto), tarocchi = average(.tarocchi)
+        let carretto = average(.carretto), vetrata = average(.vetrata)
         #expect(mosaico < carnevale && carnevale < intarsio)
         #expect(intarsio < merletto && merletto < tarocchi)
+        #expect(tarocchi < carretto && carretto < vetrata)
         #expect((1.2...1.45).contains(carnevale / mosaico))
         #expect((1.45...1.75).contains(intarsio / mosaico))
         #expect((1.75...2.1).contains(merletto / mosaico))

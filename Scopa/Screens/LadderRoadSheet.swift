@@ -2,8 +2,8 @@ import SwiftUI
 import ScopaCore
 import ScopaRewards
 
-/// The whole ladder as a road: the six leagues in order and Gran Maestro past them, where
-/// you stand on it, and what each league gives. Ranked's prizes are won nowhere else, so this
+/// The whole ladder as a road: the six leagues in order, Gran Maestro past them and its
+/// Campioni at the end, where you stand on it, and what each league gives. Ranked's prizes are won nowhere else, so this
 /// is also where ranked explains how it is climbed, and what Gran Maestro's points are for.
 struct LadderRoadSheet: View {
     @Bindable var store: TableStore
@@ -30,7 +30,7 @@ struct LadderRoadSheet: View {
     }
 
     private func sheet(_ reader: ScrollViewProxy) -> some View {
-        SheetScaffold(title: "The road", subtitle: "Six leagues, Gran Maestro past them, and what each one gives. Only ranked climbs it.",
+        SheetScaffold(title: "The road", subtitle: "Six leagues, then Gran Maestro and its Campioni, and what each one gives. Only ranked climbs it.",
                       close: { dismiss() }) {
             VStack(alignment: .leading, spacing: 26) {
                 if here == nil { startNote }
@@ -66,17 +66,37 @@ struct LadderRoadSheet: View {
                 }
                 .id(league)
             }
+            CampioneStop(state: isCampione ? .here : .ahead, line: campioneLine,
+                         pin: isCampione ? AnyView(pin) : nil)
         }
+    }
+
+    /// Whether the ladder has named the reader one of the season's Campioni.
+    private var isCampione: Bool { store.rank?.isCampione == true }
+
+    /// What the Campioni's stop still asks of the reader: the points, then the place.
+    private var campioneLine: String {
+        let top = Ranking.campioni, needed = Ranking.campionePoints
+        guard here == .granMaestro, let rank = store.rank,
+              let points = rank.grand?.points ?? Ranking.standing(for: rank.rating).points else {
+            return String(localized: "The top \(top) of Gran Maestro, from \(needed) pts", locale: locale)
+        }
+        if rank.isCampione { return rank.grandLine(locale: locale) ?? "" }
+        if points < needed {
+            return String(localized: "\(needed - points) pts to go, and a place in the top \(top)", locale: locale)
+        }
+        return String(localized: "\(needed) pts held · a place in the top \(top) to go", locale: locale)
     }
 
     private func state(of league: League) -> RoadPlace {
         guard let here else { return .ahead }
-        if league < here { return .passed }
+        // A Campione has gone past Gran Maestro, to the road's last stop.
+        if league < here || (league == here && isCampione) { return .passed }
         return league == here ? .here : .ahead
     }
 
     /// How far along its own three divisions the road runs past this league. Gran Maestro
-    /// has none, so its stretch is the way to the next Reliquia on its road.
+    /// has none, so its stretch is the way to the Campioni's points.
     private func fill(of league: League) -> Double {
         switch state(of: league) {
         case .passed: return 1
@@ -85,8 +105,8 @@ struct LadderRoadSheet: View {
             guard let rating else { return 0 }
             let into = rating - Ranking.floor(of: league)
             if !league.hasDivisions {
-                let stretch = GrandGifts.stride * GrandGifts.packEvery
-                return Double(into % stretch) / Double(stretch)
+                let points = store.rank?.grand?.points ?? into
+                return min(Double(points) / Double(Ranking.campionePoints), 1)
             }
             return min(max(Double(into) / Double(Ranking.pointsPerDivision * Ranking.divisionsPerLeague), 0), 1)
         }

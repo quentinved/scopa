@@ -29,7 +29,8 @@ struct RoadStop<Prizes: View>: View {
                 prizes
             }
             .padding(.top, 6)
-            .padding(.bottom, league.next == nil ? 6 : 30)
+            // Gran Maestro too: the Campioni's stop comes after it.
+            .padding(.bottom, 30)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .fixedSize(horizontal: false, vertical: true)

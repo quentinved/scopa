@@ -24,16 +24,16 @@ import Testing
         #expect(AlbumRoad.prize(at: AlbumRoad.length) == .denari(price ?? 0))
     }
 
-    /// The fourth volume's last card used to be the end of the road. With six more volumes
-    /// behind it, it and every later volume's last card are each a Bottega to start the
-    /// next like any other's, and the end moves on to the tenth.
+    /// The fourth volume's last card used to be the end of the road, then the tenth's. With
+    /// more volumes behind them, every volume's last card is a Bottega to start the next like
+    /// any other's, and the end moves on to the twelfth.
     @Test func theRoadRunsOnThroughTheLaterVolumes() {
-        #expect(AlbumRoad.length == 400)
-        for stop in [160, 200, 240, 280, 320, 360] {
+        #expect(AlbumRoad.length == 480)
+        for stop in [160, 200, 240, 280, 320, 360, 400, 440] {
             #expect(AlbumRoad.prize(at: stop) == .pack(.bottega))
         }
-        #expect(AlbumRoad.prize(at: 400) == .denari(PackTier.bottega.price ?? 0))
-        #expect(AlbumRoad.next(after: 360) == 370)
+        #expect(AlbumRoad.prize(at: 480) == .denari(PackTier.bottega.price ?? 0))
+        #expect(AlbumRoad.next(after: 440) == 450)
     }
 
     /// Somebody paid the old end of the road is not paid for it again, or for anything

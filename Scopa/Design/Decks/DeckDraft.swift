@@ -9,6 +9,7 @@ enum DeckDraft: String, CaseIterable {
     case maiolica, mosaico, carnevale, intarsio
     case tarocchi
     case merletto
+    case carretto, vetrata
 
     @ViewBuilder func face(_ card: Card, width: CGFloat) -> some View {
         switch self {
@@ -18,6 +19,8 @@ enum DeckDraft: String, CaseIterable {
         case .intarsio: IntarsioFace(card: card, width: width)
         case .tarocchi: TarocchiFace(card: card, width: width)
         case .merletto: MerlettoFace(card: card, width: width)
+        case .carretto: CarrettoFace(card: card, width: width)
+        case .vetrata: VetrataFace(card: card, width: width)
         }
     }
 }

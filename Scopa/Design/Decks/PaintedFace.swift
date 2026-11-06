@@ -29,6 +29,12 @@ struct PaintedFace: View {
         case .tarocchi:
             // Clips itself to the card's corner, inside its own canvas.
             TarocchiFace(card: card, width: width)
+        case .carretto:
+            // Clips itself to the card's corner.
+            CarrettoFace(card: card, width: width)
+        case .vetrata:
+            // Clips itself to the card's corner.
+            VetrataFace(card: card, width: width)
         case .moderna, .classica, .antica, .litografia:
             EmptyView()
         }
@@ -49,6 +55,8 @@ struct PaintedSuit: View {
         case .intarsio: IntarsioSuit(suit: suit, size: size)
         case .merletto: MerlettoSuit(suit: suit, size: size)
         case .tarocchi: TarocchiSuit(suit: suit, size: size)
+        case .carretto: CarrettoSuit(suit: suit, size: size)
+        case .vetrata: VetrataSuit(suit: suit, size: size)
         case .moderna, .classica, .antica, .litografia: EmptyView()
         }
     }

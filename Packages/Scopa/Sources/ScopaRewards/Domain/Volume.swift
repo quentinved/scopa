@@ -23,8 +23,12 @@ public enum Volume: String, CaseIterable, Codable, Sendable, Hashable, Comparabl
     case intarsio
     /// Burano lace, worked in needlepoint.
     case merletto
-    /// A gilded Visconti tarot, the last and the hardest to fill.
+    /// A gilded Visconti tarot.
     case tarocchi
+    /// A Sicilian cart, painted bright, with the paladins for its court.
+    case carretto
+    /// A church window in leaded glass, the last and the hardest to fill.
+    case vetrata
 
     public var id: String { rawValue }
 
@@ -51,8 +55,8 @@ public enum Volume: String, CaseIterable, Codable, Sendable, Hashable, Comparabl
     ///
     /// Set by simulation rather than by feel: an earned pack at a time, trading whenever a
     /// trade is on, the median player needs 120 packs for Mosaico, and Carnevale takes about
-    /// 1.3 times that, Intarsio 1.6, Merletto 1.9 and Tarocchi 2.2.
-    /// `Volumes.laterVolumesTakeLonger` pins the order.
+    /// 1.3 times that, Intarsio 1.6, Merletto 1.9 and Tarocchi 2.2. Carretto and Vetrata
+    /// carry on the same steps. `Volumes.laterVolumesTakeLonger` pins the order.
     public var scarcity: Double {
         switch self {
         case .riviera, .napoli, .pergamena, .notturna, .maiolica, .mosaico: 1
@@ -60,6 +64,8 @@ public enum Volume: String, CaseIterable, Codable, Sendable, Hashable, Comparabl
         case .intarsio: 1.75
         case .merletto: 2.1
         case .tarocchi: 2.45
+        case .carretto: 2.8
+        case .vetrata: 3.15
         }
     }
 

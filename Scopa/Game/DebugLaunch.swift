@@ -195,10 +195,29 @@ enum DebugLaunch {
         #endif
     }
 
-    /// `-friends` opens the sheet with every way to play people you know.
+    /// `-friends` opens the Multiplayer sheet: the league, and every way to play people you know.
     static var showsFriends: Bool {
         #if DEBUG
         ProcessInfo.processInfo.arguments.contains("-friends")
+        #else
+        false
+        #endif
+    }
+
+    /// `-soloSheet` opens the Solo sheet: the campaign and the quick game. (`-solo` is the
+    /// shape of a ranked game played alone.)
+    static var showsSolo: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-soloSheet")
+        #else
+        false
+        #endif
+    }
+
+    /// `-today` opens the Today sheet: the deal, its puzzle, the week and the day's board.
+    static var showsToday: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-today")
         #else
         false
         #endif

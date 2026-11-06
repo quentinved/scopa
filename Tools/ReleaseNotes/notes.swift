@@ -20,8 +20,9 @@ let releaseNotes: [String: [String: String]] = [
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
-        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
-        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
+        • Two doors in the lobby, Solo and Multiplayer, with today's deal and the album side by side under them.
+        • Two more albums: Carretto, painted like a Sicilian cart, and Vetrata, in stained glass.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder and at the end of the road.
         """,
 
         "en-GB": """
@@ -34,8 +35,9 @@ let releaseNotes: [String: [String: String]] = [
         • Postcards for the games worth telling, and a widget for your home screen.
         • Cirulla, Genoa's own game, at your own tables too.
         • The cloth's light follows the hour, and Caldarroste joins the songs for November.
-        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder.
-        • Online comes first in the lobby, today's deal and the weekly bonus share one panel where the day's card waits for you, and the album has a door of its own.
+        • Two doors in the lobby, Solo and Multiplayer, with today's deal and the album side by side under them.
+        • Two more albums: Carretto, painted like a Sicilian cart, and Vetrata, in stained glass.
+        • The Campioni, the season's top ten Gran Maestri, now have a place of their own on the ladder and at the end of the road.
         """,
 
         "fr-FR": """
@@ -48,8 +50,9 @@ let releaseNotes: [String: [String: String]] = [
         • Des cartes postales pour les parties qui méritent d'être racontées, et un widget pour votre écran d'accueil.
         • La Cirulla, le jeu de Gênes, aussi à vos propres tables.
         • La lumière du tapis suit l'heure, et Caldarroste rejoint les chansons pour novembre.
-        • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement.
-        • En ligne passe en tête du salon, la donne du jour et le bonus de la semaine partagent un panneau où la carte du jour vous attend, et l'album a sa propre porte.
+        • Deux portes dans le salon, Solo et Multijoueur, avec la donne du jour et l'album côte à côte en dessous.
+        • Deux albums de plus : Carretto, peint comme une charrette sicilienne, et Vetrata, en vitrail.
+        • Les Campioni, les dix meilleurs Gran Maestri de la saison, ont maintenant leur place à eux dans le classement et au bout de la route.
         """,
 
         "it": """
@@ -62,8 +65,9 @@ let releaseNotes: [String: [String: String]] = [
         • Cartoline per le partite da raccontare, e un widget per la tua schermata Home.
         • La Cirulla, il gioco di Genova, anche ai tuoi tavoli.
         • La luce del tappeto segue l'ora, e Caldarroste si aggiunge alle canzoni per novembre.
-        • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica.
-        • Online viene per primo nella sala, la smazzata del giorno e il bonus della settimana stanno in un solo riquadro dove ti aspetta la carta del giorno, e l'album ha una porta tutta sua.
+        • Due porte nella sala, Da solo e Multigiocatore, con la smazzata del giorno e l'album uno accanto all'altro sotto.
+        • Altri due album: Carretto, dipinto come un carretto siciliano, e Vetrata, in vetro colorato.
+        • I Campioni, i dieci migliori Gran Maestri della stagione, ora hanno un posto tutto loro in classifica e in fondo alla strada.
         """,
     ],
 

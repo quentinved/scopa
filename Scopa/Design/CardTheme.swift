@@ -70,6 +70,10 @@ enum CardSkin: String, CaseIterable, Codable, Sendable, Identifiable {
     case buranella
     /// Milan under the Visconti: vellum, gold leaf and ultramarine.
     case milanese
+    /// Palermo's carts: lemon-yellow stock, a cart-red back, sky blue and green.
+    case palermitana
+    /// Assisi's windows: pale stone stock, a deep glass-blue back, ruby and gold.
+    case assisana
 
     static let `default` = CardSkin.riviera
 
@@ -91,6 +95,8 @@ enum CardSkin: String, CaseIterable, Codable, Sendable, Identifiable {
         case .sorrentina: "Sorrento"
         case .buranella: "Burano"
         case .milanese: "Milano"
+        case .palermitana: "Palermo"
+        case .assisana: "Assisi"
         }
     }
 
@@ -107,6 +113,8 @@ enum CardSkin: String, CaseIterable, Codable, Sendable, Identifiable {
         case .sorrentina: "Lemonwood and olive on walnut"
         case .buranella: "Painted-house colours on a dark net"
         case .milanese: "Gold and ultramarine on vellum"
+        case .palermitana: "Lemon yellow and sky blue on cart red"
+        case .assisana: "Ruby and gold on window blue"
         }
     }
 
@@ -122,6 +130,8 @@ enum CardSkin: String, CaseIterable, Codable, Sendable, Identifiable {
         case .sorrentina: Self.sorrentinaFace
         case .buranella: Self.buranellaFace
         case .milanese: Self.milaneseFace
+        case .palermitana: Self.palermitanaFace
+        case .assisana: Self.assisanaFace
         }
     }
 
@@ -308,6 +318,40 @@ enum CardSkin: String, CaseIterable, Codable, Sendable, Identifiable {
             backPattern: Color(red: 0.918, green: 0.773, blue: 0.408).opacity(0.30),
             backTrim: Color(red: 0.929, green: 0.773, blue: 0.392),
             backEdge: Color(red: 0.961, green: 0.925, blue: 0.835)
+        )
+
+    private static let palermitanaFace =
+        CardFace(
+            stock: Color(red: 0.984, green: 0.941, blue: 0.784),
+            ink: Color(red: 0.122, green: 0.094, blue: 0.071),
+            rule: Color(red: 0.776, green: 0.180, blue: 0.133).opacity(0.50),
+            edge: Color(red: 0.122, green: 0.094, blue: 0.071).opacity(0.18),
+            accent: Color(red: 0.776, green: 0.180, blue: 0.133),
+            coins: Color(red: 0.902, green: 0.690, blue: 0.098),
+            cups: Color(red: 0.776, green: 0.180, blue: 0.133),
+            swords: Color(red: 0.165, green: 0.416, blue: 0.698),
+            clubs: Color(red: 0.188, green: 0.490, blue: 0.267),
+            backGround: Color(red: 0.698, green: 0.141, blue: 0.110),
+            backPattern: Color(red: 0.996, green: 0.851, blue: 0.298).opacity(0.38),
+            backTrim: Color(red: 0.996, green: 0.851, blue: 0.298),
+            backEdge: Color(red: 0.984, green: 0.941, blue: 0.784)
+        )
+
+    private static let assisanaFace =
+        CardFace(
+            stock: Color(red: 0.965, green: 0.933, blue: 0.906),
+            ink: Color(red: 0.110, green: 0.102, blue: 0.122),
+            rule: Color(red: 0.737, green: 0.580, blue: 0.267).opacity(0.48),
+            edge: Color(red: 0.110, green: 0.102, blue: 0.122).opacity(0.18),
+            accent: Color(red: 0.616, green: 0.110, blue: 0.188),
+            coins: Color(red: 0.827, green: 0.627, blue: 0.180),
+            cups: Color(red: 0.616, green: 0.110, blue: 0.188),
+            swords: Color(red: 0.122, green: 0.267, blue: 0.584),
+            clubs: Color(red: 0.165, green: 0.459, blue: 0.333),
+            backGround: Color(red: 0.086, green: 0.165, blue: 0.392),
+            backPattern: Color(red: 0.851, green: 0.722, blue: 0.835).opacity(0.30),
+            backTrim: Color(red: 0.882, green: 0.737, blue: 0.408),
+            backEdge: Color(red: 0.965, green: 0.933, blue: 0.906)
         )
 }
 

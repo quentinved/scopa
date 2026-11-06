@@ -2,8 +2,8 @@ import SwiftUI
 import ScopaCore
 import ScopaRewards
 
-/// Today's deal and the week's bonus on the lobby: one panel, a line each, every line saying
-/// in words what it is and what it pays.
+/// Today's deal and the week's bonus in the Today sheet: one panel, a line each, every line
+/// saying in words what it is and what it pays.
 ///
 /// They were two half-row tiles. The week's showed a task and a count and nothing to say it
 /// was a bonus at all, so players left it alone. Named and paid, the two read as standing
@@ -228,7 +228,7 @@ private struct WeekLine: View {
 
     private var goals: [WeeklyChallenge.Goal] { book.goals }
     /// The task the line names: the first still open, or the last once all are done.
-    private var slot: Int { goals.indices.first { !book.isFinished($0) } ?? goals.count - 1 }
+    private var slot: Int { book.taskInHand }
 
     var body: some View {
         Button(action: open) {
@@ -262,7 +262,7 @@ private struct WeekLine: View {
                 .foregroundStyle(Palette.onTableSoft)
         } else {
             VStack(alignment: .trailing, spacing: 6 * lift) {
-                DenariLabel(amount: payout, size: 14 * lift, weight: .bold, tint: Palette.goldLight, signed: true)
+                DenariLabel(amount: book.nextPay, size: 14 * lift, weight: .bold, tint: Palette.goldLight, signed: true)
                 TaskBars(book: book, fresh: fresh)
                     .frame(width: 64 * lift)
                 daysLeft?
@@ -272,12 +272,6 @@ private struct WeekLine: View {
                     .fixedSize()
             }
         }
-    }
-
-    /// The task's own pay, and the week's bonus with it when it is the last one open.
-    private var payout: Denari {
-        let own = goals[slot].denari
-        return book.tasksDone == goals.count - 1 ? own + WeeklyChallenge.allDoneBonus : own
     }
 
     /// The question is how many evenings are left, so whole days; the last one says so.

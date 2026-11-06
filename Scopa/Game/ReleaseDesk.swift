@@ -58,10 +58,10 @@ final class ReleaseDesk {
         self.defaults = defaults
         let seen = defaults.string(forKey: Key.seen)
         if seen == nil, !defaults.bool(forKey: Key.rules) {
-            defaults.set(Releases.version, forKey: Key.seen)
+            defaults.set(Releases.seenMark, forKey: Key.seen)
             isUpdate = false
         } else {
-            isUpdate = seen != Releases.version
+            isUpdate = seen != Releases.seenMark
         }
         if isUpdate { defaults.set(Releases.version, forKey: Key.giftFor) }
     }
@@ -109,7 +109,7 @@ final class ReleaseDesk {
     }
 
     private func markSeen() {
-        defaults.set(Releases.version, forKey: Key.seen)
+        defaults.set(Releases.seenMark, forKey: Key.seen)
         isUpdate = false
     }
 

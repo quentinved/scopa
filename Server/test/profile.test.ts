@@ -49,15 +49,16 @@ test("a cursor that is not a row number starts from the beginning", () => {
 // still fit.
 const CARDS = ["d", "c", "s", "b"].flatMap((suit) => Array.from({ length: 10 }, (_, rank) => `${rank + 1}${suit}`));
 const VOLUMES = ["", "napoli/", "pergamena/", "notturna/", "maiolica/", "mosaico/", "carnevale/", "intarsio/", "merletto/",
-  "tarocchi/", "oro/", "perla/"];
+  "tarocchi/", "carretto/", "vetrata/", "oro/", "perla/"];
 
 test("every volume full of spares, Oro and Perla too, fits a profile many times over", () => {
   const album = Object.fromEntries(VOLUMES.flatMap((volume) => CARDS.map((card) => [`${volume}${card}`, 99])));
   const paidSuits = VOLUMES.flatMap((volume) => ["coins", "cups", "swords", "clubs", "deck"].map((suit) => `${volume}${suit}`));
   const profile = { album, paidSuits, paidDeck: true };
   assert.equal(invalidProfile(profile), null);
-  // Seven times over: Perla's forty codes took the full album past an eighth of the limit.
-  assert.ok(JSON.stringify(profile).length * 7 < MAX_PROFILE_BYTES);
+  // Six times over: Perla's forty codes took the full album past an eighth of the limit, and
+  // Carretto's and Vetrata's past a seventh.
+  assert.ok(JSON.stringify(profile).length * 6 < MAX_PROFILE_BYTES);
 });
 
 test("the later volumes' ledger keys name themselves like the others'", () => {
