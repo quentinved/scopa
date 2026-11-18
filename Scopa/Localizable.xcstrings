@@ -25,31 +25,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld in Folge · nächster Sieg: ein Päckchen"
+            "value" : "%lld in Folge · ein Päckchen winkt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld seguidas · un sobre en la próxima"
+            "value" : "%lld seguidas · sobre a la vista"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld de suite · un paquet à la prochaine"
+            "value" : "%lld de suite · un paquet en vue"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld di fila · un pacchetto alla prossima"
+            "value" : "%lld di fila · pacchetto in vista"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld seguidas · um pacote na próxima"
+            "value" : "%lld seguidas · pacote à vista"
           }
         }
       }
