@@ -280,6 +280,10 @@ struct RunFlames: View {
     var lit = true
     /// The newest flame catches a beat after the rest, so a win can be seen adding to it.
     var catches = false
+    /// Gold on the cloth; a summary on paper wants a darker flame to be seen.
+    var tint: Color = Palette.goldLight
+    /// One factor over the flames' sizes, for a door lifted on an iPad.
+    var scale: CGFloat = 1
 
     @State private var caught = false
     private static let most = 5
@@ -289,15 +293,15 @@ struct RunFlames: View {
             ForEach(0..<min(max(count, 0), Self.most), id: \.self) { index in
                 let newest = index == min(count, Self.most) - 1
                 Image(systemName: lit ? "flame.fill" : "flame")
-                    .font(.system(size: 11 + CGFloat(index) * 0.8, weight: .semibold))
-                    .foregroundStyle(lit ? Palette.goldLight : Palette.onTableSoft)
+                    .font(.system(size: (11 + CGFloat(index) * 0.8) * scale, weight: .semibold))
+                    .foregroundStyle(lit ? tint : Palette.onTableSoft)
                     .scaleEffect(catches && newest && !caught ? 0.2 : 1, anchor: .bottom)
                     .opacity(catches && newest && !caught ? 0 : 1)
             }
             if count > Self.most {
                 Text(verbatim: "+\(count - Self.most)")
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(lit ? Palette.goldLight : Palette.onTableSoft)
+                    .font(.system(size: 10 * scale, weight: .heavy))
+                    .foregroundStyle(lit ? tint : Palette.onTableSoft)
             }
         }
         .task {

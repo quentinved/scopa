@@ -375,6 +375,8 @@ final class TableStore {
 
     /// The solo campaign's stars, and the way back to its map after a game.
     let campaignBook = CampaignBook()
+    /// Wins in a row against the bots, on the Solo door and the summary. See `BotRun`.
+    let botRunBook = BotRunBook()
     /// The campaign's lives: a game lost on the road costs one. See `TableStore+Lives`.
     let campaignLives = CampaignLives()
     /// The campaign's boosters in hand, and what they are doing at this table. See
@@ -571,6 +573,7 @@ final class TableStore {
         wasToldTieRules = UserDefaults.standard.bool(forKey: Self.tieRulesKey) || AdsStore.wasSwept
         challenges.readStoredAgain()
         albumBook.readStoredAgain()
+        botRunBook.readStoredAgain()
     }
 
     /// One stored preference, by its raw value.
@@ -3138,6 +3141,29 @@ final class TableStore {
         }
     }
 
+    /// The lobby's ×: the saved game thrown away unfinished. One against the bots ends the
+    /// run with it, as a loss would, or the × would be a way out of every game going badly.
+    func walkAwayFromSavedGame() {
+        if let saved = savedGame, saved.countsForBotRun {
+            botRunBook.walkedOut(of: saved.tally?.gameID, level: botLevel)
+        }
+        forgetSavedGame()
+    }
+
+    /// The run the lobby's × would end, for the question it asks first. Nil when there is no
+    /// run on the line, or the saved game is not one that counts.
+    var runOnSavedGame: Int? {
+        guard let saved = savedGame, saved.countsForBotRun, botRunBook.run.wins >= BotRun.named else { return nil }
+        return botRunBook.run.wins
+    }
+
+    /// Whether the game just finished counts for the run against the bots: you alone with the
+    /// machine, played to the end, nothing staked, not ranked, not on the campaign's road.
+    var finishedGameCountsForBotRun: Bool {
+        guard let tally = finishedTally else { return false }
+        return BotRun.counts(tally.mode) && stake == nil && !isRanked && campaignStage == nil && practice == nil
+    }
+
     /// Throws the saved game away. From the lobby card, or when the game it was is over.
     func forgetSavedGame() {
         saveTask?.cancel()
@@ -3174,6 +3200,12 @@ final class TableStore {
                       ranked: SavedGame.Ranked? = nil) {
         // Nothing to come back to once it is over.
         guard !snapshot.state.isFinished, snapshot.state.round != nil else { return forgetSavedGame() }
+        // Another game written over one against the bots that was never finished: dealing a
+        // fresh table is how a game going badly would be walked away from, so it ends the run.
+        if let waiting = savedGame, waiting.countsForBotRun, let old = waiting.tally?.gameID,
+           old != tally?.gameID {
+            botRunBook.walkedOut(of: old, level: botLevel)
+        }
         let saved = SavedGame(snapshot: snapshot, bots: bots, deviceSeat: deviceSeat,
                               stake: stake, wagerID: wagerID, tally: tally, savedAt: .now,
                               scatouch: scatouch ? true : nil, ranked: ranked)

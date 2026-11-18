@@ -122,12 +122,26 @@ struct RecordLineRehearsal: View {
                 RoundSummary(score: nil, view: view, home: 0, showsAction: true,
                              caption: String(localized: "Game over", locale: locale),
                              title: String(localized: "You win!", locale: locale), isFinal: true,
-                             earnings: [PayoutLine(Award(.wonGame), locale: locale),
-                                        PayoutLine(Award(.scopa, count: 2), locale: locale)],
-                             rivalry: line, again: {}) {}
+                             earnings: earnings, rivalry: line, botRun: botRun, again: {}) {}
             }
         }
         .onAppear { RecordBook.shared.load() }
+    }
+
+    /// With `-botRun 3` as well, the game is the third win of a run against the bots: its
+    /// line on the summary and what the run added to the pay.
+    private var botRun: BotRunLine? {
+        guard let run = DebugLaunch.plantedBotRun, run.wins > 0 else { return nil }
+        return BotRunLine(wins: run.wins, next: BotRun.bonus(forWin: run.wins + 1, level: .normal))
+    }
+
+    private var earnings: [PayoutLine] {
+        var lines = [PayoutLine(Award(.wonGame), locale: locale), PayoutLine(Award(.scopa, count: 2), locale: locale)]
+        if let run = botRun, run.wins > 1 {
+            lines.append(PayoutLine(id: "botRun", title: String(localized: "\(run.wins) wins in a row", locale: locale),
+                                    value: BotRun.bonus(forWin: run.wins, level: .normal)))
+        }
+        return lines
     }
 
     private var line: String? {

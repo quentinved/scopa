@@ -39,6 +39,13 @@ struct SavedGame: Codable, Equatable {
     var state: GameState { snapshot.state }
     var configuration: GameConfiguration { state.configuration }
 
+    /// A game the run against the bots is riding on: you alone with them, nothing staked, not
+    /// ranked. A Scatouch game keeps no tally, so it is never one.
+    var countsForBotRun: Bool {
+        guard let tally, stake == nil, ranked == nil else { return false }
+        return BotRun.counts(tally.mode)
+    }
+
     /// Who the resumed game is against, by name, for the lobby card. In teams a partner shares
     /// your side of the score and is left out.
     var opponentNames: [String] {

@@ -38,6 +38,9 @@ struct RoundSummary: View {
     var footnote: String? = nil
     /// Under that, how it stands with the person across the table: "You lead Marco 5–3".
     var rivalry: String? = nil
+    /// The run against the bots after a solo game: how long it is and what the next win
+    /// adds, or the run a loss just ended.
+    var botRun: BotRunLine? = nil
     /// What the ladder did about a ranked game. Takes the footnote's place once the ladder
     /// has answered with a change to show.
     var verdict: RankedVerdict.Move? = nil
@@ -318,6 +321,7 @@ struct RoundSummary: View {
             note(footnote)
         }
         if let rivalry { standing(rivalry) }
+        if let botRun { BotRunNote(line: botRun).transition(.opacity) }
     }
 
     /// Quieter than the league: a fact about the two of you, not news from the ladder.

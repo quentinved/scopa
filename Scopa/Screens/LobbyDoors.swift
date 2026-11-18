@@ -1,5 +1,6 @@
 import SwiftUI
 import ScopaCore
+import ScopaRewards
 
 /// The glass a lobby door stands on. One place, so the four of them line up however
 /// differently they are filled in.
@@ -196,10 +197,13 @@ private struct ComebackRow<Mark: View>: View {
     }
 }
 
-/// The table a quick game deals, as one chip: a tap turns it to the next size round. A chip
-/// only changes the size and the deal is the words beside it, so a thumb reaching for a
-/// four-hander never starts a two-hander by mistake. The pick is kept, so the table played
-/// most is the one waiting.
+/// The table a quick game deals, as a plate beside its button: a tap turns it to the next
+/// size round. It only changes the size and the deal is the button beside it, so a thumb
+/// reaching for a four-hander never starts a two-hander by mistake. The pick is kept, so
+/// the table played most is the one waiting.
+///
+/// The same plate as the button and the same height, so the two read as a pair of controls
+/// rather than a button with a label hung off its end.
 struct QuickTableChip: View {
     @Environment(\.lift) private var lift
     @Binding var table: QuickTable
@@ -210,25 +214,29 @@ struct QuickTableChip: View {
             table = all[((all.firstIndex(of: table) ?? 0) + 1) % all.count]
             Audio.shared.play(.tap)
         } label: {
-            HStack(spacing: 5 * lift) {
+            VStack(spacing: 3 * lift) {
                 Image(systemName: "person.2.fill")
-                    .font(.system(size: 10 * lift, weight: .semibold))
-                Text(verbatim: table.pillLabel)
-                    .font(.system(size: 12.5 * lift, weight: .bold))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                Image(systemName: "chevron.up.chevron.down")
-                    .font(.system(size: 8.5 * lift, weight: .bold))
-                    .opacity(0.7)
+                    .font(.system(size: 11 * lift, weight: .semibold))
+                    .foregroundStyle(Palette.goldLight)
+                HStack(spacing: 3 * lift) {
+                    Text(verbatim: table.pillLabel)
+                        .font(.system(size: 15 * lift, weight: .bold))
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 8.5 * lift, weight: .bold))
+                        .opacity(0.7)
+                }
+                .foregroundStyle(Palette.onTable)
             }
-            .foregroundStyle(Palette.ink)
-            .padding(.horizontal, 10 * lift)
-            .frame(height: 24 * lift)
-            .background { Capsule().fill(Palette.goldSheen) }
-            .contentShape(.capsule)
+            .frame(width: 58 * lift)
+            .frame(maxHeight: .infinity)
+            .background { DoorButtonPlate() }
+            .contentShape(.rect(cornerRadius: GlassRadius.chip))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DoorPress())
         .accessibilityLabel(table.spokenLabel)
+        .accessibilityHint(Text("Changes how many sit at a quick game"))
         .animation(.snappy(duration: 0.25), value: table)
     }
 }
@@ -237,19 +245,22 @@ struct QuickTableChip: View {
 /// the way. Sea glaze rather than felt or metal, so it reads as a journey and not a grade.
 ///
 /// Laid out as the ranked door is, a seal where the medal stands and the road where the
-/// division bar runs. The lobby hangs the quick game under it, inside the same plate, so
-/// both ways to play alone are one tap from the lobby.
+/// division bar runs. The lobby names it Solo at its top and sets the quick game under it
+/// as a button of its own, inside the same plate, so both ways to play alone are one card.
 struct CampaignDoor<Foot: View>: View {
     @Environment(\.lift) private var lift
     let book: CampaignBook
+    /// Who else is at the table, named inside the card at its top. Nil for a bare door.
+    var section: DoorSection? = nil
     let open: () -> Void
-    /// A second way through, under a rule inside the plate. Its own buttons, not the door's.
+    /// The other ways through, as buttons of their own at the foot of the plate.
     @ViewBuilder var foot: Foot
 
     private var started: Bool { book.totalStars > 0 }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            if let section { section.padding(.horizontal, 16 * lift).padding(.top, 12 * lift) }
             Button(action: open) {
                 HStack(spacing: 14 * lift) {
                     CampaignSeal(size: 54 * lift)
@@ -265,7 +276,8 @@ struct CampaignDoor<Foot: View>: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 14 * lift)
-                .padding(.vertical, 14 * lift)
+                .padding(.top, section == nil ? 14 * lift : 8 * lift)
+                .padding(.bottom, 14 * lift)
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
@@ -313,8 +325,8 @@ struct CampaignDoor<Foot: View>: View {
 }
 
 extension CampaignDoor where Foot == EmptyView {
-    init(book: CampaignBook, open: @escaping () -> Void) {
-        self.init(book: book, open: open) { EmptyView() }
+    init(book: CampaignBook, section: DoorSection? = nil, open: @escaping () -> Void) {
+        self.init(book: book, section: section, open: open) { EmptyView() }
     }
 }
 
@@ -423,8 +435,10 @@ struct RankedHero<Foot: View>: View {
     @Environment(\.lift) private var lift
     @Environment(\.locale) private var locale
     let rank: Ladder.RankAnswer?
+    /// Who else is at the table, named inside the card at its top. Nil for a bare door.
+    var section: DoorSection? = nil
     let open: () -> Void
-    /// A second way through, under a rule inside the plate. Its own buttons, not the door's.
+    /// The other ways through, as buttons of their own at the foot of the plate.
     @ViewBuilder var foot: Foot
 
     /// A new season answers no games, but the league it kept is still there in the rating:
@@ -433,9 +447,12 @@ struct RankedHero<Foot: View>: View {
     /// Nil until a ranked game has actually been played: an unranked door must not wear
     /// bronze, which is a grade somebody earned.
     private var league: Int? { played ? rank?.standing.league : nil }
+    /// The league's own run of wins, lit beside the name once it is a run.
+    private var run: Int { played ? rank?.streak ?? 0 : 0 }
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            if let section { section.padding(.horizontal, 16 * lift).padding(.top, 12 * lift) }
             door
             foot
         }
@@ -465,7 +482,8 @@ struct RankedHero<Foot: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 14 * lift)
-            .padding(.vertical, 14 * lift)
+            .padding(.top, section == nil ? 14 * lift : 8 * lift)
+            .padding(.bottom, 14 * lift)
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -481,6 +499,11 @@ struct RankedHero<Foot: View>: View {
                 .font(.system(size: 19 * lift, weight: .bold))
                 .foregroundStyle(Palette.onTable)
                 .lineLimit(1)
+            if run >= BotRun.named {
+                RunFlames(count: run, scale: lift)
+                    .accessibilityElement()
+                    .accessibilityLabel(Text("\(run) wins in a row"))
+            }
             Spacer(minLength: 4 * lift)
             PlayPill()
         }
@@ -546,53 +569,177 @@ struct RankedHero<Foot: View>: View {
 }
 
 extension RankedHero where Foot == EmptyView {
-    init(rank: Ladder.RankAnswer?, open: @escaping () -> Void) {
-        self.init(rank: rank, open: open) { EmptyView() }
+    init(rank: Ladder.RankAnswer?, section: DoorSection? = nil, open: @escaping () -> Void) {
+        self.init(rank: rank, section: section, open: open) { EmptyView() }
     }
 }
 
-/// The second way through a lobby door, as a line under a rule inside the door's plate:
-/// the quick game under the campaign, friends' tables under the league. A shortcut to a
-/// table, never a third door.
-struct DoorFoot<Mark: View, Trailing: View>: View {
+/// Who else sits at a door's table, named inside the door at its top: Solo, Multiplayer.
+///
+/// It stood over each door as a caption once, and read as a heading for the page rather
+/// than the name of the card under it, so the two cards looked like four things.
+struct DoorSection: View {
     @Environment(\.lift) private var lift
     let title: LocalizedStringKey
-    /// Ends the line in a chevron, as part of its button: for a line that opens a sheet.
-    var opens = false
-    let action: () -> Void
-    @ViewBuilder var mark: Mark
-    @ViewBuilder var trailing: Trailing
+    let symbol: String
 
     var body: some View {
-        VStack(spacing: 0) {
-            Rectangle()
-                .fill(Palette.onTableSoft.opacity(0.22))
-                .frame(height: 1)
-                .padding(.horizontal, 14 * lift)
+        HStack(spacing: 6 * lift) {
+            Image(systemName: symbol)
+                .font(.system(size: 10.5 * lift, weight: .bold))
+            Text(title)
+                .textCase(.uppercase)
+                .font(.system(size: 11.5 * lift, weight: .heavy))
+                .tracking(1.5)
+                .lineLimit(1)
+        }
+        .foregroundStyle(Palette.onTable.opacity(0.72))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// The other ways through a door, set along its foot inside the same plate: the quick game
+/// under the campaign, friends' tables under the league.
+struct DoorActions<Content: View>: View {
+    @Environment(\.lift) private var lift
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        HStack(spacing: 8 * lift) { content }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 12 * lift)
+            .padding(.bottom, 12 * lift)
+    }
+}
+
+/// The plate a door's own buttons stand on: darker than the door, edged in gold, so it
+/// reads as a thing to press and not as a line of the card.
+private struct DoorButtonPlate: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: GlassRadius.chip, style: .continuous)
+            .fill(Palette.ink.opacity(0.26))
+            .overlay {
+                RoundedRectangle(cornerRadius: GlassRadius.chip, style: .continuous)
+                    .strokeBorder(Palette.goldLight.opacity(0.42), lineWidth: 1)
+            }
+    }
+}
+
+/// The press the glass has none of, as the app's filled and outlined buttons press.
+private struct DoorPress: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+/// A second way to play inside a lobby door, drawn as the button it is.
+///
+/// It was a line under a hairline at the foot of the door, a name and a chevron, and was
+/// taken for a caption: nothing about it said it could be tapped. Now it is a plate of its
+/// own with a gold disc at the end saying what a tap does — deals at once, or opens.
+struct DoorButton<Mark: View, Detail: View>: View {
+    @Environment(\.lift) private var lift
+    let title: LocalizedStringKey
+    /// Opens a sheet rather than dealing: a chevron in the disc instead of the play mark.
+    var opens = false
+    /// Wins in a row riding on it, lit beside the name. The line under it says what the
+    /// next one adds; on the same line the flames left the words no room.
+    var flames = 0
+    let action: () -> Void
+    @ViewBuilder var mark: Mark
+    /// A line under the name: what is behind it, or what is riding on it.
+    @ViewBuilder var detail: Detail
+
+    var body: some View {
+        Button(action: action) {
             HStack(spacing: 10 * lift) {
-                Button(action: action) {
-                    HStack(spacing: 10 * lift) {
-                        mark.frame(width: 26 * lift, height: 26 * lift)
+                mark.frame(width: 28 * lift, height: 28 * lift)
+                VStack(alignment: .leading, spacing: 2 * lift) {
+                    HStack(spacing: 7 * lift) {
                         Text(title)
-                            .font(.system(size: 14.5 * lift, weight: .semibold))
+                            .font(.system(size: 15 * lift, weight: .bold))
                             .foregroundStyle(Palette.onTable)
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
-                        Spacer(minLength: 4 * lift)
-                        if opens {
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 13 * lift, weight: .bold))
-                                .foregroundStyle(Palette.onTableSoft)
+                        if flames > 0 {
+                            RunFlames(count: flames, catches: true, scale: lift)
+                                .fixedSize()
+                                .transition(.opacity.combined(with: .scale(scale: 0.6, anchor: .leading)))
                         }
                     }
-                    .padding(.vertical, 9 * lift)
-                    .contentShape(.rect)
+                    .animation(.snappy, value: flames)
+                    detail
                 }
-                .buttonStyle(.plain)
-                trailing
+                Spacer(minLength: 4 * lift)
+                disc
             }
-            .padding(.horizontal, 14 * lift)
+            .padding(.leading, 10 * lift)
+            .padding(.trailing, 9 * lift)
+            .padding(.vertical, 8 * lift)
+            .frame(maxWidth: .infinity, minHeight: 52 * lift)
+            .background { DoorButtonPlate() }
+            .contentShape(.rect(cornerRadius: GlassRadius.chip))
         }
+        .buttonStyle(DoorPress())
+    }
+
+    private var disc: some View {
+        Image(systemName: opens ? "chevron.right" : "play.fill")
+            .font(.system(size: (opens ? 12.5 : 11) * lift, weight: .heavy))
+            .foregroundStyle(Palette.ink)
+            // The play mark's weight sits left of its frame.
+            .offset(x: opens ? 0.5 * lift : 1 * lift)
+            .frame(width: 30 * lift, height: 30 * lift)
+            .background { Circle().fill(Palette.goldSheen) }
+            .accessibilityHidden(true)
+    }
+}
+
+/// What a quick game has riding on it, under its name: the run against the bots and what
+/// the next win adds, or, between runs, who the game is against and the run to beat. The
+/// run's flames are on the name's line, see `DoorButton.flames`.
+struct BotRunLabel: View {
+    @Environment(\.lift) private var lift
+    let run: BotRun
+    let level: BotLevel
+
+    var body: some View {
+        Group {
+            if run.wins > 0 { onARun } else { between }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .animation(.snappy, value: run.wins)
+    }
+
+    private var onARun: some View {
+        Group {
+            if run.toNextPack == 1 {
+                Text("\(run.wins) in a row · next win: a pack")
+            } else {
+                Text("\(run.wins) in a row · next win +\(run.nextBonus(level).coins)")
+            }
+        }
+        .font(.system(size: 11.5 * lift, weight: .semibold))
+        .foregroundStyle(Palette.goldLight)
+        .monospacedDigit()
+    }
+
+    private var between: some View {
+        Group {
+            if run.best >= BotRun.named {
+                Text("Against the bots · best run \(run.best)")
+            } else {
+                Text("Against the bots · runs pay more")
+            }
+        }
+        .font(.system(size: 11.5 * lift, weight: .medium))
+        .foregroundStyle(Palette.onTableSoft)
+        .monospacedDigit()
     }
 }
 
@@ -622,9 +769,25 @@ struct LeagueBar: View {
 #Preview("The doors") {
     @Previewable @State var table = QuickTable.two
     VStack(spacing: 10) {
-        RankedHero(rank: nil) {}
-        CampaignDoor(book: CampaignBook()) {}
-        QuickTableChip(table: $table)
+        CampaignDoor(book: CampaignBook(), section: DoorSection(title: "Solo", symbol: "person.fill")) {} foot: {
+            DoorActions {
+                DoorButton(title: "Quick game", action: {}) {
+                    BotFace(tint: Palette.goldLight, size: 26)
+                } detail: {
+                    BotRunLabel(run: BotRun(wins: 3, best: 5), level: .normal)
+                }
+                QuickTableChip(table: $table)
+            }
+        }
+        RankedHero(rank: nil, section: DoorSection(title: "Multiplayer", symbol: "person.3.fill")) {} foot: {
+            DoorActions {
+                DoorButton(title: "Play with friends", opens: true, action: {}) {
+                    Image(systemName: "person.2.fill").foregroundStyle(Palette.goldLight)
+                } detail: {
+                    Text("A code, nearby, or this phone").font(.caption).foregroundStyle(Palette.onTableSoft)
+                }
+            }
+        }
     }
     .padding(20)
     .frame(maxWidth: .infinity, maxHeight: .infinity)

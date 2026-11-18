@@ -342,6 +342,9 @@ private enum Stored {
         // The other way round loses a pack, which is the side to be wrong on.
         .init("album.waiting", .number), .init("album.games", .number), .init("album.announced", .number),
         .init("album.gifts"),
+        // The run against the bots, whole, as the latest word: a run is broken as easily as it
+        // is lengthened, so the larger of two would hand back a run that was lost.
+        .init(BotRunBook.stored),
     ]
 
     /// Counters that only ever climb, so the larger of the two is the true one.

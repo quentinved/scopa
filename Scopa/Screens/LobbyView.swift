@@ -42,8 +42,8 @@ struct LobbyView: View {
     /// The walkthrough ended on "deal me a hand". The table cannot be dealt from under the
     /// sheet that asked for it, so the offer is held until the sheets are out of the way.
     @State private var startsCoached = false
-    /// Asked before throwing away a saved game with denari on it: the stake would go too.
-    @State private var confirmsForget = false
+    /// Asked before the lobby throws away something a saved game carries. See `Ask`.
+    @State private var ask: Ask?
     /// Which page the friends sheet opens on; the debug launch can ask for the second.
     @State private var friendsPath: [FriendsSheet.Page] = []
     /// A season that ended while the app was closed, held until it has been collected.
@@ -616,22 +616,29 @@ struct LobbyView: View {
 
     // MARK: The doors
 
-    /// Two ways to play, each across the width: alone, or with people.
+    /// Two ways to play, each a card across the width: alone, or with people.
     ///
     /// There were three doors, the league, the campaign and "Friends & bots", and with the
     /// day's panel, the album and the board under them a player no longer knew where to tap.
-    /// Then two doors that each opened a sheet, which was one tap too many to a table. Now
-    /// each is its table: the campaign under Solo with the quick game on a line inside it, the
-    /// league under Multiplayer with friends' tables on a line inside it. A game saved on this
-    /// phone goes over both until it is played out or thrown away.
+    /// Then two doors that each opened a sheet, which was one tap too many to a table. Then
+    /// each was its table, with the second way in as a line under a hairline and the card's
+    /// name as a caption over it, and neither line read as a button nor the caption as the
+    /// card's. Now each card says at its top who is at the table, and its second way in is a
+    /// button of its own at its foot: the quick game under the campaign, friends' tables under
+    /// the league. A game saved on this phone goes over both until it is played out or thrown
+    /// away.
     private var doors: some View {
         VStack(spacing: 10 * lift) {
             comebackDoor
-            section("Solo") {
-                CampaignDoor(book: store.campaignBook) { showsCampaign = true } foot: { quickGameFoot }
+            CampaignDoor(book: store.campaignBook, section: DoorSection(title: "Solo", symbol: "person.fill")) {
+                showsCampaign = true
+            } foot: {
+                quickGameActions
             }
-            section("Multiplayer") {
-                RankedHero(rank: store.rank) { showsOnline = true } foot: { friendsFoot }
+            RankedHero(rank: store.rank, section: DoorSection(title: "Multiplayer", symbol: "person.3.fill")) {
+                showsOnline = true
+            } foot: {
+                friendsActions
             }
             .padding(.top, stage.isWide ? 0 : room.spread)
             if Self.offersWagers { denariDoor.fixedSize(horizontal: false, vertical: true) }
@@ -642,45 +649,87 @@ struct LobbyView: View {
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.connection.ticket)
         // A seat the room has since closed is not offered.
         .task { await store.connection.confirmTicket(with: Ladder.baseURL.map(Relay.init(baseURL:))) }
-        .confirmation(isPresented: $confirmsForget) {
-            Confirmation(Text("Forget this game?"),
-                         message: Text("Your stake of \(store.savedGame?.stake?.amount.coins ?? 0) denari is on that table."),
-                         actions: [
-                .init(title: Text("Forget it, and lose the stake"), role: .destructive) { forgetSavedGame() },
-                .init(title: Text("Keep it"), role: .cancel),
-            ])
+        .confirmation(isPresented: Binding(get: { ask != nil }, set: { if !$0 { ask = nil } })) {
+            ask.map(confirmation(for:))
         }
     }
 
-    /// A caption over a door, naming who else is at the table.
-    private func section(_ title: LocalizedStringKey, @ViewBuilder door: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 6 * lift) {
-            Caption(text: title)
-                .padding(.leading, 4 * lift)
-            door()
-        }
-    }
-
-    /// The bots at whichever table the chip shows, dealt at once, under the campaign.
-    private var quickGameFoot: some View {
-        DoorFoot(title: "Quick game against the bots", action: { store.playQuickGame() }) {
-            BotFace(tint: Palette.goldLight, size: 24 * lift)
-        } trailing: {
+    /// The bots at whichever table the plate beside it shows, dealt at once, under the
+    /// campaign. The run against them rides on it, so it says how the run stands.
+    private var quickGameActions: some View {
+        DoorActions {
+            DoorButton(title: "Quick game", flames: store.botRunBook.run.wins, action: dealQuickGame) {
+                BotFace(tint: Palette.goldLight, size: 26 * lift)
+            } detail: {
+                BotRunLabel(run: store.botRunBook.run, level: store.botLevel)
+            }
             QuickTableChip(table: $store.quickTable)
         }
     }
 
     /// Every way to play people you know, under the league.
-    private var friendsFoot: some View {
-        DoorFoot(title: "Play with friends", opens: true, action: {
-            friendsPath = []
-            showsFriends = true
-        }) {
-            Image(systemName: "person.2.fill")
-                .font(.system(size: 17 * lift, weight: .semibold))
-                .foregroundStyle(Palette.goldLight)
-        } trailing: {
-            EmptyView()
+    private var friendsActions: some View {
+        DoorActions {
+            DoorButton(title: "Play with friends", opens: true, action: {
+                friendsPath = []
+                showsFriends = true
+            }) {
+                Image(systemName: "person.2.fill")
+                    .font(.system(size: 18 * lift, weight: .semibold))
+                    .foregroundStyle(Palette.goldLight)
+            } detail: {
+                Text("A code, nearby, or this phone")
+                    .font(.system(size: 11.5 * lift, weight: .medium))
+                    .foregroundStyle(Palette.onTableSoft)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+    }
+
+    /// A new quick game is written over the one saved on this phone, and with a run riding
+    /// on that one, dealing afresh is walking out of it. Asked first, with the way back in.
+    private func dealQuickGame() {
+        if store.runOnSavedGame != nil { ask = .dealOverRun } else { store.playQuickGame() }
+    }
+
+    // MARK: Asking first
+
+    /// What the lobby asks before it throws something away with a saved game.
+    private enum Ask {
+        /// The game has denari staked on it.
+        case forgetStake
+        /// The run against the bots is riding on it.
+        case forgetRun
+        /// A new quick game would be written over it, run and all.
+        case dealOverRun
+    }
+
+    private func confirmation(for ask: Ask) -> Confirmation {
+        let run = store.runOnSavedGame ?? 0
+        switch ask {
+        case .forgetStake:
+            return Confirmation(Text("Forget this game?"),
+                                message: Text("Your stake of \(store.savedGame?.stake?.amount.coins ?? 0) denari is on that table."),
+                                actions: [
+                .init(title: Text("Forget it, and lose the stake"), role: .destructive) { forgetSavedGame() },
+                .init(title: Text("Keep it"), role: .cancel),
+            ])
+        case .forgetRun:
+            return Confirmation(Text("Forget this game?"),
+                                message: Text("Your run of \(run) wins against the bots ends with it."),
+                                actions: [
+                .init(title: Text("Forget it, and end the run"), role: .destructive) { forgetSavedGame() },
+                .init(title: Text("Keep it"), role: .cancel),
+            ])
+        case .dealOverRun:
+            return Confirmation(Text("Your run is on the game you left"),
+                                message: Text("Finish it to keep your \(run) wins in a row. A new deal ends the run."),
+                                actions: [
+                .init(title: Text("Resume that game")) { store.resumeSavedGame() },
+                .init(title: Text("Deal a new one"), role: .destructive) { store.playQuickGame() },
+                .init(title: Text("Not now"), role: .cancel),
+            ])
         }
     }
 
@@ -705,7 +754,13 @@ struct LobbyView: View {
         ResumeDoor(saved: saved) {
             store.resumeSavedGame()
         } forget: {
-            if saved.stake != nil { confirmsForget = true } else { forgetSavedGame() }
+            if saved.stake != nil {
+                ask = .forgetStake
+            } else if store.runOnSavedGame != nil {
+                ask = .forgetRun
+            } else {
+                forgetSavedGame()
+            }
         }
         .transition(.move(edge: .top).combined(with: .opacity))
     }
@@ -742,8 +797,9 @@ struct LobbyView: View {
         store.playFirstHand()
     }
 
+    /// The lobby's ×: a game thrown away unfinished, which ends a run riding on it.
     private func forgetSavedGame() {
-        withAnimation(.spring(duration: 0.35, bounce: 0.15)) { store.forgetSavedGame() }
+        withAnimation(.spring(duration: 0.35, bounce: 0.15)) { store.walkAwayFromSavedGame() }
     }
 
     /// Pays a finished season into the purse, then tells the ladder. The card goes when

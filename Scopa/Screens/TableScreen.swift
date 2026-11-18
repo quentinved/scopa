@@ -73,6 +73,9 @@ struct TableScreen: View {
     @State private var announced: Announced?
     /// Whether the game that just ended earned a pack, for the line under the summary.
     @State private var earnedPack = false
+    /// What the game that just ended did to the run against the bots, for its line on the
+    /// summary. Nil at any other table.
+    @State private var botRunChange: BotRun.Change?
     /// What the game that just ended was worth in experience, for the summary.
     @State private var gainedExperience: Experience.Gain?
     /// News from the game that just ended, held back until the summary has told who won:
@@ -817,6 +820,7 @@ struct TableScreen: View {
         boughtBoost = false
         gainedExperience = nil
         earnedPack = false
+        botRunChange = nil
     }
 
     /// The phone changing hands, on a table shared between people. Its own step in the
@@ -2053,6 +2057,7 @@ struct TableScreen: View {
                      showsTarget: view.configuration.targetScore > 1,
                      footnote: summaryFootnote,
                      rivalry: RecordBook.shared.standing(after: store.finishedTally?.gameID)?.line(locale: locale),
+                     botRun: botRunChange.flatMap { BotRunLine($0, level: store.botLevel) },
                      verdict: rankedMove(won: winner == view.mySide),
                      awaitingLadder: store.isAwaitingLadder,
                      postcard: Postcard.of(store, view: view),
@@ -2067,9 +2072,12 @@ struct TableScreen: View {
             guard let tally = store.finishedTally else { return }
             // Read before the first await: leaving the table meanwhile clears it.
             let stage = store.campaignStage
+            let countsForRun = store.finishedGameCountsForBotRun
             RecordBook.shared.record(tally, at: store)
             if store.isRanked { store.reportRanked(winnerSeat: winner) }
             var paid = await settle(tally, won: winner == view.mySide, players: view.configuration.seatCount)
+            // The tally's side is this phone's seat, whichever seat the view is following.
+            if countsForRun { paid += await settleBotRun(tally, won: tally.outcome == .won) }
             paid += await settleChallenge(tally, won: winner == view.mySide)
             Achievements.record(tally, won: winner == view.mySide, streak: store.dailyStreak)
             paid += await recordProgress(tally)
@@ -2479,6 +2487,38 @@ struct TableScreen: View {
             paid.append(PayoutLine(id: "challenge.week",
                                    title: String(localized: "Every task this week", locale: locale),
                                    value: credited))
+        }
+        return paid
+    }
+
+    /// The run against the bots: this game counted, what a win on it adds, and the pack every
+    /// fifth win in a row leaves in the album. A run's packs are keyed on the run and its
+    /// length, so the same mark is never handed over twice.
+    ///
+    /// The bonus is paid once, like a level or a task: it is not the game's own pay, so
+    /// neither the ad nor a run of doubled games pays it again.
+    private func settleBotRun(_ tally: RewardTally, won: Bool) async -> [PayoutLine] {
+        guard let change = store.botRunBook.record(game: tally.gameID, won: won, level: store.botLevel) else { return [] }
+        withAnimation(.spring(duration: 0.45, bounce: 0.2)) { botRunChange = change }
+        var paid: [PayoutLine] = []
+        if let credited = await purse.awardBotRun(change.bonus, gameID: tally.gameID) {
+            paid.append(PayoutLine(id: "botRun",
+                                   title: String(localized: "\(change.wins) wins in a row", locale: locale),
+                                   value: credited))
+        }
+        if let pack = change.pack, let run = change.run,
+           await purse.claim("botrun/\(run.uuidString)/\(change.wins)") == true {
+            store.albumBook.give(pack)
+            earnedPack = true
+            pendingToasts.append(Toast(
+                symbol: "flame.fill", tint: Palette.terracotta,
+                title: String(localized: "\(change.wins) wins in a row", locale: locale),
+                detail: String(localized: "A \(pack.title) pack is waiting in the album", locale: locale)))
+        } else if change.isNewBest {
+            pendingToasts.append(Toast(
+                symbol: "flame.fill", tint: Palette.gold,
+                title: String(localized: "Your best run yet", locale: locale),
+                detail: String(localized: "\(change.wins) wins in a row against the bots", locale: locale)))
         }
         return paid
     }

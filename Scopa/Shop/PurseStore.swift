@@ -538,6 +538,20 @@ final class PurseStore {
         }
     }
 
+    /// Pays what a win on a run against the bots adds. Keyed on the game, so a summary drawn
+    /// twice pays once. Nil when that game was already paid.
+    func awardBotRun(_ amount: Denari, gameID: UUID) async -> Denari? {
+        guard amount.isCredit else { return nil }
+        do {
+            let fresh = try await wallet.grant(amount, note: "botrun", key: "botrun/\(gameID.uuidString)")
+            purse = try await wallet.purse()
+            return fresh.isEmpty ? nil : amount
+        } catch {
+            problem = "Your run bonus could not be saved."
+            return nil
+        }
+    }
+
     /// Takes a trade's spares out of the album: one keyed line each, in one write, so they
     /// all leave or none do. True once written; nil when it could not be saved.
     func recordDepartures(_ keys: [String], note: String) async -> Bool? {
