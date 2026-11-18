@@ -621,24 +621,23 @@ struct LobbyView: View {
     /// There were three doors, the league, the campaign and "Friends & bots", and with the
     /// day's panel, the album and the board under them a player no longer knew where to tap.
     /// Then two doors that each opened a sheet, which was one tap too many to a table. Then
-    /// each was its table, with the second way in as a line under a hairline and the card's
-    /// name as a caption over it, and neither line read as a button nor the caption as the
-    /// card's. Now each card says at its top who is at the table, and its second way in is a
-    /// button of its own at its foot: the quick game under the campaign, friends' tables under
-    /// the league. A game saved on this phone goes over both until it is played out or thrown
-    /// away.
+    /// each was its table, with the second way in under the first, as a line and then as a
+    /// smaller button, and it read as a footnote either way. Now each card says at its top who
+    /// is at the table and splits into two tiles of the same size: Campaign and Quick game
+    /// under Solo, Online and Play with friends under Multiplayer. A game saved on this phone
+    /// goes over both until it is played out or thrown away.
     private var doors: some View {
         VStack(spacing: 10 * lift) {
             comebackDoor
-            CampaignDoor(book: store.campaignBook, section: DoorSection(title: "Solo", symbol: "person.fill")) {
-                showsCampaign = true
-            } foot: {
-                quickGameActions
+            PlayCard(section: DoorSection(title: "Solo", symbol: "person.fill"),
+                     tint: Palette.seaGlaze.opacity(0.55)) {
+                campaignTile
+                quickGameTile
             }
-            RankedHero(rank: store.rank, section: DoorSection(title: "Multiplayer", symbol: "person.3.fill")) {
-                showsOnline = true
-            } foot: {
-                friendsActions
+            PlayCard(section: DoorSection(title: "Multiplayer", symbol: "person.3.fill"),
+                     tint: onlineLeague.map { LeagueMetal.league($0).base.opacity(0.16) }, league: onlineLeague) {
+                onlineTile
+                friendsTile
             }
             .padding(.top, stage.isWide ? 0 : room.spread)
             if Self.offersWagers { denariDoor.fixedSize(horizontal: false, vertical: true) }
@@ -654,38 +653,77 @@ struct LobbyView: View {
         }
     }
 
-    /// The bots at whichever table the plate beside it shows, dealt at once, under the
-    /// campaign. The run against them rides on it, so it says how the run stands.
-    private var quickGameActions: some View {
-        DoorActions {
-            DoorButton(title: "Quick game", flames: store.botRunBook.run.wins, action: dealQuickGame) {
-                BotFace(tint: Palette.goldLight, size: 26 * lift)
-            } detail: {
-                BotRunLabel(run: store.botRunBook.run, level: store.botLevel)
-            }
-            QuickTableChip(table: $store.quickTable)
+    /// The road through Italy, opening on its map.
+    private var campaignTile: some View {
+        DoorTile(title: "Campaign", action: { showsCampaign = true }) {
+            CampaignSeal(size: 34 * lift)
+        } lines: {
+            CampaignLines(book: store.campaignBook)
         }
     }
 
-    /// Every way to play people you know, under the league.
-    private var friendsActions: some View {
-        DoorActions {
-            DoorButton(title: "Play with friends", opens: true, action: {
-                friendsPath = []
-                showsFriends = true
-            }) {
-                Image(systemName: "person.2.fill")
-                    .font(.system(size: 18 * lift, weight: .semibold))
-                    .foregroundStyle(Palette.goldLight)
-            } detail: {
-                Text("A code, nearby, or this phone")
-                    .font(.system(size: 11.5 * lift, weight: .medium))
-                    .foregroundStyle(Palette.onTableSoft)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+    /// The bots at whichever table the chip at its foot shows, dealt at once. The run against
+    /// them rides on it, so its flames and lines say how the run stands.
+    private var quickGameTile: some View {
+        DoorTile(title: "Quick game", footRoom: 32 * lift, action: dealQuickGame) {
+            HStack(spacing: 6 * lift) {
+                BotFace(tint: Palette.goldLight, size: 32 * lift)
+                if store.botRunBook.run.wins > 0 {
+                    RunFlames(count: store.botRunBook.run.wins, catches: true, scale: lift)
+                        .fixedSize()
+                        .transition(.opacity)
+                        .accessibilityElement()
+                        .accessibilityLabel(Text("\(store.botRunBook.run.wins) wins in a row"))
+                }
             }
+        } lines: {
+            BotRunLines(run: store.botRunBook.run, level: store.botLevel)
+        }
+        // Its own button over the tile's, so a tap on it only turns the size.
+        .overlay(alignment: .bottomLeading) {
+            QuickTableChip(table: $store.quickTable).padding(10 * lift)
         }
     }
+
+    /// The league: the medal and the grade, lit with its run once it is one.
+    private var onlineTile: some View {
+        DoorTile(title: "Online", action: { showsOnline = true }) {
+            HStack(spacing: 6 * lift) {
+                LeagueMedal(league: onlineLeague ?? 0, size: 34 * lift)
+                    .opacity(onlineLeague == nil ? 0.5 : 1)
+                    .grayscale(onlineLeague == nil ? 0.8 : 0)
+                if onlineRun >= BotRun.named {
+                    RunFlames(count: onlineRun, scale: lift)
+                        .fixedSize()
+                        .accessibilityElement()
+                        .accessibilityLabel(Text("\(onlineRun) wins in a row"))
+                }
+            }
+        } lines: {
+            OnlineLines(rank: store.rank)
+        }
+    }
+
+    /// Every way to play people you know.
+    private var friendsTile: some View {
+        DoorTile(title: "Play with friends", opens: true, action: {
+            friendsPath = []
+            showsFriends = true
+        }) {
+            Image(systemName: "person.2.fill")
+                .font(.system(size: 17 * lift, weight: .semibold))
+                .foregroundStyle(Palette.goldLight)
+                .frame(width: 34 * lift, height: 34 * lift)
+                .background { Circle().fill(Palette.ink.opacity(0.28)) }
+        } lines: {
+            TileLine(Text("A code, nearby, or this phone"), lines: 2)
+        }
+    }
+
+    /// The league the Multiplayer card wears, once a ranked game has given one.
+    private var onlineLeague: Int? { OnlineLines.league(store.rank) }
+    /// The league's own run of wins.
+    private var onlineRun: Int { OnlineLines.played(store.rank) ? store.rank?.streak ?? 0 : 0 }
 
     /// A new quick game is written over the one saved on this phone, and with a run riding
     /// on that one, dealing afresh is walking out of it. Asked first, with the way back in.
