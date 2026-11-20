@@ -204,15 +204,6 @@ enum DebugLaunch {
         #endif
     }
 
-    /// `-today` opens the Today sheet: the deal, its puzzle, the week and the day's board.
-    static var showsToday: Bool {
-        #if DEBUG
-        ProcessInfo.processInfo.arguments.contains("-today")
-        #else
-        false
-        #endif
-    }
-
     /// `-scorePad` opens the score pad for a game played with real cards. `-scorePad board`
     /// opens it on three hands already counted.
     static var showsScorePad: Bool {

@@ -1,11 +1,12 @@
 import SwiftUI
 import ScopaCore
 import ScopaRelay
+import ScopaRewards
 
-/// Every way to play a friend, near or far, from the line under the lobby's league: laid
-/// out by who does what. One of you opens a table, the others join it, by code from anywhere
-/// or over the same Wi-Fi. Or one phone passed round. The league is for strangers and has no
-/// codes on it.
+/// A quick game against the bots, then every way to play a friend, near or far, laid out by
+/// who does what: one of you opens a table, the others join it, by code from anywhere or
+/// over the same Wi-Fi. Or one phone passed round. The online door is for strangers and has
+/// no codes on it.
 ///
 /// It used to be split by distance — anywhere, then the same room — which put "open" and
 /// "host" side by side (both "Ouvrir une table" in French) and left whoever hosted nearby
@@ -16,6 +17,7 @@ struct FriendsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var detent = PresentationDetent.large
+    @State private var asksDealOverRun = false
 
     enum Page: Hashable {
         case thisPhone
@@ -31,9 +33,10 @@ struct FriendsSheet: View {
         NavigationStack(path: $path) {
             // The root wears the play sheets' own headline; the pages pushed from it keep a
             // navigation bar, which is where their back button lives.
-            SheetScaffold(title: "Play with friends", subtitle: "Open a table, join a friend's, or pass the phone round.",
+            SheetScaffold(title: "Friends & bots", subtitle: "A quick game against the bots, or a table with friends.",
                           close: { dismiss() }) {
                 VStack(alignment: .leading, spacing: 12) {
+                    quickGame
                     openSection
                     joinSection
                     phoneSection
@@ -64,6 +67,54 @@ struct FriendsSheet: View {
         case .scorePad:
             ScorePadPage(you: store.playerName)
         }
+    }
+
+    /// The bots at whichever table the chip shows, dealt at once. It had a door of its own on
+    /// the lobby, which made four answers to "what now?" before a card was dealt.
+    private var quickGame: some View {
+        HStack(spacing: 12) {
+            Button {
+                // A new deal is written over the saved game; with a run riding on that one,
+                // dealing afresh is walking out of it, so it asks first.
+                if store.runOnSavedGame != nil { asksDealOverRun = true } else { dealQuickGame() }
+            } label: {
+                DoorWords(title: "Quick game", detail: quickGameDetail, detailIsGold: run.wins > 0) {
+                    BotFace(tint: Palette.goldLight, size: 30)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            QuickTableChip(table: Bindable(store).quickTable)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .glassPanel(radius: GlassRadius.panel, tint: Palette.terracotta.opacity(0.78))
+        .padding(.bottom, 6)
+        .confirmation(isPresented: $asksDealOverRun) {
+            Confirmation(Text("Your run is on the game you left"),
+                         message: Text("Finish it to keep your \(store.runOnSavedGame ?? 0) wins in a row. A new deal ends the run."),
+                         actions: [
+                .init(title: Text("Resume that game")) {
+                    dismiss()
+                    store.resumeSavedGame()
+                },
+                .init(title: Text("Deal a new one"), role: .destructive) { dealQuickGame() },
+                .init(title: Text("Not now"), role: .cancel),
+            ])
+        }
+    }
+
+    private var run: BotRun { store.botRunBook.run }
+
+    /// What the next win against the bots adds while a run is going, or what the row deals.
+    private var quickGameDetail: LocalizedStringKey {
+        guard run.wins > 0 else { return "Deals against the bots" }
+        return run.toNextPack == 1 ? "Next win: a pack" : "Next win +\(run.nextBonus(store.botLevel).coins)"
+    }
+
+    private func dealQuickGame() {
+        dismiss()
+        store.playQuickGame()
     }
 
     /// The two ways to be the one others join: a code that reaches anywhere, or a table put

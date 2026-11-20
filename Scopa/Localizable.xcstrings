@@ -879,6 +879,40 @@
         }
       }
     },
+    "Quick games against the bots now count your wins in a row. From the second one, every win pays a little more than the last, every fifth leaves a pack in the album, and a loss starts you again from nothing. Sharper bots pay more." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnelle Partien gegen die Bots zählen jetzt deine Siege in Folge. Ab dem zweiten bringt jeder Sieg etwas mehr als der vorige, jeder fünfte legt ein Päckchen ins Album, und eine Niederlage lässt dich wieder bei null anfangen. Stärkere Bots zahlen mehr."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las partidas rápidas contra los bots ahora cuentan tus victorias seguidas. Desde la segunda, cada victoria paga un poco más que la anterior, cada quinta deja un sobre en el álbum, y una derrota te hace empezar de cero. Los bots más fuertes pagan más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les parties rapides contre les bots comptent maintenant vos victoires de suite. Dès la deuxième, chaque victoire rapporte un peu plus que la précédente, chaque cinquième laisse un paquet dans l'album, et une défaite vous fait repartir de zéro. Les bots plus coriaces rapportent davantage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le partite veloci contro i bot ora contano le tue vittorie di fila. Dalla seconda, ogni vittoria vale un po' più della precedente, ogni quinta lascia un pacchetto nell'album, e una sconfitta ti fa ripartire da zero. I bot più forti valgono di più."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As partidas rápidas contra os bots agora contam suas vitórias seguidas. A partir da segunda, cada vitória paga um pouco mais que a anterior, cada quinta deixa um pacote no álbum, e uma derrota faz você começar do zero. Bots mais fortes pagam mais."
+          }
+        }
+      }
+    },
     "Real players at your level" : {
       "localizations" : {
         "de" : {
@@ -2318,6 +2352,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chiunque altro stia cercando un tavolo della stessa dimensione. Non c'è nulla in palio e nulla viene valutato. Il tuo nome Game Center è quello mostrato al tavolo — per giocare con qualcuno che conosci, apri un tavolo da Gioca con gli amici e mandagli il codice."
+          }
+        }
+      }
+    },
+    "Wins in a row" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siege in Folge"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Victorias seguidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Victoires en série"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vittorie di fila"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitórias seguidas"
           }
         }
       }

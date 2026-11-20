@@ -11,7 +11,7 @@ struct ReleaseNoteArt: View {
     enum Kind: String, Hashable, Codable {
         case journey, lobby, volumes, wheel, medals, board, house, cloths, oneTap, videos, codes
         case houseRules, songs, noAds, patron, lives, boosters, puzzle, postcard, widget
-        case newVolumes
+        case newVolumes, botRun
     }
 
     let kind: Kind
@@ -39,6 +39,7 @@ struct ReleaseNoteArt: View {
         case .postcard: postcard
         case .widget: widget
         case .newVolumes: NewVolumesSketch()
+        case .botRun: BotRunSketch()
         }
     }
 
@@ -295,78 +296,78 @@ private struct JourneySketch: View {
     }
 }
 
-/// The lobby as it now stands: the campaign under Solo with the quick game inside it, the
-/// league under Multiplayer with friends inside it, and Today beside the album under them.
+/// The lobby as it now stands: the Online door across the top in its league's metal, the
+/// campaign under it, and the quick game, here a saved one, beside the friends.
 private struct LobbySketch: View {
     private let league = League.gold.rawValue
     private let width: CGFloat = 236
 
     var body: some View {
         VStack(spacing: 6) {
-            solo
-            multiplayer
+            ranked
+            campaign
             HStack(spacing: 6) {
-                tile("sun.max.fill", "Today")
-                tile("book.fill", "The album")
+                tile("play.fill", "Resume")
+                tile("person.2.fill", "With friends")
             }
         }
         .frame(width: width)
     }
 
-    /// The campaign's door in sea glaze, the quick game on the line under it.
-    private var solo: some View {
-        door("Campaign", foot: "Quick game against the bots") {
-            Image(systemName: "map.fill")
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(Palette.goldLight)
-                .frame(width: 22, height: 22)
-                .background { Circle().fill(Palette.seaGlaze).overlay { Circle().strokeBorder(Palette.goldSheen, lineWidth: 1.5) } }
+    /// The big door: the medal, the win rate, and the division's bar.
+    private var ranked: some View {
+        let metal = LeagueMetal.league(league)
+        return HStack(spacing: 10) {
+            LeagueMedal(league: league, size: 46)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Online")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(Palette.onTable)
+                    Spacer(minLength: 4)
+                    Text(0.62, format: .percent)
+                        .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(Palette.onTableSoft)
+                }
+                Capsule()
+                    .fill(Palette.ink.opacity(0.35))
+                    .overlay(alignment: .leading) { Capsule().fill(metal.sheen).frame(width: 96) }
+                    .frame(width: 150, height: 5)
+            }
         }
-        .glassPanel(radius: 14, tint: Palette.seaGlaze.opacity(0.55))
+        .padding(10)
+        .frame(width: width, alignment: .leading)
+        .glassPanel(radius: 14, tint: metal.base.opacity(0.16), hairline: false)
+        .overlay {
+            LeagueRim(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), league: league, weight: 0.7)
+        }
     }
 
-    /// The league's door, rimmed in its metal, friends on the line under it.
-    private var multiplayer: some View {
-        door("Online", foot: "Play with friends") { LeagueMedal(league: league, size: 22) }
-            .glassPanel(radius: 14, tint: LeagueMetal.league(league).base.opacity(0.16), hairline: false)
-            .overlay {
-                LeagueRim(shape: RoundedRectangle(cornerRadius: 14, style: .continuous), league: league, weight: 0.7)
+    /// The campaign's door, sea glaze, with the road running across it.
+    private var campaign: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "map.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Palette.goldLight)
+            Text("Campaign")
+                .font(.system(size: 12.5, weight: .bold))
+                .foregroundStyle(Palette.onTable)
+            Spacer(minLength: 4)
+            HStack(spacing: 5) {
+                ForEach(0..<3, id: \.self) { stop in
+                    Circle()
+                        .fill(stop < 2 ? AnyShapeStyle(Palette.goldSheen) : AnyShapeStyle(Palette.ink.opacity(0.35)))
+                        .overlay { Circle().strokeBorder(Palette.goldDeep, lineWidth: 1) }
+                        .frame(width: 8, height: 8)
+                }
+                Image(systemName: "flag.fill")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(Palette.terracotta)
             }
-    }
-
-    private func door(_ title: LocalizedStringKey, foot: LocalizedStringKey,
-                      @ViewBuilder mark: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 8) {
-                mark()
-                Text(title)
-                    .font(.system(size: 13.5, weight: .bold))
-                    .foregroundStyle(Palette.onTable)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                pill
-            }
-            Rectangle().fill(Palette.onTableSoft.opacity(0.22)).frame(height: 1)
-            Text(foot)
-                .font(.system(size: 10.5, weight: .semibold))
-                .foregroundStyle(Palette.onTableSoft)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .frame(width: width, alignment: .leading)
-    }
-
-    private var pill: some View {
-        HStack(spacing: 3) {
-            Image(systemName: "play.fill").font(.system(size: 7, weight: .bold))
-            Text("Play").textCase(.uppercase).font(.system(size: 9, weight: .heavy))
-        }
-        .foregroundStyle(Palette.ink)
-        .padding(.horizontal, 7)
-        .frame(height: 18)
-        .background { Capsule().fill(Palette.goldSheen) }
+        .frame(width: width, height: 34)
+        .glassPanel(radius: 12, tint: Palette.seaGlaze.opacity(0.55))
     }
 
     private func tile(_ symbol: String, _ title: LocalizedStringKey) -> some View {
@@ -381,7 +382,7 @@ private struct LobbySketch: View {
                 .minimumScaleFactor(0.7)
         }
         .padding(.horizontal, 6)
-        .frame(maxWidth: .infinity, minHeight: 28)
+        .frame(maxWidth: .infinity, minHeight: 32)
         .glassPanel(radius: 10)
     }
 }
@@ -561,6 +562,21 @@ private struct OneTapSketch: View {
                 .shadow(color: Palette.ink.opacity(0.45), radius: 4, y: 2)
                 .offset(x: 18, y: 26)
                 .zIndex(2)
+        }
+    }
+}
+
+/// A run against the bots: the bot across the table, four flames lit, and what the next
+/// win adds.
+private struct BotRunSketch: View {
+    var body: some View {
+        VStack(spacing: 14) {
+            BotFace(tint: Palette.goldLight, size: 72)
+            RunFlames(count: 4, scale: 2.2)
+            Text(verbatim: "+15")
+                .font(.system(size: 30, weight: .heavy))
+                .monospacedDigit()
+                .foregroundStyle(Palette.goldLight)
         }
     }
 }

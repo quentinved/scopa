@@ -6,10 +6,10 @@
       "version": "1.7",
       "notes": [
         {
-          "art": "lobby",
+          "art": "botRun",
           "only": "ios",
-          "title": "Solo or Multiplayer",
-          "body": "The lobby is in two parts, each one tap from a table. Solo is the campaign, with a quick game against the bots just under it. Multiplayer is the online league, with your friends' tables just under it. Below them, Today and the album sit side by side."
+          "title": "Wins in a row",
+          "body": "Quick games against the bots now count your wins in a row. From the second one, every win pays a little more than the last, every fifth leaves a pack in the album, and a loss starts you again from nothing. Sharper bots pay more."
         },
         {
           "art": "newVolumes",

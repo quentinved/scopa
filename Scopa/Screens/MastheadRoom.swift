@@ -8,15 +8,9 @@ import SwiftUI
 /// the name. The column is a different height on different days — a saved game adds a
 /// door, the first deal ever a whole row — so the header takes the slack when there is
 /// some and gives it back when there is not. Below snug the lobby scrolls, as it always did.
-/// Past roomy, what is still left is shared between the gaps round the doors, so it sits
-/// between them rather than as a strip of cloth at the foot.
 struct MastheadRoom: Equatable {
     /// 0 is snug, the sizes a full column keeps; 1 is roomy.
     private(set) var growth: CGFloat = 0
-    /// Added to each of the column's `gaps` once the header is roomy and room is still left.
-    private(set) var spread: CGFloat = 0
-    /// The gaps `spread` is added to: under the header, between the two doors, over the tiles.
-    static let gaps: CGFloat = 3
     /// Measured at least once. The first answer is laid out as it is, not grown into.
     private(set) var isSettled = false
 
@@ -42,16 +36,13 @@ struct MastheadRoom: Equatable {
     /// rest of the lobby. Answers whether anything changed.
     mutating func settle(column: CGFloat, viewport: CGFloat, lift: CGFloat) -> Bool {
         guard column > 0, viewport > 0 else { return false }
-        let rest = column - Self.elastic(growth, lift: lift) - spread * Self.gaps
+        let rest = column - Self.elastic(growth, lift: lift)
         let snug = Self.elastic(0, lift: lift)
         let roomy = Self.elastic(1, lift: lift)
         let next = min(max((viewport - rest - snug) / (roomy - snug), 0), 1)
-        let left = viewport - rest - Self.elastic(next, lift: lift)
-        let nextSpread = min(max(left / Self.gaps, 0), 24 * lift)
         defer { isSettled = true }
-        guard abs(next - growth) > 0.02 || abs(nextSpread - spread) > 1 else { return !isSettled }
+        guard abs(next - growth) > 0.02 else { return !isSettled }
         growth = next
-        spread = nextSpread
         return true
     }
 }

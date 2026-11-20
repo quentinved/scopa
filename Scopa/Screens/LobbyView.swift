@@ -5,9 +5,8 @@ import ScopaRewards
 
 /// The front door: who you are, what is on today, and the ways to sit down.
 ///
-/// The identity row stays at the top and the rest scrolls. Under the wordmark come the two
-/// ways to play, Solo and Multiplayer, each one tap to its table, then the day and the album
-/// side by side.
+/// The identity row stays at the top and the rest scrolls. Under the wordmark come the ways
+/// to play, the league first, then the day's goals, the album and the day's board.
 struct LobbyView: View {
     @Bindable var store: TableStore
     let ads: AdsStore
@@ -15,12 +14,8 @@ struct LobbyView: View {
     let reminders: Reminders
     let account: AccountSync
     @State private var isEditingSettings = false
-    @State private var showsCampaign = false
     @State private var showsFriends = false
     @State private var showsOnline = false
-    @State private var showsToday = false
-    /// What was tapped in the Today sheet, done once the sheet is down.
-    @State private var todayNext: TodaySheet.Action?
     @State private var showsWager = false
     @State private var showsShop = false
     /// The no-ads purchase, opened from its coin beside the wordmark.
@@ -33,6 +28,7 @@ struct LobbyView: View {
     /// Today's card, being turned over. See `TableStore+DailyCard`.
     @State private var revealedCard: DailyGift?
     @State private var showsAlbum = false
+    @State private var showsCampaign = false
     /// The day's puzzle, opened from the other side of today's deal.
     @State private var showsPuzzle = false
     /// Asked once, after the rules on a first launch, if the name is still the stand-in.
@@ -42,8 +38,8 @@ struct LobbyView: View {
     /// The walkthrough ended on "deal me a hand". The table cannot be dealt from under the
     /// sheet that asked for it, so the offer is held until the sheets are out of the way.
     @State private var startsCoached = false
-    /// Asked before the lobby throws away something a saved game carries. See `Ask`.
-    @State private var ask: Ask?
+    /// Asked before throwing away a saved game with denari on it: the stake would go too.
+    @State private var confirmsForget = false
     /// Which page the friends sheet opens on; the debug launch can ask for the second.
     @State private var friendsPath: [FriendsSheet.Page] = []
     /// A season that ended while the app was closed, held until it has been collected.
@@ -98,17 +94,17 @@ struct LobbyView: View {
 
     /// A sheet hides the lobby, so its turning rims can stop until it comes down.
     private var isUnderSheet: Bool {
-        [isEditingSettings, showsCampaign, showsFriends, showsOnline, showsToday, showsWager, showsShop, showsAdFree,
-         showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, showsWheel, showsPatron,
+        [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsAdFree, showsRules,
+         showsLadder, showsWeekly, showsAlbum, showsCampaign, asksName, asksCoach, showsWheel, showsPatron,
          showsPuzzle, revealedCard != nil].contains(true)
     }
 
     /// Nothing else on screen asking to be looked at, so a gift or a version's news can
     /// have its turn: the first launch's walkthrough is done, and no card or sheet is up.
     private var isClearForNews: Bool {
-        let sheets = [isEditingSettings, showsCampaign, showsFriends, showsOnline, showsToday, showsWager, showsShop,
-                      showsRules, showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached,
-                      showsWheel, showsUpdate, showsPuzzle, revealedCard != nil]
+        let sheets = [isEditingSettings, showsFriends, showsOnline, showsWager, showsShop, showsRules,
+                      showsLadder, showsWeekly, showsAlbum, asksName, asksCoach, startsCoached, showsWheel,
+                      showsUpdate, showsPuzzle, revealedCard != nil]
         return store.hasSeenRules && finishedSeason == nil && store.finishedChallenge == nil
             && !sheets.contains(true) && store.onlineStatus == nil
     }
@@ -220,13 +216,6 @@ struct LobbyView: View {
                 CampaignView().environment(store)
                     .coversBanner()
             }
-            .sheet(isPresented: $showsToday, onDismiss: doTodayNext) {
-                TodaySheet(store: store, purse: purse, reminders: reminders, puzzleDay: puzzleDay) { action in
-                    todayNext = action
-                    showsToday = false
-                }
-                .coversBanner()
-            }
             .sheet(isPresented: $showsPuzzle) {
                 if let puzzle = DailyPuzzle.on(puzzleDay) {
                     PuzzleSheet(puzzle: puzzle, book: store.puzzleBook, purse: purse,
@@ -249,14 +238,14 @@ struct LobbyView: View {
                 CoachChoiceSheet(dealsNext: startsCoached) { store.assist = $0 }
                     .coversBanner(carries: false)
             }
-            .sheet(isPresented: $showsWager) {
-                WagerSheet(store: store, purse: purse)
-                    .coversBanner()
-            }
             .sheet(isPresented: $showsOnline, onDismiss: {
                 if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
             }) {
                 OnlineSheet(store: store)
+                    .coversBanner()
+            }
+            .sheet(isPresented: $showsWager) {
+                WagerSheet(store: store, purse: purse)
                     .coversBanner()
             }
             .sheet(isPresented: $showsFriends, onDismiss: handleFriendsDismissed) {
@@ -275,25 +264,10 @@ struct LobbyView: View {
         if !asksName, !asksCoach { dealCoachedHandIfAsked() }
     }
 
-    /// The friends sheet opens online tables too, so leaving it stops a search, unless it
-    /// went because a search found somebody.
+    /// The friends sheet opens online tables too, so leaving it stops a search.
     private func handleFriendsDismissed() {
         if store.isBrowsing { store.stopBrowsing() }
         if store.route == .lobby, store.matchFound == nil { store.cancelOnline() }
-    }
-
-    /// What the Today sheet was closed to do. Each takes the whole screen, so it waits for
-    /// the sheet to be down.
-    private func doTodayNext() {
-        guard let action = todayNext else { return }
-        todayNext = nil
-        switch action {
-        case .play: store.playTodaysDeal()
-        case .solve: showsPuzzle = true
-        case .openCard: openDailyCard()
-        case .week: showsWeekly = true
-        case .board: showsLadder = true
-        }
     }
 
     private func handleAppear() {
@@ -329,7 +303,6 @@ struct LobbyView: View {
             if DebugLaunch.ladderOpensOnTheWeek { showsWeekly = true } else { showsLadder = true }
         }
         if DebugLaunch.showsFriends { showsFriends = true }
-        if DebugLaunch.showsToday { showsToday = true }
         if DebugLaunch.showsStakes { showsWager = true }
         if DebugLaunch.showsOnlineSheet || DebugLaunch.showsSeasonBoard { showsOnline = true }
         if DebugLaunch.showsRankedSearch {
@@ -360,7 +333,6 @@ struct LobbyView: View {
         showsWager = false
         showsFriends = false
         showsCampaign = false
-        showsToday = false
     }
 
     /// The sheets a search runs in, put away as soon as it finds somebody. The seating goes on.
@@ -397,8 +369,10 @@ struct LobbyView: View {
     private var column: some View {
         VStack(spacing: 0 * lift) {
             masthead.padding(.top, room.top(lift))
-            doors.padding(.top, room.after(lift) + room.spread)
-            tiles.padding(.top, 10 * lift + room.spread)
+            doors.padding(.top, room.after(lift))
+            goals.padding(.top, 10 * lift)
+            albumDoor.padding(.top, 10 * lift)
+            ladderPeek.padding(.top, 10 * lift)
         }
         .padding(.horizontal, 20 * lift)
         .padding(.bottom, 10 * lift)
@@ -424,7 +398,9 @@ struct LobbyView: View {
                 ScrollView {
                     VStack(spacing: 12 * lift) {
                         doors
-                        tiles
+                        goals
+                        albumDoor
+                        ladderPeek
                     }
                     .padding(.vertical, 12 * lift)
                 }
@@ -582,23 +558,50 @@ struct LobbyView: View {
         .padding(.horizontal, stage.isWide ? 0 : -room.bleed(lift))
     }
 
-    // MARK: The day and the album
+    // MARK: The goals
 
-    /// Today and the album, half a row each: what the day still holds, and the cards to
-    /// collect. The deal, its puzzle, the week and the day's board are all behind Today.
-    private var tiles: some View {
-        HStack(spacing: 10 * lift) {
-            TodayTile(deals: store.dailyBook, day: store.today, puzzle: DailyPuzzle.on(puzzleDay),
-                      puzzles: store.puzzleBook, card: store.dailyCardWaiting(in: purse.purse),
-                      challenges: store.challenges) { showsToday = true }
-            AlbumTile(book: store.albumBook) { showsAlbum = true }
+    /// Today in one panel: the day's deal and the week's bonus, a named line each. The deal
+    /// takes a card of its own on the two days it has more to say, the first ever and the
+    /// walk back from a deal just played, and the panel under it keeps the week.
+    private var goals: some View {
+        VStack(spacing: 10 * lift) {
+            if dealTakesTheRow { todaysDeal }
+            todayPanel
+            if reminders.offerIsDue(store.dailyBook) {
+                ReminderOffer(reminders: reminders)
+                    .padding(.horizontal, 14 * lift)
+                    .padding(.vertical, 10 * lift)
+                    .glassPanel(radius: GlassRadius.control)
+            }
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .sound(trigger: showsToday) { _, open in open ? .tap : nil }
+        .animation(.snappy, value: dealTakesTheRow)
+    }
+
+    /// The card answers the same question for itself, but the lobby needs it before
+    /// laying out the row.
+    private var dealTakesTheRow: Bool {
+        TodaysDealCard.isFull(book: store.dailyBook, day: store.today,
+                              fresh: store.freshDailyDay == store.today)
+    }
+
+    private var todaysDeal: some View {
+        TodaysDealCard(book: store.dailyBook, day: store.today,
+                       best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
+                       fresh: store.freshDailyDay == store.today) { store.playTodaysDeal() }
     }
 
     /// Today, or the day a debug launch rehearses.
     private var puzzleDay: String { DebugLaunch.puzzleDay ?? store.today }
+
+    private var todayPanel: some View {
+        TodayPanel(showsDeal: !dealTakesTheRow, deals: store.dailyBook, day: store.today,
+                   best: store.bestYesterday?.day == store.yesterday ? store.bestYesterday : nil,
+                   puzzle: DailyPuzzle.on(puzzleDay), puzzles: store.puzzleBook,
+                   card: store.dailyCardWaiting(in: purse.purse),
+                   challenges: store.challenges, name: store.playerName, mark: store.seatMark,
+                   cornice: store.cornice, play: { store.playTodaysDeal() },
+                   solve: { showsPuzzle = true }, openCard: openDailyCard, openWeek: { showsWeekly = true })
+    }
 
     /// `-dailyCardWaiting open`: the waiting card tapped, a beat after the lobby is up.
     private func openDebugCard() async {
@@ -616,30 +619,22 @@ struct LobbyView: View {
 
     // MARK: The doors
 
-    /// Two ways to play, each a card across the width: alone, or with people.
+    /// Three ways to play, each across the width: the league, the road, and people you know.
     ///
-    /// There were three doors, the league, the campaign and "Friends & bots", and with the
-    /// day's panel, the album and the board under them a player no longer knew where to tap.
-    /// Then two doors that each opened a sheet, which was one tap too many to a table. Then
-    /// each was its table, with the second way in under the first, as a line and then as a
-    /// smaller button, and it read as a footnote either way. Now each card says at its top who
-    /// is at the table and splits into two tiles of the same size: Campaign and Quick game
-    /// under Solo, Online and Play with friends under Multiplayer. A game saved on this phone
-    /// goes over both until it is played out or thrown away.
+    /// The quick game had a door of its own, and with the league, the campaign and friends
+    /// beside it that was four answers to "what now?" before a card was dealt. It deals from
+    /// the foot of the campaign now, against the same bots, so a player alone is sent down
+    /// the road. A game saved on this phone goes over the three until it is played out or
+    /// thrown away.
     private var doors: some View {
         VStack(spacing: 10 * lift) {
             comebackDoor
-            PlayCard(section: DoorSection(title: "Solo", symbol: "person.fill"),
-                     tint: Palette.seaGlaze.opacity(0.55)) {
-                campaignTile
-                quickGameTile
+            RankedHero(rank: store.rank) { showsOnline = true }
+            CampaignDoor(book: store.campaignBook) { showsCampaign = true }
+            FriendsDoor(run: store.botRunBook.run.wins) {
+                friendsPath = []
+                showsFriends = true
             }
-            PlayCard(section: DoorSection(title: "Multiplayer", symbol: "person.3.fill"),
-                     tint: onlineLeague.map { LeagueMetal.league($0).base.opacity(0.16) }, league: onlineLeague) {
-                onlineTile
-                friendsTile
-            }
-            .padding(.top, stage.isWide ? 0 : room.spread)
             if Self.offersWagers { denariDoor.fixedSize(horizontal: false, vertical: true) }
         }
         // Only on the way open: read as one flag, the close of a sheet would tap too.
@@ -648,127 +643,22 @@ struct LobbyView: View {
         .animation(.spring(duration: 0.35, bounce: 0.15), value: store.connection.ticket)
         // A seat the room has since closed is not offered.
         .task { await store.connection.confirmTicket(with: Ladder.baseURL.map(Relay.init(baseURL:))) }
-        .confirmation(isPresented: Binding(get: { ask != nil }, set: { if !$0 { ask = nil } })) {
-            ask.map(confirmation(for:))
-        }
+        .confirmation(isPresented: $confirmsForget) { forgetConfirmation }
     }
 
-    /// The road through Italy, opening on its map.
-    private var campaignTile: some View {
-        DoorTile(title: "Campaign", action: { showsCampaign = true }) {
-            CampaignSeal(size: 34 * lift)
-        } lines: {
-            CampaignLines(book: store.campaignBook)
+    /// What throwing the saved game away costs: its stake, or the run against the bots.
+    private var forgetConfirmation: Confirmation {
+        let message = if let stake = store.savedGame?.stake {
+            Text("Your stake of \(stake.amount.coins) denari is on that table.")
+        } else {
+            Text("Your run of \(store.runOnSavedGame ?? 0) wins against the bots ends with it.")
         }
-    }
-
-    /// The bots at whichever table the chip at its foot shows, dealt at once. The run against
-    /// them rides on it, so its flames and lines say how the run stands.
-    private var quickGameTile: some View {
-        DoorTile(title: "Quick game", footRoom: 32 * lift, action: dealQuickGame) {
-            HStack(spacing: 6 * lift) {
-                BotFace(tint: Palette.goldLight, size: 32 * lift)
-                if store.botRunBook.run.wins > 0 {
-                    RunFlames(count: store.botRunBook.run.wins, catches: true, scale: lift)
-                        .fixedSize()
-                        .transition(.opacity)
-                        .accessibilityElement()
-                        .accessibilityLabel(Text("\(store.botRunBook.run.wins) wins in a row"))
-                }
-            }
-        } lines: {
-            BotRunLines(run: store.botRunBook.run, level: store.botLevel)
-        }
-        // Its own button over the tile's, so a tap on it only turns the size.
-        .overlay(alignment: .bottomLeading) {
-            QuickTableChip(table: $store.quickTable).padding(10 * lift)
-        }
-    }
-
-    /// The league: the medal and the grade, lit with its run once it is one.
-    private var onlineTile: some View {
-        DoorTile(title: "Online", action: { showsOnline = true }) {
-            HStack(spacing: 6 * lift) {
-                LeagueMedal(league: onlineLeague ?? 0, size: 34 * lift)
-                    .opacity(onlineLeague == nil ? 0.5 : 1)
-                    .grayscale(onlineLeague == nil ? 0.8 : 0)
-                if onlineRun >= BotRun.named {
-                    RunFlames(count: onlineRun, scale: lift)
-                        .fixedSize()
-                        .accessibilityElement()
-                        .accessibilityLabel(Text("\(onlineRun) wins in a row"))
-                }
-            }
-        } lines: {
-            OnlineLines(rank: store.rank)
-        }
-    }
-
-    /// Every way to play people you know.
-    private var friendsTile: some View {
-        DoorTile(title: "Play with friends", opens: true, action: {
-            friendsPath = []
-            showsFriends = true
-        }) {
-            Image(systemName: "person.2.fill")
-                .font(.system(size: 17 * lift, weight: .semibold))
-                .foregroundStyle(Palette.goldLight)
-                .frame(width: 34 * lift, height: 34 * lift)
-                .background { Circle().fill(Palette.ink.opacity(0.28)) }
-        } lines: {
-            TileLine(Text("A code, nearby, or this phone"), lines: 2)
-        }
-    }
-
-    /// The league the Multiplayer card wears, once a ranked game has given one.
-    private var onlineLeague: Int? { OnlineLines.league(store.rank) }
-    /// The league's own run of wins.
-    private var onlineRun: Int { OnlineLines.played(store.rank) ? store.rank?.streak ?? 0 : 0 }
-
-    /// A new quick game is written over the one saved on this phone, and with a run riding
-    /// on that one, dealing afresh is walking out of it. Asked first, with the way back in.
-    private func dealQuickGame() {
-        if store.runOnSavedGame != nil { ask = .dealOverRun } else { store.playQuickGame() }
-    }
-
-    // MARK: Asking first
-
-    /// What the lobby asks before it throws something away with a saved game.
-    private enum Ask {
-        /// The game has denari staked on it.
-        case forgetStake
-        /// The run against the bots is riding on it.
-        case forgetRun
-        /// A new quick game would be written over it, run and all.
-        case dealOverRun
-    }
-
-    private func confirmation(for ask: Ask) -> Confirmation {
-        let run = store.runOnSavedGame ?? 0
-        switch ask {
-        case .forgetStake:
-            return Confirmation(Text("Forget this game?"),
-                                message: Text("Your stake of \(store.savedGame?.stake?.amount.coins ?? 0) denari is on that table."),
-                                actions: [
-                .init(title: Text("Forget it, and lose the stake"), role: .destructive) { forgetSavedGame() },
-                .init(title: Text("Keep it"), role: .cancel),
-            ])
-        case .forgetRun:
-            return Confirmation(Text("Forget this game?"),
-                                message: Text("Your run of \(run) wins against the bots ends with it."),
-                                actions: [
-                .init(title: Text("Forget it, and end the run"), role: .destructive) { forgetSavedGame() },
-                .init(title: Text("Keep it"), role: .cancel),
-            ])
-        case .dealOverRun:
-            return Confirmation(Text("Your run is on the game you left"),
-                                message: Text("Finish it to keep your \(run) wins in a row. A new deal ends the run."),
-                                actions: [
-                .init(title: Text("Resume that game")) { store.resumeSavedGame() },
-                .init(title: Text("Deal a new one"), role: .destructive) { store.playQuickGame() },
-                .init(title: Text("Not now"), role: .cancel),
-            ])
-        }
+        let forget: LocalizedStringKey = store.savedGame?.stake != nil ? "Forget it, and lose the stake"
+                                                                       : "Forget it, and end the run"
+        return Confirmation(Text("Forget this game?"), message: message, actions: [
+            .init(title: Text(forget), role: .destructive) { forgetSavedGame() },
+            .init(title: Text("Keep it"), role: .cancel),
+        ])
     }
 
     /// Off: staking denari on a game is simulated gambling in App Store terms, and Apple
@@ -792,13 +682,7 @@ struct LobbyView: View {
         ResumeDoor(saved: saved) {
             store.resumeSavedGame()
         } forget: {
-            if saved.stake != nil {
-                ask = .forgetStake
-            } else if store.runOnSavedGame != nil {
-                ask = .forgetRun
-            } else {
-                forgetSavedGame()
-            }
+            if saved.stake != nil || store.runOnSavedGame != nil { confirmsForget = true } else { forgetSavedGame() }
         }
         .transition(.move(edge: .top).combined(with: .opacity))
     }
@@ -819,6 +703,21 @@ struct LobbyView: View {
         }
     }
 
+    /// The way into the album, on the lobby rather than three taps down a settings page.
+    ///
+    /// A pack used to arrive as a line of small print on the end-of-game summary and then
+    /// wait, unmentioned, behind a row in Settings — so the one reward the game hands out
+    /// for simply playing was the one nobody found. It is a door now, under the goals that
+    /// fill it, and it wears a count of what is unopened until the album has been looked at.
+    private var albumDoor: some View {
+        AlbumDoor(book: store.albumBook) { showsAlbum = true }
+    }
+
+    /// Today's board as one line: who leads, and the whole board a tap away.
+    private var ladderPeek: some View {
+        LadderPeek(store: store, oneLine: true) { showsLadder = true }
+    }
+
     // MARK: Actions
 
     /// The first hand, dealt once the walkthrough and the name are both out of the way.
@@ -835,8 +734,8 @@ struct LobbyView: View {
         store.playFirstHand()
     }
 
-    /// The lobby's ×: a game thrown away unfinished, which ends a run riding on it.
     private func forgetSavedGame() {
+        // A game against the bots thrown away unfinished ends the run riding on it.
         withAnimation(.spring(duration: 0.35, bounce: 0.15)) { store.walkAwayFromSavedGame() }
     }
 
