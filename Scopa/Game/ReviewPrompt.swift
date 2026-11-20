@@ -4,8 +4,8 @@ import Foundation
 /// for "scopa", so the ask comes at the kindest moment there is: back in the lobby after a
 /// win, at the end of a long sitting, from someone who has played enough to have an opinion.
 ///
-/// The ask is our own card first (`ReviewAskCard`); only a yes goes on, to the App Store's
-/// review page. iOS's own sheet shows at most three times a year, and never on TestFlight.
+/// The ask is iOS's own sheet, stars in place (see `LobbyView.askForReviewShortly`). It shows
+/// at most three times a year and never on TestFlight; the dials below only pick the moment.
 @MainActor
 enum ReviewPrompt {
     // MARK: The dials

@@ -2,6 +2,7 @@ import SwiftUI
 import ScopaCore
 import ScopaRelay
 import ScopaRewards
+import StoreKit
 
 /// The front door: who you are, what is on today, and the ways to sit down.
 ///
@@ -46,7 +47,7 @@ struct LobbyView: View {
     @State private var finishedSeason: Ladder.RankAnswer.Finish?
     @State private var isCollectingSeason = false
     /// The rating ask, after a long sitting that ended in a win. See `ReviewPrompt`.
-    @State private var asksReview = false
+    @Environment(\.requestReview) private var requestReview
     /// The day's wheel, and whether its sheet is up. See `DailyWheel`.
     @State private var wheel = DailyWheel()
     @State private var showsWheel = false
@@ -79,7 +80,7 @@ struct LobbyView: View {
                 if shelf == .shop { showsShop = true } else { showsAlbum = true }
             }
             // After the arrival moment, which it reads, and never over the rating ask.
-            .storeUpdate(isPresented: $showsUpdate, isClear: isClearForNews && !asksReview)
+            .storeUpdate(isPresented: $showsUpdate, isClear: isClearForNews)
             // Over the banner too, as the album's pack opening is.
             .fullScreenCover(isPresented: Binding(get: { revealedCard != nil },
                                                   set: { if !$0 { revealedCard = nil } })) {
@@ -123,8 +124,6 @@ struct LobbyView: View {
         // one that only comes round every few weeks.
         .overlay { if finishedSeason == nil { weekWonOverlay } }
         // Behind both: they are news, and the ask can wait for them to be taken.
-        .overlay { if finishedSeason == nil, store.finishedChallenge == nil { reviewOverlay } }
-        .animation(.spring(duration: 0.45, bounce: 0.2), value: asksReview)
         .animation(.spring(duration: 0.45, bounce: 0.2), value: finishedSeason)
         .animation(.spring(duration: 0.45, bounce: 0.2), value: store.finishedChallenge)
         .onChange(of: store.seasonFinish, initial: true) { _, finish in
@@ -147,17 +146,6 @@ struct LobbyView: View {
                 }
                 .padding(20 * lift)
                 .transition(.scale(scale: 0.92).combined(with: .opacity))
-            }
-        }
-    }
-
-    @ViewBuilder private var reviewOverlay: some View {
-        if asksReview {
-            ZStack {
-                Palette.ink.opacity(0.62).ignoresSafeArea()
-                ReviewAskCard { asksReview = false }
-                    .padding(20 * lift)
-                    .transition(.scale(scale: 0.92).combined(with: .opacity))
             }
         }
     }
@@ -282,11 +270,16 @@ struct LobbyView: View {
         if DebugLaunch.showsRules || !store.hasSeenRules { showsRules = true }
     }
 
-    /// A beat after the lobby is up, so the card lands in the room rather than with it.
+    /// A beat after the lobby is up, iOS's own rating sheet: stars in place, without leaving
+    /// the app. It replaces our own card, which App Review's guideline 5.6.1 disallows and which
+    /// sent a yes off to write a review, where most never did. Called at the moment rather than
+    /// from a button, a sheet Apple holds back (three a year, never on TestFlight) shows
+    /// nothing rather than a dead tap.
     private func askForReviewShortly() {
         Task {
             try? await Task.sleep(for: .milliseconds(900))
-            asksReview = true
+            ReviewPrompt.answered(.later)
+            requestReview()
         }
     }
 
