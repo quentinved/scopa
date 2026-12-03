@@ -12,111 +12,111 @@ import Foundation
 let releaseNotes: [String: [String: String]] = [
     "1.7": [
         "en-US": """
-        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+        Thank you for playing Scopa Bella! A fourth road over the sea, wins in a row against the bots, and two new albums.
 
-        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
-        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro sees your hand, Hugo sits across from you, and the bosses you beat are waiting at the ship's ball.
+        • Quick games against the bots now count your wins in a row: every win pays a little more than the last, and every fifth leaves a pack in the album.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
         • Scopa Bella now speaks Spanish, German and Brazilian Portuguese too.
         """,
 
         "en-GB": """
-        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+        Thank you for playing Scopa Bella! A fourth road over the sea, wins in a row against the bots, and two new albums.
 
-        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
-        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro sees your hand, Hugo sits across from you, and the bosses you beat are waiting at the ship's ball.
+        • Quick games against the bots now count your wins in a row: every win pays a little more than the last, and every fifth leaves a pack in the album.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
         • Scopa Bella now speaks Spanish, German and Brazilian Portuguese too.
         """,
 
         "fr-FR": """
-        Merci de jouer à Scopa Bella ! Un salon plus simple, deux nouveaux albums, et Campione au bout de la route.
+        Merci de jouer à Scopa Bella ! Une quatrième route par-delà la mer, les victoires de suite contre les bots, et deux nouveaux albums.
 
-        • Le salon en deux parties, chacune à un geste d'une table : Solo pour la campagne, avec une partie rapide contre les bots juste en dessous, et Multijoueur pour la ligue en ligne, avec les tables entre amis juste en dessous.
-        • Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner.
+        • Pour ceux qui ont fini la route : dix-huit tables de plus, du quai de Gênes jusqu'à New York. À bord, chaque table est inédite : il baro voit votre main, Hugo s'assoit en face de vous, et les boss déjà battus vous attendent au bal du paquebot.
+        • Les parties rapides contre les bots comptent maintenant vos victoires de suite : chaque victoire rapporte un peu plus que la précédente, et chaque cinquième laisse un paquet dans l'album.
         • Deux albums de plus : Carretto, peint comme une charrette sicilienne avec les paladins pour figures, et Vetrata, un vitrail d'église serti de plomb.
         • Campione est maintenant la dernière étape de la route, avec les points qu'il vous reste à gagner, et le classement de la saison d'un Gran Maestro s'ouvre sur l'onglet Gran Maestro.
         • Scopa Bella parle désormais aussi espagnol, allemand et portugais du Brésil.
         """,
 
         "it": """
-        Grazie di giocare a Scopa Bella! Una sala più semplice, due nuovi album, e Campione in fondo alla strada.
+        Grazie di giocare a Scopa Bella! Una quarta strada oltre il mare, le vittorie di fila contro i bot, e due nuovi album.
 
-        • La sala in due parti, ognuna a un tocco da un tavolo: Da solo per la campagna, con una partita veloce contro i bot subito sotto, e Multigiocatore per la lega online, con i tavoli con gli amici subito sotto.
-        • Oggi tiene la smazzata, il suo enigma e il bonus della settimana, accanto all'album e alle sue carte da collezionare.
+        • Per chi ha finito la strada: diciotto tavoli in più, dal molo di Genova fino a New York. A bordo, ogni tavolo è uno che non hai mai giocato: il baro vede la tua mano, Hugo ti siede di fronte, e i boss che hai battuto ti aspettano al ballo della nave.
+        • Le partite veloci contro i bot ora contano le tue vittorie di fila: ogni vittoria vale un po' più della precedente, e ogni quinta lascia un pacchetto nell'album.
         • Altri due album: Carretto, dipinto come un carretto siciliano con i paladini per figure, e Vetrata, una vetrata di chiesa in vetro e piombo.
         • Campione ora è l'ultima tappa della strada, con i punti che ti mancano, e la classifica della stagione di un Gran Maestro si apre sulla scheda Gran Maestro.
         • Scopa Bella ora parla anche spagnolo, tedesco e portoghese brasiliano.
         """,
 
         "en-AU": """
-        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+        Thank you for playing Scopa Bella! A fourth road over the sea, wins in a row against the bots, and two new albums.
 
-        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
-        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro sees your hand, Hugo sits across from you, and the bosses you beat are waiting at the ship's ball.
+        • Quick games against the bots now count your wins in a row: every win pays a little more than the last, and every fifth leaves a pack in the album.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
         • Scopa Bella now speaks Spanish, German and Brazilian Portuguese too.
         """,
 
         "en-CA": """
-        Thank you for playing Scopa Bella! A simpler lobby, two new albums, and Campione at the end of the road.
+        Thank you for playing Scopa Bella! A fourth road over the sea, wins in a row against the bots, and two new albums.
 
-        • The lobby in two parts, each one tap from a table: Solo for the campaign, with a quick game against the bots just under it, and Multiplayer for the online league, with your friends' tables just under it.
-        • Today keeps the deal, its puzzle and the weekly bonus, beside the album and its cards to collect.
+        • For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro sees your hand, Hugo sits across from you, and the bosses you beat are waiting at the ship's ball.
+        • Quick games against the bots now count your wins in a row: every win pays a little more than the last, and every fifth leaves a pack in the album.
         • Two more albums: Carretto, painted like a Sicilian cart with the paladins for its court, and Vetrata, a church window in leaded glass.
         • Campione is now the last stop on the road, with the points you still need, and a Gran Maestro's season ladder opens on the Gran Maestro tab.
         • Scopa Bella now speaks Spanish, German and Brazilian Portuguese too.
         """,
 
         "fr-CA": """
-        Merci de jouer à Scopa Bella ! Un salon plus simple, deux nouveaux albums, et Campione au bout de la route.
+        Merci de jouer à Scopa Bella ! Une quatrième route par-delà la mer, les victoires de suite contre les bots, et deux nouveaux albums.
 
-        • Le salon en deux parties, chacune à un geste d'une table : Solo pour la campagne, avec une partie rapide contre les bots juste en dessous, et Multijoueur pour la ligue en ligne, avec les tables entre amis juste en dessous.
-        • Aujourd'hui garde la donne, son énigme et le bonus de la semaine, à côté de l'album et de ses cartes à collectionner.
+        • Pour ceux qui ont fini la route : dix-huit tables de plus, du quai de Gênes jusqu'à New York. À bord, chaque table est inédite : il baro voit votre main, Hugo s'assoit en face de vous, et les boss déjà battus vous attendent au bal du paquebot.
+        • Les parties rapides contre les bots comptent maintenant vos victoires de suite : chaque victoire rapporte un peu plus que la précédente, et chaque cinquième laisse un paquet dans l'album.
         • Deux albums de plus : Carretto, peint comme une charrette sicilienne avec les paladins pour figures, et Vetrata, un vitrail d'église serti de plomb.
         • Campione est maintenant la dernière étape de la route, avec les points qu'il vous reste à gagner, et le classement de la saison d'un Gran Maestro s'ouvre sur l'onglet Gran Maestro.
         • Scopa Bella parle désormais aussi espagnol, allemand et portugais du Brésil.
         """,
 
         "es-ES": """
-        ¡Gracias por jugar a Scopa Bella! Ahora en español, con una sala más sencilla, dos álbumes nuevos y Campione al final del camino.
+        ¡Gracias por jugar a Scopa Bella! Ahora en español, con un cuarto camino al otro lado del mar, victorias seguidas contra los bots y dos álbumes nuevos.
 
         • Scopa Bella ya habla español, y también alemán y portugués de Brasil.
-        • La sala en dos partes, cada una a un toque de una mesa: Solo para la campaña, con una partida rápida contra los bots justo debajo, y Multijugador para la liga en línea, con las mesas de tus amigos justo debajo.
-        • Hoy reúne el reparto del día, su acertijo y el bono de la semana, junto al álbum y sus cartas por coleccionar.
+        • Para todos los que terminaron el camino: dieciocho mesas más, del muelle de Genova a Nueva York. A bordo, cada mesa es una que nunca has jugado: il baro ve tu mano, Hugo se sienta frente a ti, y los jefes que venciste te esperan en el baile del barco.
+        • Las partidas rápidas contra los bots ahora cuentan tus victorias seguidas: cada victoria paga un poco más que la anterior, y cada quinta deja un sobre en el álbum.
         • Dos álbumes más: Carretto, pintado como un carro siciliano con los paladines como figuras, y Vetrata, un vitral de iglesia emplomado.
         • Campione es ahora la última parada del camino, con los puntos que aún te faltan, y la clasificación de la temporada de un Gran Maestro se abre en la pestaña Gran Maestro.
         """,
 
         "es-MX": """
-        ¡Gracias por jugar a Scopa Bella! Ahora en español, con una sala más sencilla, dos álbumes nuevos y Campione al final del camino.
+        ¡Gracias por jugar a Scopa Bella! Ahora en español, con un cuarto camino al otro lado del mar, victorias seguidas contra los bots y dos álbumes nuevos.
 
         • Scopa Bella ya habla español, y también alemán y portugués de Brasil.
-        • La sala en dos partes, cada una a un toque de una mesa: Solo para la campaña, con una partida rápida contra los bots justo debajo, y Multijugador para la liga en línea, con las mesas de tus amigos justo debajo.
-        • Hoy reúne el reparto del día, su acertijo y el bono de la semana, junto al álbum y sus cartas por coleccionar.
+        • Para todos los que terminaron el camino: dieciocho mesas más, del muelle de Genova a Nueva York. A bordo, cada mesa es una que nunca has jugado: il baro ve tu mano, Hugo se sienta frente a ti, y los jefes que venciste te esperan en el baile del barco.
+        • Las partidas rápidas contra los bots ahora cuentan tus victorias seguidas: cada victoria paga un poco más que la anterior, y cada quinta deja un sobre en el álbum.
         • Dos álbumes más: Carretto, pintado como un carro siciliano con los paladines como figuras, y Vetrata, un vitral de iglesia emplomado.
         • Campione es ahora la última parada del camino, con los puntos que aún te faltan, y la clasificación de la temporada de un Gran Maestro se abre en la pestaña Gran Maestro.
         """,
 
         "de-DE": """
-        Danke, dass du Scopa Bella spielst! Jetzt auf Deutsch, mit einer einfacheren Lobby, zwei neuen Alben und Campione am Ende der Reise.
+        Danke, dass du Scopa Bella spielst! Jetzt auf Deutsch, mit einer vierten Reise übers Meer, Siegen in Folge gegen die Bots und zwei neuen Alben.
 
         • Scopa Bella spricht jetzt Deutsch, dazu Spanisch und brasilianisches Portugiesisch.
-        • Die Lobby in zwei Teilen, jeder einen Tipp von einem Tisch entfernt: Solo für die Kampagne, mit einer schnellen Partie gegen die Bots direkt darunter, und Mehrspieler für die Online-Liga, mit den Tischen deiner Freunde direkt darunter.
-        • Heute vereint die Karten des Tages, ihr Rätsel und den Wochenbonus, neben dem Album und seinen Karten zum Sammeln.
+        • Für alle, die die Reise beendet haben: achtzehn weitere Tische, vom Kai in Genova bis nach New York. An Bord ist jeder Tisch einer, den du noch nie gespielt hast: Il baro sieht dein Blatt, Hugo sitzt dir gegenüber, und die Bosse, die du geschlagen hast, warten auf dem Ball an Bord.
+        • Schnelle Partien gegen die Bots zählen jetzt deine Siege in Folge: Jeder Sieg bringt etwas mehr als der vorige, und jeder fünfte legt ein Päckchen ins Album.
         • Zwei weitere Alben: Carretto, bemalt wie ein sizilianischer Karren, mit den Paladinen als Bildkarten, und Vetrata, ein Kirchenfenster aus Bleiglas.
         • Campione ist jetzt die letzte Station der Reise, mit den Punkten, die dir noch fehlen, und die Saison-Rangliste eines Gran Maestro öffnet sich im Tab Gran Maestro.
         """,
 
         "pt-BR": """
-        Obrigado por jogar Scopa Bella! Agora em português, com um salão mais simples, dois álbuns novos e Campione no fim da estrada.
+        Obrigado por jogar Scopa Bella! Agora em português, com uma quarta estrada além-mar, vitórias seguidas contra os bots e dois álbuns novos.
 
         • O Scopa Bella agora fala português do Brasil, além de espanhol e alemão.
-        • O salão em duas partes, cada uma a um toque de uma mesa: Solo para a campanha, com uma partida rápida contra os bots logo abaixo, e Multijogador para a liga online, com as mesas dos seus amigos logo abaixo.
-        • Hoje reúne as cartas do dia, o desafio delas e o bônus da semana, ao lado do álbum e das cartas para colecionar.
+        • Para quem terminou a estrada: mais dezoito mesas, do cais de Genova até Nova York. A bordo, cada mesa é uma que você nunca jogou: il baro vê a sua mão, Hugo senta à sua frente, e os chefões que você venceu esperam no baile do navio.
+        • As partidas rápidas contra os bots agora contam suas vitórias seguidas: cada vitória paga um pouco mais que a anterior, e cada quinta deixa um pacote no álbum.
         • Mais dois álbuns: Carretto, pintado como uma carroça siciliana com os paladinos como figuras, e Vetrata, um vitral de igreja com chumbo.
         • Campione agora é a última parada da estrada, com os pontos que ainda faltam, e o ranking da temporada de um Gran Maestro abre na aba Gran Maestro.
         """,

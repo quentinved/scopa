@@ -6,6 +6,12 @@
       "version": "1.7",
       "notes": [
         {
+          "art": "journey",
+          "only": "ios",
+          "title": "Over the sea",
+          "body": "For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro, who sees your hand, Hugo across the table, a ball where the bosses you beat are waiting. Then La Merica, and the road as it always was."
+        },
+        {
           "art": "botRun",
           "only": "ios",
           "title": "Wins in a row",
