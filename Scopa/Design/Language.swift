@@ -7,7 +7,7 @@ import SwiftUI
 ///
 /// `system` follows the phone. The rest override it for this app alone.
 enum Language: String, CaseIterable, Codable, Sendable, Identifiable {
-    case system, english, french, italian
+    case system, english, french, italian, spanish, german, portuguese
 
     static let `default` = Language.system
 
@@ -20,6 +20,9 @@ enum Language: String, CaseIterable, Codable, Sendable, Identifiable {
         case .english: Locale(identifier: "en")
         case .french: Locale(identifier: "fr")
         case .italian: Locale(identifier: "it")
+        case .spanish: Locale(identifier: "es")
+        case .german: Locale(identifier: "de")
+        case .portuguese: Locale(identifier: "pt-BR")
         }
     }
 
@@ -30,6 +33,9 @@ enum Language: String, CaseIterable, Codable, Sendable, Identifiable {
         case .english: "English"
         case .french: "Français"
         case .italian: "Italiano"
+        case .spanish: "Español"
+        case .german: "Deutsch"
+        case .portuguese: "Português"
         }
     }
 }

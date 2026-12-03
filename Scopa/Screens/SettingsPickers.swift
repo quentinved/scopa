@@ -9,6 +9,9 @@ struct ChipPicker<Option: Hashable, Label: View>: View {
     let options: [Option]
     @Binding var selection: Option
     var explanation: LocalizedStringKey?
+    /// Chips per row. Past it they wrap, the last row padded so every chip keeps one width:
+    /// seven languages in one row left each chip too narrow for its name.
+    var perRow: Int = .max
     @ViewBuilder var label: (Option) -> Label
 
     var body: some View {
@@ -16,10 +19,19 @@ struct ChipPicker<Option: Hashable, Label: View>: View {
             Text(title)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Palette.onTable)
-            HStack(spacing: 6) {
-                ForEach(options, id: \.self) { option in
-                    Button { selection = option } label: { chip(option) }
-                        .buttonStyle(.plain)
+            VStack(spacing: 6) {
+                ForEach(rows.indices, id: \.self) { row in
+                    HStack(spacing: 6) {
+                        ForEach(rows[row], id: \.self) { option in
+                            Button { selection = option } label: { chip(option) }
+                                .buttonStyle(.plain)
+                        }
+                        if rows.count > 1 {
+                            ForEach(rows[row].count..<min(perRow, options.count), id: \.self) { _ in
+                                Color.clear.frame(maxWidth: .infinity, minHeight: 36)
+                            }
+                        }
+                    }
                 }
             }
             if let explanation {
@@ -35,6 +47,12 @@ struct ChipPicker<Option: Hashable, Label: View>: View {
         .animation(.spring(duration: 0.35, bounce: 0.2), value: selection)
         .sensoryFeedback(.selection, trigger: selection)
         .sound(.toggle, trigger: selection)
+    }
+
+    private var rows: [[Option]] {
+        stride(from: 0, to: options.count, by: max(1, min(perRow, options.count))).map {
+            Array(options[$0..<min($0 + perRow, options.count)])
+        }
     }
 
     private func chip(_ option: Option) -> some View {
@@ -113,8 +131,9 @@ struct LanguagePicker: View {
     @Binding var language: Language
 
     var body: some View {
-        ChipPicker(title: "Language", options: Language.allCases, selection: $language) { option in
-            Text(verbatim: option.title)
+        ChipPicker(title: "Language", options: Language.allCases, selection: $language, perRow: 4) { option in
+            // The languages are named in their own; "System" is said in the one on screen.
+            if option == .system { Text("System") } else { Text(verbatim: option.title) }
         }
     }
 }

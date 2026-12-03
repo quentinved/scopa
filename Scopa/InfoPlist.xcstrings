@@ -1,0 +1,145 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "NSGKFriendListUsageDescription" : {
+      "comment" : "Asked before the ranked duo lists Game Center friends",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um aus deinen Game-Center-Freunden einen Partner für ein Ranglisten-Duo zu wählen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To pick a partner for a ranked duo from your Game Center friends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para elegir entre tus amigos de Game Center un compañero para el dúo en clasificatoria."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour choisir un partenaire de duo classé parmi vos amis Game Center."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per scegliere tra i tuoi amici Game Center un compagno per il duo in classificata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para escolher entre seus amigos do Game Center um parceiro para a dupla ranqueada."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Asked before Nearby looks for tables on the same Wi-Fi",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa nutzt das lokale Netzwerk, um Tische in der Nähe zu finden und ihnen beizutreten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa uses the local network to find and join nearby tables."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa usa la red local para encontrar mesas cercanas y unirse a ellas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa utilise le réseau local pour trouver et rejoindre les tables à proximité."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa usa la rete locale per trovare e raggiungere i tavoli qui vicino."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Scopa usa a rede local para encontrar mesas por perto e entrar nelas."
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription" : {
+      "comment" : "The App Tracking Transparency prompt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa fragt nur, damit die Werbung, die das Spiel kostenlos hält, zu dir passt, statt zufällig zu sein. Sag Nein, und das Spiel bleibt genau gleich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa only asks so the ads that keep it free can be relevant rather than random. Say no and the game plays exactly the same."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa solo lo pide para que los anuncios que lo mantienen gratis sean relevantes en vez de aleatorios. Si dices que no, el juego funciona exactamente igual."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa ne le demande que pour que les publicités qui le gardent gratuit soient pertinentes plutôt qu'au hasard. Refusez, et le jeu reste exactement le même."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scopa te lo chiede solo perché la pubblicità che lo tiene gratuito sia pertinente anziché casuale. Se dici di no, il gioco resta esattamente uguale."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Scopa só pergunta para que os anúncios que o mantêm gratuito sejam relevantes em vez de aleatórios. Se você disser não, o jogo continua exatamente igual."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

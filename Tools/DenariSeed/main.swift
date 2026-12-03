@@ -30,6 +30,9 @@ func amount(_ denari: Int, in locale: String) -> String {
 
 func purchase(_ bag: (id: String, title: String, denari: Int, price: String)) -> Purchase {
     let en = amount(bag.denari, in: "en_US"), fr = amount(bag.denari, in: "fr_FR"), it = amount(bag.denari, in: "it_IT")
+    let au = amount(bag.denari, in: "en_AU"), ca = amount(bag.denari, in: "en_CA"), qc = amount(bag.denari, in: "fr_CA")
+    let es = amount(bag.denari, in: "es_ES"), mx = amount(bag.denari, in: "es_MX")
+    let de = amount(bag.denari, in: "de_DE"), br = amount(bag.denari, in: "pt_BR")
     return Purchase(
         productID: "com.quentinvedrenne.scopa.denari.\(bag.id)",
         referenceName: "Denari · \(bag.title) (\(en))",
@@ -40,6 +43,13 @@ func purchase(_ bag: (id: String, title: String, denari: Int, price: String)) ->
             ("en-GB", "\(bag.title) · \(en) denari", "\(en) denari, straight into your purse."),
             ("fr-FR", "\(bag.title) · \(fr) deniers", "\(fr) deniers, droit dans votre bourse."),
             ("it", "\(bag.title) · \(it) denari", "\(it) denari, dritti nel borsellino."),
+            ("en-AU", "\(bag.title) · \(au) denari", "\(au) denari, straight into your purse."),
+            ("en-CA", "\(bag.title) · \(ca) denari", "\(ca) denari, straight into your purse."),
+            ("fr-CA", "\(bag.title) · \(qc) deniers", "\(qc) deniers, droit dans votre bourse."),
+            ("es-ES", "\(bag.title) · \(es) denari", "\(es) denari, directos a tu monedero."),
+            ("es-MX", "\(bag.title) · \(mx) denari", "\(mx) denari, directos a tu monedero."),
+            ("de-DE", "\(bag.title) · \(de) Denari", "\(de) Denari, direkt in deinen Geldbeutel."),
+            ("pt-BR", "\(bag.title) · \(br) denari", "\(br) denari, direto na sua carteira."),
         ],
         basePrice: bag.price,
         withheld: ["BEL", "NLD"])

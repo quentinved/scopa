@@ -6,13 +6,14 @@
 #   Tools/shoot-screenshots.sh <Scopa.app> "<simulator name>" <output directory> [languages]
 #
 # Apple wants one 6.9" iPhone set and, because the app runs on iPad, one 13" iPad set. The
-# languages default to the three the app speaks, and each one lands in its own subdirectory
-# named for the App Store locale it belongs to.
+# languages default to the six the app speaks, and each one lands in its own subdirectory
+# named for the App Store locale it belongs to. en-GB, en-AU, en-CA, fr-CA and es-MX are
+# not shot: Tools/frame-screenshots.sh frames them from en-US, fr-FR and es-ES.
 set -e
 app=$1
 device=$2
 out=$3
-languages=${4:-"en-US fr-FR it"}
+languages=${4:-"en-US fr-FR it es-ES de-DE pt-BR"}
 bundle=com.quentinvedrenne.scopa
 [ -n "$app" ] && [ -n "$device" ] && [ -n "$out" ] || {
     echo "usage: shoot-screenshots.sh <Scopa.app> <simulator name> <output directory>" >&2
@@ -103,6 +104,9 @@ for locale in $languages; do
         en-US) language=en; region=en_US ;;
         fr-FR) language=fr; region=fr_FR ;;
         it)    language=it; region=it_IT ;;
+        es-ES) language=es; region=es_ES ;;
+        de-DE) language=de; region=de_DE ;;
+        pt-BR) language=pt-BR; region=pt_BR ;;
         *)     language=${locale%%-*}; region=$(echo "$locale" | tr - _) ;;
     esac
 

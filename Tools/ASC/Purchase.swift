@@ -32,6 +32,15 @@ extension Purchase {
         }
     }
 
+    /// The product already made, for a pass that only adds names (`--names`). Never creates one.
+    func known(among existing: [[String: Any]]) -> String {
+        guard let known = existing.first(where: { ASC.attributes($0)["productId"] as? String == productID }) else {
+            ASC.fail("\(productID) does not exist yet: run without --names first")
+        }
+        print("  \(productID): names only (\(ASC.attributes(known)["state"] as? String ?? "?"))")
+        return ASC.id(known)
+    }
+
     /// Every in-app purchase the app has, to find one already made.
     static func existing(appID: String) -> [[String: Any]] {
         ASC.many(ASC.call("GET", "/v1/apps/\(appID)/inAppPurchasesV2?limit=200"))
@@ -65,6 +74,13 @@ extension Purchase {
             let text: [String: Any] = ["name": wording.name, "description": wording.description]
             if let existing = localizations.first(where: { ASC.attributes($0)["locale"] as? String == wording.locale }) {
                 let id = ASC.id(existing)
+                // An approved purchase's names are ACTIVE and refuse any PATCH, even an
+                // identical one, so the ones already right are left alone.
+                let current = ASC.attributes(existing)
+                if current["name"] as? String == wording.name, current["description"] as? String == wording.description {
+                    print("    \(wording.locale): unchanged")
+                    continue
+                }
                 ASC.call("PATCH", "/v1/inAppPurchaseLocalizations/\(id)",
                     ["data": ["type": "inAppPurchaseLocalizations", "id": id, "attributes": text]])
                 print("    \(wording.locale): updated")

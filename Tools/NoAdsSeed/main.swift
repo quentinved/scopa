@@ -19,20 +19,42 @@ let noAds = Purchase(
     wordings: [
         ("en-US", "Scopa without ads", "No banner and no ad between games."),
         ("en-GB", "Scopa without ads", "No banner and no ad between games."),
+        ("en-AU", "Scopa without ads", "No banner and no ad between games."),
+        ("en-CA", "Scopa without ads", "No banner and no ad between games."),
         ("fr-FR", "Scopa sans pub", "Ni bannière ni pub entre les parties."),
+        ("fr-CA", "Scopa sans pub", "Ni bannière ni pub entre les parties."),
         ("it", "Scopa senza pubblicità", "Niente banner né pubblicità tra le partite."),
+        ("es-ES", "Scopa sin anuncios", "Sin banner ni anuncios entre partidas."),
+        ("es-MX", "Scopa sin anuncios", "Sin banner ni anuncios entre partidas."),
+        ("de-DE", "Scopa ohne Werbung", "Kein Banner, keine Werbung zwischen Partien."),
+        ("pt-BR", "Scopa sem anúncios", "Sem banner nem anúncios entre as partidas."),
     ],
     basePrice: "2.99")
 noAds.checkWordings()
 
-let arguments = CommandLine.arguments
-guard arguments.count == 4 else { ASC.fail("usage: seed-no-ads <bundle id> <review screenshot> <promotional image>") }
+// --check prints the names and stops; --names sends the names and descriptions only (a
+// language added to the listing) and leaves the product, its price, its storefronts and its
+// pictures exactly as they are.
+let flags = Set(CommandLine.arguments.dropFirst().filter { $0.hasPrefix("--") })
+let arguments = CommandLine.arguments.filter { !$0.hasPrefix("--") }
+if flags.contains("--check") {
+    for wording in noAds.wordings { print("  \(wording.locale): \(wording.name) | \(wording.description)") }
+    print("\(noAds.wordings.count) languages within Apple's limits")
+    exit(0)
+}
+guard arguments.count == 4 else { ASC.fail("usage: seed-no-ads <bundle id> <review screenshot> <promotional image> [--names | --check]") }
 let bundleID = arguments[1]
 let screenshot = URL(fileURLWithPath: arguments[2])
 let promo = URL(fileURLWithPath: arguments[3])
 
 let app = ASC.app(bundleID: bundleID)
 print("\(app.name) (\(bundleID))")
+
+if flags.contains("--names") {
+    noAds.localize(noAds.known(among: Purchase.existing(appID: app.id)))
+    print("names only: price, storefronts and pictures left alone")
+    exit(0)
+}
 
 let purchaseID = noAds.upsert(appID: app.id, among: Purchase.existing(appID: app.id))
 noAds.localize(purchaseID)

@@ -175,7 +175,7 @@ struct SettingsSheet: View {
             Rule()
             BotPicker(level: $store.botLevel)
             Rule()
-            LanguagePicker(language: $store.language)
+            LanguagePicker(language: $store.language).id("language")
         }
     }
 

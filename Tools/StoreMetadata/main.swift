@@ -9,9 +9,10 @@ import Foundation
 // Idempotent, like the achievement seeder: a locale that is already there is updated, one
 // that is missing is added. It never submits anything for review.
 
-let arguments = CommandLine.arguments
-guard arguments.count == 2 else { ASC.fail("usage: push-metadata <bundle id>") }
-let bundleID = arguments[1]
+let arguments = Array(CommandLine.arguments.dropFirst())
+let checking = arguments.contains("--check")
+guard checking || arguments.count == 1 else { ASC.fail("usage: push-metadata <bundle id> | --check") }
+let bundleID = arguments.first { !$0.hasPrefix("--") } ?? ""
 let supportURL = ASC.environment["SCOPA_SUPPORT_URL"] ?? defaultSupportURL
 
 // Checked before the first call: Apple refuses an over-long field only once the locales
@@ -23,6 +24,45 @@ for listing in listings {
     for (field, value, limit) in limits where value.count > limit {
         ASC.fail("\(listing.locale) \(field) is \(value.count) characters, over \(limit)")
     }
+    for (field, value) in [("name", listing.name), ("subtitle", listing.subtitle),
+                           ("keywords", listing.keywords), ("description", listing.description)] where value.isEmpty {
+        ASC.fail("\(listing.locale) \(field) is empty")
+    }
+}
+if Set(listings.map(\.locale)).count != listings.count { ASC.fail("a locale is listed twice") }
+
+// What search makes of the keywords: a word already in the name or subtitle is a wasted slot,
+// and Apple asks for no "app", no "free" and no space after a comma.
+func words(_ text: String) -> [String] {
+    text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }
+}
+let banned: Set<String> = ["app", "apps", "free", "gratis", "gratuit", "gratuito", "kostenlos", "gratuita"]
+for listing in listings {
+    if listing.keywords.contains(", ") || listing.keywords.hasPrefix(" ") || listing.keywords.hasSuffix(" ") {
+        ASC.fail("\(listing.locale) keywords: no spaces around the commas")
+    }
+    let keywordWords = words(listing.keywords)
+    if let word = keywordWords.first(where: banned.contains) {
+        ASC.fail("\(listing.locale) keywords: \"\(word)\" is not allowed")
+    }
+    let shown = Set(words(listing.name + " " + listing.subtitle))
+    let wasted = keywordWords.filter { word in
+        shown.contains(word) || shown.contains(word + "s") || (word.hasSuffix("s") && shown.contains(String(word.dropLast())))
+    }
+    let repeated = Dictionary(grouping: listing.keywords.split(separator: ","), by: { $0.lowercased() }).filter { $0.value.count > 1 }.keys
+    let notes = (wasted.isEmpty ? [] : ["already in the name or subtitle: \(wasted.joined(separator: ", "))"])
+        + (repeated.isEmpty ? [] : ["listed twice: \(repeated.joined(separator: ", "))"])
+    if checking {
+        print("\(listing.locale): name \(listing.name.count)/30, subtitle \(listing.subtitle.count)/30, "
+              + "keywords \(listing.keywords.count)/100, promo \(listing.promotional.count)/170, "
+              + "description \(listing.description.count)/4000"
+              + (notes.isEmpty ? "" : "\n  warning: " + notes.joined(separator: "; ")))
+    }
+}
+if checking {
+    print("\(listings.count) locales within Apple's limits")
+    exit(0)
 }
 
 let app = ASC.app(bundleID: bundleID)
@@ -101,9 +141,26 @@ let declaration: [String: Any] = [
     "parentalControls": false,
     "ageAssurance": false,
 ]
-ASC.call("PATCH", "/v1/ageRatingDeclarations/\(infoID)", [
-    "data": ["type": "ageRatingDeclarations", "id": infoID, "attributes": declaration],
-])
+// Sent only when an answer differs from what App Store Connect holds, so pushing the listing
+// for a new language never touches the rating.
+let answered = ASC.attributes(ASC.one(ASC.call("GET", "/v1/appInfos/\(infoID)/ageRatingDeclaration")))
+func said(_ value: Any?) -> String {
+    switch value {
+    case let flag as Bool: flag ? "1" : "0"
+    case let number as NSNumber: number.stringValue
+    case let text as String: text
+    default: "nil"
+    }
+}
+let changed = declaration.keys.sorted().filter { said(declaration[$0]) != said(answered[$0]) }
+if changed.isEmpty {
+    print("  age rating: answers unchanged")
+} else {
+    ASC.call("PATCH", "/v1/ageRatingDeclarations/\(infoID)", [
+        "data": ["type": "ageRatingDeclarations", "id": infoID, "attributes": declaration],
+    ])
+    print("  age rating: answered again (\(changed.joined(separator: ", ")))")
+}
 let rated = ASC.attributes(ASC.one(ASC.call("GET", "/v1/appInfos/\(infoID)")))
 print("  age rating: \(rated["appStoreAgeRating"] as? String ?? "not computed yet")")
 

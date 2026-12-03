@@ -21,7 +21,7 @@ it, iOS reads past the field.
 A tagline, a table's `line` or a page's title and body is a String Catalog key: the English text itself, looked up in
 `Scopa/Localizable.xcstrings`. No Swift literal names those keys any more, so in the catalog each one is
 marked `"extractionState" : "manual"`. Xcode then never flags it stale or drops it in a cleanup. To add
-one, add the entry by hand (Xcode: + in the catalog, or copy a neighbour), fill in `fr` and `it`, and
+one, add the entry by hand (Xcode: + in the catalog, or copy a neighbour), fill in `fr`, `it`, `es`, `de` and `pt-BR` (`Tools/check-strings.sh` names a missing one), and
 keep it manual. Place and opponent names are shown as they are, in every language, and need no entry.
 Android's tests fail if a key is missing, untranslated or not manual.
 

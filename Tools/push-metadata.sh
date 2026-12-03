@@ -4,6 +4,8 @@
 # Needs the same App Store Connect API key as Tools/seed-achievements.sh, read from .env
 # (`whisper-secrets pull`) or the environment.
 #
+# `--check` checks every locale against Apple's limits and the keyword rules, offline.
+#
 # SCOPA_SUPPORT_URL overrides the support link, SCOPA_CONTACT_PHONE adds the review
 # contact number, and SCOPA_VERSION=1.0.1 opens that version when the app is live and none
 # is being prepared. Nothing here submits the app for review.
@@ -19,4 +21,8 @@ swiftc -O -swift-version 5 \
     "$root/Tools/ASC/Client.swift" \
     "$root/Tools/StoreMetadata/copy.swift" \
     "$root/Tools/StoreMetadata/main.swift"
-"$build/push-metadata" "$bundle"
+if [ "${1:-}" = "--check" ]; then
+    "$build/push-metadata" --check
+else
+    "$build/push-metadata" "$bundle"
+fi

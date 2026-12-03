@@ -6,8 +6,11 @@
 #   ./Tools/package-app.sh --method ad-hoc     # .ipa for registered UDIDs (paid account)
 #   ./Tools/package-app.sh --method app-store-connect  # .ipa to upload for TestFlight
 #   ./Tools/package-app.sh --method simulator  # .app.zip, drag onto a Simulator
+#   ./Tools/package-app.sh --upload            # archive and send it to App Store Connect
+#                                              # (TestFlight), signed with the .env key
 #
-# Output lands in dist/.
+# Output lands in dist/. Run it through `./Tools/dev.sh testflight`, which queues it behind
+# the shared build lock and numbers the build.
 
 set -euo pipefail
 
@@ -20,12 +23,14 @@ METHOD="development"
 TEAM="${DEVELOPMENT_TEAM:-7WBNUC3KR9}"
 DIST="dist"
 DERIVED="build/package"
+DESTINATION="export"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --method) METHOD="$2"; shift 2 ;;
     --team)   TEAM="$2";   shift 2 ;;
     --config) CONFIG="$2"; shift 2 ;;
+    --upload) METHOD="app-store-connect"; DESTINATION="upload"; shift ;;
     -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
@@ -37,6 +42,13 @@ mkdir -p "$DIST"
 # the environment, Xcode signs through the cloud instead. BUILD_NUMBER overrides the
 # project's, since every upload to App Store Connect needs a higher one.
 AUTH=()
+if [[ "$DESTINATION" == upload ]]; then
+  # The store tools' key, from .env (`whisper-secrets pull`): the upload signs in with it.
+  root=$(pwd)
+  . Tools/asc-env.sh
+  [[ -n "${ASC_KEY:-}" && -n "${ASC_KEY_ID:-}" && -n "${ASC_ISSUER_ID:-}" ]] ||
+    { echo "set ASC_KEY, ASC_KEY_ID and ASC_ISSUER_ID (see .env)" >&2; exit 1; }
+fi
 if [[ -n "${ASC_KEY:-}" ]]; then
   AUTH=(-authenticationKeyPath "$ASC_KEY" -authenticationKeyID "$ASC_KEY_ID"
         -authenticationKeyIssuerID "$ASC_ISSUER_ID")
@@ -162,7 +174,8 @@ cat > "$OPTS" <<PLIST
   <key>method</key><string>$EXPORT_METHOD</string>
   <key>teamID</key><string>$TEAM</string>
   <key>signingStyle</key><string>automatic</string>
-  <key>destination</key><string>export</string>
+  <key>destination</key><string>$DESTINATION</string>
+  <key>manageAppVersionAndBuildNumber</key><false/>
   <key>stripSwiftSymbols</key><true/>
   <key>compileBitcode</key><false/>
 </dict>
@@ -170,7 +183,11 @@ cat > "$OPTS" <<PLIST
 PLIST
 
 rm -f "$DIST"/*.ipa
-echo "==> Exporting .ipa"
+if [[ "$DESTINATION" == upload ]]; then
+  echo "==> Uploading to App Store Connect"
+else
+  echo "==> Exporting .ipa"
+fi
 xcodebuild -exportArchive \
   -archivePath "$ARCHIVE" \
   -exportPath "$DIST" \
@@ -178,6 +195,11 @@ xcodebuild -exportArchive \
   -allowProvisioningUpdates ${AUTH[@]+"${AUTH[@]}"} | tail -5
 
 echo
+if [[ "$DESTINATION" == upload ]]; then
+  echo "    Uploaded. App Store Connect processes it for a few minutes; then"
+  echo "    Tools/attach-build.sh <version> <build> puts it on the version being prepared."
+  exit 0
+fi
 ls -lh "$DIST"/*.ipa
 case "$METHOD" in
   development)

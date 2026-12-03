@@ -89,13 +89,16 @@ Not collected: code-word table traffic (relayed in real time, not kept) and Near
 - [ ] **Build**: upload `dist/Scopa.ipa` (Transporter or `xcrun altool`) and select it.
       Export compliance is already answered by `ITSAppUsesNonExemptEncryption = NO`.
 - [ ] **Screenshots**: 6.9" iPhone and 13" iPad (the target is universal, so iPad is
-      required) × 3 languages × 7 shots. Take them with `Tools/dev.sh screenshots` (queues
-      behind the build and simulator locks, shoots on iOS 26 — iPhone 17 Pro Max and iPad
-      Pro 13-inch (M5) — and keeps the previous set as `Artwork/Screenshots-old-<date>`).
+      required) × 11 store locales × 10 frames. Take them with `Tools/dev.sh screenshots`
+      (queues behind the build and simulator locks, shoots the six languages the app speaks
+      — en-US, fr-FR, it, es-ES, de-DE, pt-BR — on iOS 26 — iPhone 17 Pro Max and iPad Pro
+      13-inch (M5) — and keeps the previous set as `Artwork/Screenshots-old-<date>`).
       Look through every shot, caption and frame them with `Tools/frame-screenshots.sh`
       (captions in `Tools/ScreenshotFramer/captions.swift`, output in
-      `Artwork/StoreScreenshots`, en-GB framed from the en-US shots), then upload with
-      `Tools/push-screenshots.sh`.
+      `Artwork/StoreScreenshots`; en-GB, en-AU and en-CA are framed from the en-US shots,
+      fr-CA from fr-FR and es-MX from es-ES, `borrowedShots` in the captions file), look at
+      every framed one, then upload with `Tools/push-screenshots.sh`, which replaces each
+      locale's set with what is on disk.
 - [ ] **Build is current**: `dist/Scopa.ipa` must be re-archived after the last code change
       (`Tools/package-app.sh --method app-store-connect`). The 18 September one predates
       a hundred changed source files.

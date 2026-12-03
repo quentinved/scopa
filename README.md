@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
   <img src="https://img.shields.io/badge/SwiftUI-0A84FF?logo=swift&logoColor=white" alt="SwiftUI">
   <img src="https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers and D1">
-  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20IT-2E7D32" alt="English, French, Italian">
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20FR%20%C2%B7%20IT%20%C2%B7%20ES%20%C2%B7%20DE%20%C2%B7%20PT-2E7D32" alt="English, French, Italian, Spanish, German, Brazilian Portuguese">
 </p>
 
 <p align="center">
@@ -51,8 +51,8 @@ dependency-free Swift packages, and a small Cloudflare Worker handles the online
   day, and a monthly season has leagues and divisions.
 - **Denari**, an in-game currency earned by playing and spent on card styles, cloths and
   reactions. No real-money purchases.
-- **Thirteen Game Center achievements**, three languages (English, French, Italian), and all
-  music and sound effects synthesised from code.
+- **Thirteen Game Center achievements**, six languages (English, French, Italian, Spanish,
+  German, Brazilian Portuguese), and all music and sound effects synthesised from code.
 
 ## Tech stack
 

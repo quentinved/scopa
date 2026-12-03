@@ -24,8 +24,10 @@ struct Badge {
     let words: [String: Wording]   // locale → what it says
 }
 
-/// The same three languages the App Store listing speaks.
-let locales = ["en-US", "fr-FR", "it"]
+/// The six languages the app speaks. Latin American Spanish reads the Spanish wording;
+/// Game Center falls back to the language for en-GB, en-AU, en-CA and fr-CA.
+let locales = ["en-US", "fr-FR", "it", "es-ES", "es-MX", "de-DE", "pt-BR"]
+let sameWords = ["es-MX": "es-ES"]
 
 let catalogue: [Badge] = [
     Badge(id: "first_scopa", reference: "First Scopa", points: 5, words: [
@@ -38,6 +40,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Scopa!",
                       before: "Fai scopa per la prima volta.",
                       after: "Hai spazzato il tavolo."),
+        "es-ES": Wording(title: "¡Scopa!",
+                            before: "Barre la mesa por primera vez.",
+                            after: "Barriste la mesa."),
+        "de-DE": Wording(title: "Scopa!",
+                            before: "Räum den Tisch zum ersten Mal ab.",
+                            after: "Du hast den Tisch abgeräumt."),
+        "pt-BR": Wording(title: "Scopa!",
+                            before: "Limpe a mesa pela primeira vez.",
+                            after: "Você limpou a mesa."),
     ]),
     Badge(id: "scope_50", reference: "Fifty Scope", points: 50, words: [
         "en-US": Wording(title: "The Broom",
@@ -49,6 +60,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "La Scopa",
                       before: "Fai scopa 50 volte.",
                       after: "Cinquanta tavoli spazzati."),
+        "es-ES": Wording(title: "La Escoba",
+                            before: "Barre la mesa 50 veces.",
+                            after: "Cincuenta mesas barridas."),
+        "de-DE": Wording(title: "Der Besen",
+                            before: "Räum den Tisch 50-mal ab.",
+                            after: "Fünfzig Tische abgeräumt."),
+        "pt-BR": Wording(title: "A Vassoura",
+                            before: "Limpe a mesa 50 vezes.",
+                            after: "Cinquenta mesas limpas."),
     ]),
     Badge(id: "first_settebello", reference: "First Settebello", points: 5, words: [
         "en-US": Wording(title: "Settebello",
@@ -60,6 +80,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Settebello",
                       before: "Prendi il sette di denari.",
                       after: "Il sette di denari era tuo."),
+        "es-ES": Wording(title: "Settebello",
+                            before: "Llévate el siete de oros.",
+                            after: "El siete de oros fue tuyo."),
+        "de-DE": Wording(title: "Settebello",
+                            before: "Nimm die Münz-Sieben.",
+                            after: "Die Münz-Sieben gehörte dir."),
+        "pt-BR": Wording(title: "Settebello",
+                            before: "Leve o sete de ouros.",
+                            after: "O sete de ouros foi seu."),
     ]),
     Badge(id: "settebello_25", reference: "Twenty-Five Settebelli", points: 50, words: [
         "en-US": Wording(title: "Coin Collector",
@@ -71,6 +100,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Collezionista di denari",
                       before: "Prendi il sette di denari 25 volte.",
                       after: "Venticinque sette di denari."),
+        "es-ES": Wording(title: "Coleccionista de oros",
+                            before: "Llévate el siete de oros 25 veces.",
+                            after: "Veinticinco sietes de oros."),
+        "de-DE": Wording(title: "Münzsammler",
+                            before: "Nimm die Münz-Sieben 25-mal.",
+                            after: "Fünfundzwanzigmal die Münz-Sieben."),
+        "pt-BR": Wording(title: "Colecionador de ouros",
+                            before: "Leve o sete de ouros 25 vezes.",
+                            after: "Vinte e cinco setes de ouros."),
     ]),
     Badge(id: "first_cappotto", reference: "First Cappotto", points: 25, words: [
         "en-US": Wording(title: "Cappotto",
@@ -82,6 +120,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Cappotto",
                       before: "Vinci tutte e quattro le categorie in una mano.",
                       after: "Tutte e quattro le categorie, in una mano."),
+        "es-ES": Wording(title: "Cappotto",
+                            before: "Gana las cuatro categorías de puntos en una ronda.",
+                            after: "Las cuatro categorías en una ronda."),
+        "de-DE": Wording(title: "Cappotto",
+                            before: "Gewinne alle vier Wertungen in einer Runde.",
+                            after: "Alle vier Wertungen in einer Runde."),
+        "pt-BR": Wording(title: "Cappotto",
+                            before: "Vença as quatro categorias de pontos em uma rodada.",
+                            after: "As quatro categorias em uma rodada."),
     ]),
     Badge(id: "first_win", reference: "First Win", points: 5, words: [
         "en-US": Wording(title: "First Blood",
@@ -93,6 +140,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "La prima vittoria",
                       before: "Vinci la tua prima partita.",
                       after: "La tua prima partita vinta."),
+        "es-ES": Wording(title: "La primera victoria",
+                            before: "Gana tu primera partida.",
+                            after: "Tu primera partida ganada."),
+        "de-DE": Wording(title: "Der erste Sieg",
+                            before: "Gewinne deine erste Partie.",
+                            after: "Deine erste Partie gewonnen."),
+        "pt-BR": Wording(title: "A primeira vitória",
+                            before: "Vença sua primeira partida.",
+                            after: "Sua primeira partida vencida."),
     ]),
     Badge(id: "wins_25", reference: "Twenty-Five Wins", points: 50, words: [
         "en-US": Wording(title: "Regular",
@@ -104,6 +160,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Uno di casa",
                       before: "Vinci 25 partite.",
                       after: "Venticinque partite vinte."),
+        "es-ES": Wording(title: "De la casa",
+                            before: "Gana 25 partidas.",
+                            after: "Veinticinco partidas ganadas."),
+        "de-DE": Wording(title: "Stammgast",
+                            before: "Gewinne 25 Partien.",
+                            after: "Fünfundzwanzig Partien gewonnen."),
+        "pt-BR": Wording(title: "Da casa",
+                            before: "Vença 25 partidas.",
+                            after: "Vinte e cinco partidas vencidas."),
     ]),
     Badge(id: "wins_100", reference: "One Hundred Wins", points: 100, words: [
         "en-US": Wording(title: "Maestro",
@@ -115,6 +180,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Maestro",
                       before: "Vinci 100 partite.",
                       after: "Cento partite vinte."),
+        "es-ES": Wording(title: "Maestro",
+                            before: "Gana 100 partidas.",
+                            after: "Cien partidas ganadas."),
+        "de-DE": Wording(title: "Maestro",
+                            before: "Gewinne 100 Partien.",
+                            after: "Hundert Partien gewonnen."),
+        "pt-BR": Wording(title: "Maestro",
+                            before: "Vença 100 partidas.",
+                            after: "Cem partidas vencidas."),
     ]),
     Badge(id: "first_daily", reference: "First Daily Deal", points: 5, words: [
         "en-US": Wording(title: "The Daily",
@@ -126,6 +200,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "La smazzata del giorno",
                       before: "Gioca la tua prima smazzata del giorno.",
                       after: "La tua prima smazzata del giorno giocata."),
+        "es-ES": Wording(title: "El reparto del día",
+                            before: "Juega tu primer reparto del día.",
+                            after: "Tu primer reparto del día, jugado."),
+        "de-DE": Wording(title: "Die Karten des Tages",
+                            before: "Spiel zum ersten Mal die Karten des Tages.",
+                            after: "Die Karten des Tages zum ersten Mal gespielt."),
+        "pt-BR": Wording(title: "As cartas do dia",
+                            before: "Jogue as cartas do dia pela primeira vez.",
+                            after: "As cartas do dia, jogadas pela primeira vez."),
     ]),
     Badge(id: "daily_streak_7", reference: "Seven Day Streak", points: 50, words: [
         "en-US": Wording(title: "Seven Days",
@@ -137,6 +220,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Sette giorni",
                       before: "Gioca la smazzata del giorno per sette giorni di fila.",
                       after: "Sette giorni senza saltarne una."),
+        "es-ES": Wording(title: "Siete días",
+                            before: "Juega el reparto del día siete días seguidos.",
+                            after: "Siete días sin faltar ninguno."),
+        "de-DE": Wording(title: "Sieben Tage",
+                            before: "Spiel die Karten des Tages sieben Tage in Folge.",
+                            after: "Sieben Tage, keinen verpasst."),
+        "pt-BR": Wording(title: "Sete dias",
+                            before: "Jogue as cartas do dia sete dias seguidos.",
+                            after: "Sete dias sem perder nenhum."),
     ]),
     Badge(id: "daily_streak_30", reference: "Thirty Day Streak", points: 100, words: [
         "en-US": Wording(title: "Thirty Days",
@@ -148,6 +240,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Trenta giorni",
                       before: "Gioca la smazzata del giorno per trenta giorni di fila.",
                       after: "Trenta giorni senza saltarne una."),
+        "es-ES": Wording(title: "Treinta días",
+                            before: "Juega el reparto del día treinta días seguidos.",
+                            after: "Treinta días sin faltar ninguno."),
+        "de-DE": Wording(title: "Dreißig Tage",
+                            before: "Spiel die Karten des Tages dreißig Tage in Folge.",
+                            after: "Dreißig Tage, keinen verpasst."),
+        "pt-BR": Wording(title: "Trinta dias",
+                            before: "Jogue as cartas do dia trinta dias seguidos.",
+                            after: "Trinta dias sem perder nenhum."),
     ]),
     Badge(id: "first_online_win", reference: "First Online Win", points: 25, words: [
         "en-US": Wording(title: "Away Win",
@@ -159,6 +260,15 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Vittoria in trasferta",
                       before: "Vinci una partita online.",
                       after: "Vinta contro un avversario vero."),
+        "es-ES": Wording(title: "Victoria fuera de casa",
+                            before: "Gana una partida en línea.",
+                            after: "Le ganaste a un rival de verdad."),
+        "de-DE": Wording(title: "Auswärtssieg",
+                            before: "Gewinne eine Partie online.",
+                            after: "Gegen einen echten Gegner gewonnen."),
+        "pt-BR": Wording(title: "Vitória fora de casa",
+                            before: "Vença uma partida online.",
+                            after: "Venceu um adversário de verdade."),
     ]),
     Badge(id: "tre_sette", reference: "Three Sevens", points: 25, words: [
         "en-US": Wording(title: "Tre Sette",
@@ -170,14 +280,38 @@ let catalogue: [Badge] = [
         "it": Wording(title: "Tre Sette",
                       before: "Tieni in mano tre sette insieme.",
                       after: "Tre sette in una mano sola."),
+        "es-ES": Wording(title: "Tre Sette",
+                            before: "Ten tres sietes en la mano a la vez.",
+                            after: "Tres sietes en una sola mano."),
+        "de-DE": Wording(title: "Tre Sette",
+                            before: "Halte drei Siebenen zugleich auf der Hand.",
+                            after: "Drei Siebenen auf einer Hand."),
+        "pt-BR": Wording(title: "Tre Sette",
+                            before: "Tenha três setes na mão ao mesmo tempo.",
+                            after: "Três setes em uma só mão."),
     ]),
 ]
 
 // MARK: Setup
 
 let arguments = CommandLine.arguments
+// --check: every badge says something in every language, within Game Center's limits.
+for badge in catalogue {
+    for locale in locales {
+        guard let words = badge.words[locale] ?? sameWords[locale].flatMap({ badge.words[$0] }) else {
+            ASC.fail("\(badge.id) says nothing in \(locale)")
+        }
+        if words.title.count > 30 || words.before.count > 200 || words.after.count > 200 {
+            ASC.fail("\(badge.id) \(locale) is over Game Center's limits")
+        }
+    }
+}
+if arguments.contains("--check") {
+    print("\(catalogue.count) achievements in \(locales.count) languages, nothing sent")
+    exit(0)
+}
 guard arguments.count == 3 else {
-    ASC.fail("usage: seed-achievements <bundle id> <artwork directory>")
+    ASC.fail("usage: seed-achievements <bundle id> <artwork directory> | --check")
 }
 let bundleID = arguments[1]
 let artwork = URL(fileURLWithPath: arguments[2], isDirectory: true)
@@ -281,7 +415,9 @@ for badge in catalogue {
     let localizations = ASC.many(ASC.call("GET", "/v2/gameCenterAchievementVersions/\(versionID)/localizations"))
 
     for locale in locales {
-        guard let words = badge.words[locale] else { ASC.fail("\(badge.id) says nothing in \(locale)") }
+        guard let words = badge.words[locale] ?? sameWords[locale].flatMap({ badge.words[$0] }) else {
+            ASC.fail("\(badge.id) says nothing in \(locale)")
+        }
         let text: [String: Any] = ["locale": locale, "name": words.title,
                                    "beforeEarnedDescription": words.before,
                                    "afterEarnedDescription": words.after]
