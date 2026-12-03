@@ -126,13 +126,15 @@ struct HourLight: View {
 /// and hands it to every ground underneath. Nothing ticks in between: a table played
 /// through sunset keeps its afternoon until the player next looks away and back.
 private struct FollowsTheHour: ViewModifier {
+    /// The hour a table is set at whatever the clock says, as a campaign table may be.
+    let fixed: TableHour?
     @AppStorage(TableHour.stored) private var isOn = true
     @Environment(\.scenePhase) private var scenePhase
     @State private var hour = TableHour.now()
 
     func body(content: Content) -> some View {
         content
-            .environment(\.tableHour, isOn ? hour : .day)
+            .environment(\.tableHour, isOn ? fixed ?? hour : .day)
             .onAppear { hour = .now() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { hour = .now() }
@@ -141,6 +143,8 @@ private struct FollowsTheHour: ViewModifier {
 }
 
 extension View {
-    /// Lights every `TableGround` under this view for the hour on the player's clock.
-    func followsTheHour() -> some View { modifier(FollowsTheHour()) }
+    /// Lights every `TableGround` under this view for the hour on the player's clock, or
+    /// for `fixed` when the table is set at an hour of its own. Daylight either way once the
+    /// settings turn the hour off.
+    func followsTheHour(_ fixed: TableHour? = nil) -> some View { modifier(FollowsTheHour(fixed: fixed)) }
 }

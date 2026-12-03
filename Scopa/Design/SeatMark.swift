@@ -13,10 +13,10 @@ enum SeatMark: String, CaseIterable, Identifiable {
     case settebello
     // One per league, reached in ranked and nowhere else: the ladder's own medal, worn.
     case medalBronze, medalSilver, medalGold, medalPlatinum, medalDiamond, medalMaestro, medalGranMaestro
-    case sail, wine, dice, espresso
+    case sail, wine, dice, espresso, steamer, storm, skyline
 
     /// The marks that are bought rather than played for.
-    static let forSale: [SeatMark] = [.sail, .wine, .dice, .espresso]
+    static let forSale: [SeatMark] = [.sail, .wine, .dice, .espresso, .steamer, .storm, .skyline]
 
     var isForSale: Bool { Self.forSale.contains(self) }
 
@@ -88,7 +88,7 @@ enum SeatMark: String, CaseIterable, Identifiable {
         case .medalBronze, .medalSilver, .medalGold, .medalPlatinum, .medalDiamond, .medalMaestro, .medalGranMaestro:
             league.map(Requirement.league)
         // Bought, so there is nothing to meet.
-        case .sail, .wine, .dice, .espresso: nil
+        case .sail, .wine, .dice, .espresso, .steamer, .storm, .skyline: nil
         }
     }
 
@@ -121,7 +121,7 @@ enum SeatMark: String, CaseIterable, Identifiable {
         // The medal is its own metal, so the seat wears nothing more round it.
         case .medalBronze, .medalSilver, .medalGold, .medalPlatinum, .medalDiamond, .medalMaestro, .medalGranMaestro: .none
         // The lowest metal there is: a bought mark must not look hard-won.
-        case .sail, .wine, .dice, .espresso: .ring
+        case .sail, .wine, .dice, .espresso, .steamer, .storm, .skyline: .ring
         }
     }
 
@@ -178,6 +178,9 @@ enum SeatMark: String, CaseIterable, Identifiable {
         case .wine: "wineglass.fill"
         case .dice: "die.face.5.fill"
         case .espresso: "cup.and.saucer.fill"
+        case .steamer: "ferry.fill"
+        case .storm: "cloud.bolt.rain.fill"
+        case .skyline: "building.2.fill"
         }
     }
 
@@ -209,6 +212,9 @@ enum SeatMark: String, CaseIterable, Identifiable {
         case .wine: "Wine"
         case .dice: "Dice"
         case .espresso: "Espresso"
+        case .steamer: "Steamer"
+        case .storm: "Storm"
+        case .skyline: "Skyline"
         }
     }
 
@@ -241,6 +247,9 @@ enum SeatMark: String, CaseIterable, Identifiable {
         case .wine: String(localized: "Wine")
         case .dice: String(localized: "Dice")
         case .espresso: String(localized: "Espresso")
+        case .steamer: String(localized: "Steamer")
+        case .storm: String(localized: "Storm")
+        case .skyline: String(localized: "Skyline")
         }
     }
 
@@ -251,6 +260,9 @@ enum SeatMark: String, CaseIterable, Identifiable {
         case .wine: "Evening games only. In theory"
         case .dice: "Luck had nothing to do with it. Sure"
         case .espresso: "One more before the last hand"
+        case .steamer: "Twelve days to New York. Bring cards"
+        case .storm: "Came through it. Mostly dry"
+        case .skyline: "Made it. Now to find a room"
         default: requirement?.label ?? "Yours from the start"
         }
     }

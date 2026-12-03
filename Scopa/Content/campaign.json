@@ -338,6 +338,58 @@
         { "id": "doria", "place": "Vernazza", "opponent": "Mugugno", "difficulty": 4, "target": 31, "deficit": 6, "house": ["cirulla"], "line": "Mugugno starts six points up, and still finds something to grumble about." },
         { "id": "lanterna", "place": "Genova", "opponent": "Hugo", "difficulty": 5, "target": 51, "house": ["cirulla"], "line": "Back where Hugo dealt your first card. At home he plays to 51, like any Genoese." }
       ]
+    },
+    {
+      "id": "traversata",
+      "title": "La Traversata",
+      "note": "The fourth road, for whoever got home: from Genova's emigrant quay, the liner to New York. Every table aboard is one the road has never dealt. Hugo across the table with Baciccia at your side, a steerage of four on a quick clock, il baro who sees your hand, a cabin boy four points up, the stoker on the hard bot, and three officers in a row on the bridge. The light is the ship's, not the clock's. Its prize is the steamer mark.",
+      "tagline": "Twelve days at sea and one deck of cards",
+      "mode": "baro",
+      "starsToOpen": 240,
+      "pack": "reliquia",
+      "prize": { "mark": "steamer" },
+      "stages": [
+        { "id": "molo", "place": "Ponte dei Mille", "opponent": "Hugo", "difficulty": 4, "target": 7, "seating": "teams", "partner": "Baciccia", "hour": "golden", "line": "Hugo is staying ashore. One last game on the quay, and for once he sits across from you." },
+        { "id": "terzaclasse", "place": "Terza classe", "opponent": "Gennaro", "difficulty": 4, "target": 6, "seating": "four", "clock": "brisk", "hour": "evening", "line": "Eight hundred people below deck and one table. Play fast: there is a queue." },
+        { "id": "salone", "place": "Il Salone", "opponent": "Il Baro", "difficulty": 4, "target": 6, "baro": true, "hour": "evening", "line": "He never looks at his own cards. He does not need to." },
+        { "id": "passeggiata", "place": "Ponte passeggiata", "opponent": "Il Mozzo", "difficulty": 2, "target": 6, "deficit": 4, "hour": "day", "line": "The cabin boy has played every passenger since Genova, and he is four points up on all of them." },
+        { "id": "macchine", "place": "Sala macchine", "opponent": "Il Fuochista", "difficulty": 5, "target": 6, "clock": "brisk", "house": ["assoPigliaTutto"], "hour": "night", "line": "The stoker feeds the boilers every fifteen seconds. He plays at the same speed." },
+        { "id": "comando", "place": "Ponte di comando", "opponent": "Il Capitano", "difficulty": 5, "target": 6, "house": ["reBello"], "hour": "night", "rivals": [{ "opponent": "Il Nostromo", "difficulty": 4 }, { "opponent": "Il Commissario", "difficulty": 4 }], "line": "Three officers, three games, the captain last. Lose one and it is back to the bosun." }
+      ]
+    },
+    {
+      "id": "tempesta",
+      "title": "La Tempesta",
+      "note": "Mid-Atlantic with the lights out: every table at night. A rolling deck on a quick clock, il baro again for a single round on the hard bot, the doctor face up for a breather, a stowaway hunt in teams with the cabin boy, fog on the Grand Banks, and a ball for the finale: a torneo of five, the third road's bosses first and the stowaway from lifeboat four last, who is Hugo. Its prize is the storm mark.",
+      "tagline": "Lights out, and the sea standing up",
+      "starsToOpen": 252,
+      "pack": "reliquia",
+      "prize": { "mark": "storm" },
+      "stages": [
+        { "id": "burrasca", "place": "Ponte di poppa", "opponent": "Laurence", "difficulty": 4, "target": 6, "seating": "three", "clock": "brisk", "hour": "night", "line": "The deck tips one way, then the other. Hold your cards down and play quickly." },
+        { "id": "bisca", "place": "La Bisca", "opponent": "Il Baro", "difficulty": 5, "target": 1, "baro": true, "hour": "night", "line": "Il Baro again, in a back room, for one round. He has seen your hand already." },
+        { "id": "infermeria", "place": "Infermeria", "opponent": "Il Dottore", "difficulty": 3, "target": 6, "openHands": true, "hour": "night", "line": "Half the ship is seasick. The doctor plays face up, so nobody has to think too hard." },
+        { "id": "scialuppa", "place": "Scialuppa n. 4", "opponent": "Il Clandestino", "difficulty": 4, "target": 7, "seating": "teams", "partner": "Il Mozzo", "house": ["napola"], "hour": "night", "line": "Somebody has been eating the biscuits in lifeboat four. The cabin boy helps you find out who." },
+        { "id": "terranova", "place": "Banchi di Terranova", "opponent": "Timothée", "difficulty": 5, "target": 6, "seating": "four", "primiera": "classic", "hour": "night", "line": "Fog over the Grand Banks and the horn every two minutes. You cannot see past the table, so count." },
+        { "id": "granballo", "place": "Il Gran Ballo", "opponent": "Hugo", "difficulty": 5, "target": 5, "hour": "night", "rivals": [{ "opponent": "Nonna Pina", "difficulty": 3 }, { "opponent": "Fra Leone", "difficulty": 4 }, { "opponent": "Nessuno", "difficulty": 4 }, { "opponent": "La Bora", "difficulty": 5 }], "line": "Everyone you beat on the road is aboard for the ball. Last of all, the stowaway from lifeboat four: Hugo." }
+      ]
+    },
+    {
+      "id": "merica",
+      "title": "La Merica",
+      "note": "Off the boat and back to the road as it always was: daylight, Hugo at your side again, the rules and modes mixed as on the third road, and a local for a boss at the feast of San Gennaro, two house rules at once on the hard bot. Its prize is the skyline mark.",
+      "tagline": "Off the boat, with cards in your pocket",
+      "starsToOpen": 264,
+      "pack": "forziere",
+      "prize": { "mark": "skyline" },
+      "stages": [
+        { "id": "ellis", "place": "Ellis Island", "opponent": "Lucas", "difficulty": 3, "target": 6, "line": "Name, age, trade, and can you play Scopa. Here they only check the last one." },
+        { "id": "mulberry", "place": "Mulberry Street", "opponent": "Arthur", "difficulty": 4, "target": 7, "seating": "teams", "line": "Hugo found a café on Mulberry Street before you had found a room." },
+        { "id": "coney", "place": "Coney Island", "opponent": "Camille", "difficulty": 4, "target": 1, "line": "One round, then the Cyclone. Or the Cyclone, then one round." },
+        { "id": "hoboken", "place": "Hoboken", "opponent": "Alexis", "difficulty": 5, "target": 6, "clock": "relaxed", "house": ["napola"] },
+        { "id": "brooklyn", "place": "Brooklyn Bridge", "opponent": "Loïc", "difficulty": 5, "target": 7, "seating": "three", "primiera": "classic" },
+        { "id": "sangennaro", "place": "Festa di San Gennaro", "opponent": "Zio Sal", "difficulty": 5, "target": 8, "house": ["napola", "reBello"], "line": "Zio Sal has fried zeppole at the feast since 1926, and never lost a game in its eleven days." }
+      ]
     }
   ]
 }

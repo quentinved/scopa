@@ -240,7 +240,7 @@ public actor HotSeatTable {
             if (try? Rules.validate(next, in: state)) != nil { return next }
             botScript = []
         }
-        return bot.move(for: state.view(forSeat: seat), using: &rng)
+        return bot.move(for: state.view(forSeat: seat, showingHands: bot.strength.seesHands), using: &rng)
     }
 
     /// Slept out rather than polled: a release cancels the sleep, so the bot still goes

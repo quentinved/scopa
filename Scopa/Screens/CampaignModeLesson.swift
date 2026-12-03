@@ -13,6 +13,7 @@ struct CampaignModePage: View {
         case .unaMano: unaMano
         case .carteScoperte: carteScoperte
         case .torneo: torneo
+        case .baro: baro
         }
     }
 
@@ -65,9 +66,28 @@ struct CampaignModePage: View {
         }
     }
 
-    private func hand(_ cards: [Card], _ caption: LocalizedStringKey) -> some View {
+    private var baro: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            Heading("Il baro", detail: "The cardsharp sees your hand.")
+            VStack(spacing: 18) {
+                hand(nil, "Their hand")
+                Image(systemName: "eye.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Palette.terracotta)
+                    .accessibilityHidden(true)
+                hand([Card(.seven, of: .coins), Card(.two, of: .swords), Card(.king, of: .cups)], "Your hand")
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 18)
+            .glassPanel(radius: GlassRadius.control)
+            Paragraph("Nobody knows how, but every card you hold is known. Theirs stay face down, as always.")
+            Paragraph("So no sweep your cards could make will ever be left for you. Count what is left in the deck, and play the card that hurts most.")
+        }
+    }
+
+    private func hand(_ cards: [Card]?, _ caption: LocalizedStringKey) -> some View {
         VStack(spacing: 8) {
-            SeatHand(count: cards.count, cards: cards, width: 34)
+            SeatHand(count: cards?.count ?? 3, cards: cards, width: 34)
             Caption(text: caption)
         }
     }

@@ -2,12 +2,15 @@ import SwiftUI
 import ScopaCore
 import ScopaRewards
 
-/// The solo campaign: a hundred and twenty tables across Italy, region by region. The first
+/// The solo campaign: a hundred and thirty-eight tables, across Italy region by region and then
+/// over the sea. The first
 /// road's thirty-six climb to the hard bot; the second road's twenty-four keep it and change the
 /// game instead, each region bringing in a mode of its own (see `CampaignMode`); the third road's
 /// fifty-four mix every rule and mode, and end each region at a boss of its own; and La Superba,
-/// last, goes back to Genova for Cirulla, the city's own game. Every region after the first road
-/// asks for stars before it opens.
+/// goes back to Genova for Cirulla, the city's own game. The fourth road, for whoever got home,
+/// sails from Genova's quay to New York: two regions aboard where every table is strange, the
+/// cardsharp and Hugo across the table among them, then La Merica, played as the road always
+/// was. Every region after the first road asks for stars before it opens.
 ///
 /// Every stage is a table the engine already deals — a seat count, a target, a clock, a
 /// primiera, the house rules of the region, a head start, open hands — against bots whose
@@ -38,6 +41,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     case toscana, puglia, sardegna, lombardia
     case emilia, umbria, abruzzo, molise, basilicata, calabria, friuli, dolomiti, aosta
     case superba
+    case traversata, tempesta, merica
 
     var id: String { rawValue }
 
@@ -46,7 +50,8 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
 
     var numeral: String {
         ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
-         "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"][index]
+         "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX",
+         "XXI", "XXII", "XXIII"][index]
     }
 
     var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
@@ -89,6 +94,9 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case .dolomiti: (Color(red: 0.56, green: 0.32, blue: 0.38), Color(red: 0.31, green: 0.14, blue: 0.20))
         case .aosta: (Color(red: 0.30, green: 0.38, blue: 0.52), Color(red: 0.11, green: 0.16, blue: 0.28))
         case .superba: (Color(red: 0.60, green: 0.46, blue: 0.26), Color(red: 0.36, green: 0.24, blue: 0.11))
+        case .traversata: (Color(red: 0.22, green: 0.33, blue: 0.42), Color(red: 0.09, green: 0.15, blue: 0.22))
+        case .tempesta: (Color(red: 0.21, green: 0.22, blue: 0.31), Color(red: 0.06, green: 0.07, blue: 0.12))
+        case .merica: (Color(red: 0.27, green: 0.47, blue: 0.42), Color(red: 0.11, green: 0.25, blue: 0.22))
         }
     }
 
@@ -156,6 +164,12 @@ struct CampaignStage: Identifiable, Hashable {
         var rivals: [Rival] = []
         /// A word about the table on its card, a String Catalog key. Most tables have none.
         var line: String?
+        /// Who sits with you at a teams table, when it is not Hugo: then he may sit across.
+        var partner: String?
+        /// The bots see your hand, and you do not see theirs: il baro, the cardsharp.
+        var baro = false
+        /// The light the table is set in, whatever the player's clock says.
+        var hour: TableHour?
     }
 
     /// One game of a torneo: who plays it and how hard.
@@ -182,6 +196,8 @@ struct CampaignStage: Identifiable, Hashable {
     var house: Set<HouseRule> { plan.house }
     var deficit: Int { plan.deficit }
     var openHands: Bool { plan.openHands }
+    var baro: Bool { plan.baro }
+    var hour: TableHour? { plan.hour }
     /// Three at a torneo, one at every other table.
     var games: Int { plan.rivals.count + 1 }
     var line: LocalizedStringKey? { plan.line.map { LocalizedStringKey($0) } }
@@ -193,8 +209,9 @@ struct CampaignStage: Identifiable, Hashable {
 // MARK: - Playing it
 
 extension CampaignStage {
-    /// Your partner on a teams table. Never the stage's own opponent.
-    static let partner = BotNames.dealer
+    /// Your partner on a teams table: Hugo, unless the table seats somebody else with you.
+    /// Never the stage's own opponent.
+    var partner: String { plan.partner ?? BotNames.dealer }
 
     var teams: Bool { seating == .teams }
 
@@ -207,27 +224,29 @@ extension CampaignStage {
     /// Every chair for game `game`, yours first. Partners sit opposite, as `QuickTable` seats them.
     func seats(you: String, game: Int = 0) -> [LocalSeat] {
         let opponent = rival(at: game).opponent
-        let others = BotNames.table.filter { $0 != opponent }
+        let others = BotNames.table.filter { $0 != opponent && $0 != partner }
         let shift = number % others.count
         let rest = Array(others[shift...] + others[..<shift])
         let names: [String] = switch seating {
         case .duel: [opponent]
         case .three: [opponent, rest[0]]
         case .four: [opponent, rest[0], rest[1]]
-        case .teams: [opponent, Self.partner, rest[0]]
+        case .teams: [opponent, partner, rest[0]]
         }
         return [.person(name: you)] + names.map { .bot(name: $0) }
     }
 
     /// The two dials behind game `game`'s pips: the three settings levels, with a step between each.
+    /// At a baro's table they are also shown your hand.
     func strength(game: Int = 0) -> BotStrength {
-        switch rival(at: game).difficulty {
+        let pips = switch rival(at: game).difficulty {
         case ...1: BotStrength(searches: false, follows: 0.5)
         case 2: BotLevel.easy.strength
         case 3: BotStrength(searches: false, follows: 0.8)
         case 4: BotLevel.normal.strength
         default: BotLevel.hard.strength
         }
+        return BotStrength(searches: pips.searches, follows: pips.follows, seesHands: baro)
     }
 
     /// The settings word game `game`'s pips fall under.

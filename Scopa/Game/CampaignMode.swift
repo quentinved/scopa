@@ -14,6 +14,8 @@ enum CampaignMode: String, CaseIterable, Hashable {
     case carteScoperte
     /// Three games in a row, each against somebody new. A loss starts it again.
     case torneo
+    /// The bots see your hand, and you do not see theirs.
+    case baro
 
     /// The same words in every language, like a house rule's name.
     var name: String {
@@ -22,6 +24,7 @@ enum CampaignMode: String, CaseIterable, Hashable {
         case .unaMano: "Una mano"
         case .carteScoperte: "Carte scoperte"
         case .torneo: "Torneo"
+        case .baro: "Il baro"
         }
     }
 }
@@ -40,6 +43,7 @@ extension CampaignStage {
             case .unaMano: isOneRound
             case .carteScoperte: openHands
             case .torneo: games > 1
+            case .baro: baro
             }
         }
     }
@@ -55,6 +59,8 @@ extension CampaignStage {
             "Every hand is dealt face up: you see theirs, they see yours. Only the deck stays hidden."
         case .torneo:
             "\(games) games in a row, against \(rivalNames(locale: locale)). Lose one and the torneo starts again from the first."
+        case .baro:
+            "\(opponent) can see your hand, and you cannot see theirs. Every card you hold is known."
         }
     }
 

@@ -7,7 +7,7 @@ code. What a thing *is* (its rules, its art) is code; what it is *set to* lives 
 
 | File | Holds | Read by |
 |---|---|---|
-| `campaign.json` | The road: every region's title, tagline key, house rule or mode, star gate, pack and prize, and its six tables (place, opponent, pips, target, seats, clock, primiera, house rules, deficit, open hands, torneo rivals, and an optional line for the table's card). | `CampaignPlan.swift` / `game/campaign/CampaignPlan.kt` |
+| `campaign.json` | The road: every region's title, tagline key, house rule or mode, star gate, pack and prize, and its six tables (place, opponent, pips, target, seats, clock, primiera, house rules, deficit, open hands, torneo rivals, a partner other than Hugo, il baro (the bots see your hand), the hour the table is lit at, and an optional line for the table's card). | `CampaignPlan.swift` / `game/campaign/CampaignPlan.kt` |
 | `releases.json` | What's new: each version's pages (art, title key, body key), its gift if any, and the welcome gift. | `Releases.swift` / `books/Releases.kt` |
 | `puzzles.json` | The daily puzzle, one a day for a year from 2026-11-09: a last-deal position with both hands face up (cards as `7d`, rank then the suit's Italian initial), the goal, every move to the end of the round (`7d` laid, `7d:3c+4b` taking), and how many of your moves are asked. Generated: never edit it, run `Tools/make-puzzles.sh`. | `DailyPuzzle.swift`; Android not yet |
 
@@ -33,8 +33,10 @@ Ids are written down against players' stars: never change or reuse a shipped sta
   the default (`duel`, no clock, `mostSevens`, no house rules, no deficit, closed hands, one game, no
   `line`). A `line` is a joke about the place, shown in italics on the table's card, and a catalog key
   like a tagline. An opponent can be anyone, not only the bot cast: the third road's bosses are locals
-  (Nonna Pina, La Bora, Nessuno…). Only never make Hugo the opponent at a `teams` table, as he is
-  your partner there.
+  (Nonna Pina, La Bora, Nessuno…). Hugo is your partner at a `teams` table, so he is its opponent
+  only when the table seats somebody else with you (`"partner": "Baciccia"`). `"baro": true` shows
+  the bots your hand (iPhone only so far), and `"hour": "night"` (`morning`, `day`, `golden`,
+  `evening`) lights the table for that hour whatever the clock, unless the settings turn the hour off.
 - **Add tables**: a region is exactly six tables. The map, the finale (the sixth), the stage numbers the
   ladder's board posts and the gates all count on it, and both apps refuse a file that breaks it. So
   tables come a region at a time, added **at the end** of the road (the board counts tables by number):
@@ -46,7 +48,7 @@ Ids are written down against players' stars: never change or reuse a shipped sta
   3. Code on both platforms, because a region is drawn: a case in `CampaignRegion` (`Campaign.swift`,
      `Campaign.kt`) with its ground colours, and its engravings on the map screens.
   4. The server: the board's road length (`Ladder.road` in `Ladder+Campaign.swift`, a hundred and
-     twenty today), the Worker's and the Rust server's `STAGES`, and a migration widening their checks.
+     thirty-eight today), the Worker's and the Rust server's `STAGES`, and a migration widening their checks.
      The Worker goes out before the app, or it misreads the new road.
   5. The prize card's headline (`CampaignPrizeCard`, both platforms) if the new region is the road's end.
 - **Check it**: `./Tools/android.sh test 'com.quentinvedrenne.scopa.game.campaign.*'` reads the file

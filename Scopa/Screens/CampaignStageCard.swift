@@ -180,7 +180,7 @@ struct CampaignStageCard: View {
         case .duel: "Heads-up"
         case .three: "Three at the table"
         case .four: "Four at the table"
-        case .teams: "In teams, with \(CampaignStage.partner)"
+        case .teams: "In teams, with \(stage.partner)"
         }
     }
 

@@ -135,6 +135,16 @@ private var levelSplit: [Card] {
         #expect(hidden.view(forSeat: 0).opponents.first?.hand == nil)
     }
 
+    @Test func aCardsharpAloneSeesTheHands() throws {
+        var rng = SeededGenerator(seed: 8)
+        let (state, _) = Rules.startRound(GameState(configuration: try duel()), using: &rng)
+        // The cardsharp's view has the other hand in it; the table's own stays closed.
+        #expect(state.view(forSeat: 1, showingHands: true).opponents.first?.hand == state.round?.hands[0])
+        #expect(state.view(forSeat: 1).opponents.first?.hand == nil)
+        #expect(state.view(forSeat: 0).opponents.first?.hand == nil)
+        #expect(!BotLevel.hard.strength.seesHands)
+    }
+
     @Test func aHiddenTableReadsOnTheWireAsBefore() throws {
         let classic = String(decoding: try JSONEncoder().encode(try duel()), as: UTF8.self)
         #expect(!classic.contains("openHands") && !classic.contains("headStart"))

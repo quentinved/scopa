@@ -237,8 +237,8 @@ struct TableScreen: View {
     var body: some View {
         curtained(reacting(canvas))
             // The cloth lit for the hour, worked out as the table comes up and again on each
-            // return to the app. See `TableHour`.
-            .followsTheHour()
+            // return to the app, unless the campaign's table is set at an hour of its own. See `TableHour`.
+            .followsTheHour(store.campaignStage?.hour)
     }
 
     private var canvas: some View {

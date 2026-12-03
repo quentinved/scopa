@@ -26,7 +26,10 @@ import ScopaCore
 /// every gate), `-campaignCard 104` shows a table with a line (Ötzi's), `-campaignReturn 66` a
 /// boss's prize card (a skin), `-campaignReturn 72` a felt's, `-campaignReturn 114` the third
 /// road's end. La Superba: `-campaignStage 115` opens it, its first table teaching Cirulla, and
-/// `-campaignReturn 120` is the road's end.
+/// `-campaignReturn 120` the road round Italy's end. The fourth road: `-campaignStage 121` opens
+/// La Traversata on Hugo across the table, `-campaignPlay 123` deals il baro's table and
+/// `-houseLesson baro` opens its page, `-campaignCard 132` shows the five-game ball, and
+/// `-campaignReturn 138` is the road's end.
 ///
 /// Lives (`DebugLaunch+Lives`). `-lives 2` leaves two, the next twelve and a half minutes off,
 /// in memory only; `-lives 0` with `-campaignCard 7` shows a table's card out of lives. Out of

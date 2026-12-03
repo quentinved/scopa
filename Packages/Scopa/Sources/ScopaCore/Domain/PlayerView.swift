@@ -90,12 +90,17 @@ public struct PlayerView: Hashable, Codable, Sendable {
 }
 
 public extension GameState {
-    func view(forSeat seat: Int) -> PlayerView {
+    func view(forSeat seat: Int) -> PlayerView { view(forSeat: seat, showingHands: false) }
+
+    /// What `seat` sees. `showingHands` turns every other hand face up for this view alone,
+    /// as carte scoperte does for the whole table: a cardsharp's.
+    func view(forSeat seat: Int, showingHands: Bool) -> PlayerView {
         let round = self.round
+        let open = configuration.openHands || showingHands
         let opponents = configuration.players.enumerated()
             .filter { $0.offset != seat }
             .map { PlayerView.Opponent(seat: $0.offset, player: $0.element, cardsInHand: round?.hands[$0.offset].count ?? 0,
-                                       hand: configuration.openHands ? round?.hands[$0.offset] : nil) }
+                                       hand: open ? round?.hands[$0.offset] : nil) }
 
         return PlayerView(
             seat: seat,

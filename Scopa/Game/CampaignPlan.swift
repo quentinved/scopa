@@ -37,6 +37,11 @@ import ScopaRewards
 /// a round of it being worth about four classic ones. The last table is Genova's own 51. A
 /// comeback there is six points, measured as the classic two were: between level bots, the one
 /// behind still wins about one game in three.
+///
+/// The fourth road is for whoever got home: Genova's quay, the liner and New York. Its two
+/// regions at sea deal tables the road never has, Hugo across the table with somebody else
+/// beside you, il baro who sees your hand, a torneo of five, each lit at an hour of its own;
+/// La Merica, on land, goes back to the third road's way of mixing what is taught.
 extension CampaignRegion {
     typealias Plan = CampaignStage.Plan
     typealias Rival = CampaignStage.Rival
@@ -128,6 +133,7 @@ extension CampaignRegion.Prize {
 extension CampaignStage.Plan: Decodable {
     private enum Keys: String, CodingKey {
         case id, place, opponent, difficulty, target, seating, clock, primiera, house, deficit, openHands, rivals, line
+        case partner, baro, hour
     }
 
     init(from decoder: Decoder) throws {
@@ -147,6 +153,9 @@ extension CampaignStage.Plan: Decodable {
         openHands = try values.decodeIfPresent(Bool.self, forKey: .openHands) ?? openHands
         rivals = try values.decodeIfPresent([CampaignStage.Rival].self, forKey: .rivals) ?? rivals
         line = try values.decodeIfPresent(String.self, forKey: .line)
+        partner = try values.decodeIfPresent(String.self, forKey: .partner)
+        baro = try values.decodeIfPresent(Bool.self, forKey: .baro) ?? baro
+        hour = try values.decodeIfPresent(String.self, forKey: .hour).map { try CampaignContent.named($0) }
     }
 }
 

@@ -9,9 +9,14 @@ public struct BotStrength: Hashable, Sendable {
     /// the next one down, which is how a beginner plays: nearly right.
     public let follows: Double
 
-    public init(searches: Bool, follows: Double) {
+    /// Whether it is shown every hand at the table, its opponents' included: a cardsharp's
+    /// table. Only a table on one phone honours it; nothing at a networked table ever is.
+    public let seesHands: Bool
+
+    public init(searches: Bool, follows: Double, seesHands: Bool = false) {
         self.searches = searches
         self.follows = min(max(follows, 0), 1)
+        self.seesHands = seesHands
     }
 
     public var isExact: Bool { follows >= 1 }

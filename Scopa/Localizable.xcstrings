@@ -245,6 +245,40 @@
     " " : {
       "shouldTranslate" : false
     },
+    "%@ can see your hand, and you cannot see theirs. Every card you hold is known." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sieht dein Blatt, du aber nicht das gegnerische. Jede deiner Karten ist bekannt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ve tu mano y tú no ves la suya. Conoce cada carta que tienes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ voit votre main, et vous ne voyez pas la sienne. Chacune de vos cartes est connue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vede la tua mano, e tu non vedi la sua. Ogni carta che hai è nota."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vê a sua mão, mas você não vê a do outro lado. Cada carta sua é conhecida."
+          }
+        }
+      }
+    },
     "%@ deals fifteen and takes the table: a scopa" : {
       "localizations" : {
         "de" : {
@@ -12217,6 +12251,40 @@
         }
       }
     },
+    "A hundred and thirty-eight tables, across Italy and over the sea. Win one to open the road to the next." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hundertachtunddreißig Tische, quer durch Italien und übers Meer. Gewinne einen, um den Weg zum nächsten freizumachen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciento treinta y ocho mesas, por toda Italia y al otro lado del mar. Gana una para abrir el camino a la siguiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cent trente-huit tables, à travers l'Italie et par-delà la mer. Gagnez-en une pour ouvrir la route de la suivante."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centotrentotto tavoli, in giro per l'Italia e oltre il mare. Vincine uno per aprire la strada al prossimo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cento e trinta e oito mesas, pela Itália e além-mar. Vença uma para abrir o caminho até a próxima."
+          }
+        }
+      }
+    },
     "A journey through Italy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18536,6 +18604,40 @@
         }
       }
     },
+    "Came through it. Mostly dry" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchgekommen. Halbwegs trocken"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo superaste. Casi seco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passé au travers. Presque au sec"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce l'hai fatta. Quasi asciutto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passou por ela. Quase seco"
+          }
+        }
+      }
+    },
     "Ça ne balaie pas." : {
       "localizations" : {
         "de" : {
@@ -22710,6 +22812,41 @@
         }
       }
     },
+    "Eight hundred people below deck and one table. Play fast: there is a queue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achthundert Leute unter Deck und ein einziger Tisch. Spiel schnell: Es gibt eine Schlange."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ochocientas personas bajo cubierta y una sola mesa. Juega rápido: hay cola."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huit cents personnes sous le pont et une seule table. Jouez vite : il y a la queue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottocento persone sottocoperta e un solo tavolo. Gioca in fretta: c'è la fila."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oitocentas pessoas no porão e uma só mesa. Jogue rápido: tem fila."
+          }
+        }
+      }
+    },
     "End of round %lld" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -23464,6 +23601,40 @@
         }
       }
     },
+    "Every road is yours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Reise gehört dir"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los caminos son tuyos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les routes sont à vous"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni strada è tua"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as estradas são suas"
+          }
+        }
+      }
+    },
     "Every seventh day in a row brings a pack" : {
       "localizations" : {
         "de" : {
@@ -23905,6 +24076,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quem comprou o sem anúncios ganha mais 2.000 denari, um medalhão ao lado da carteira, uma loja sob as estrelas e um ícone do app que só quem comprou pode escolher, em Ajustes. Já é seu? Abra a loja."
+          }
+        }
+      }
+    },
+    "Everyone you beat on the road is aboard for the ball. Last of all, the stowaway from lifeboat four: Hugo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle, die du unterwegs geschlagen hast, sind zum Ball an Bord. Als Letzter der blinde Passagier aus Rettungsboot vier: Hugo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos a los que venciste en el camino están a bordo para el baile. El último, el polizón del bote número cuatro: Hugo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous ceux que vous avez battus en chemin sont à bord pour le bal. En dernier, le passager clandestin du canot numéro quatre : Hugo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti quelli che hai battuto lungo la strada sono a bordo per il ballo. Per ultimo, il clandestino della scialuppa numero quattro: Hugo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos que você venceu na estrada estão a bordo para o baile. Por último, o clandestino do bote número quatro: Hugo."
           }
         }
       }
@@ -25004,6 +25210,41 @@
         }
       }
     },
+    "Fog over the Grand Banks and the horn every two minutes. You cannot see past the table, so count." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebel über den Grand Banks und alle zwei Minuten das Nebelhorn. Du siehst nicht über den Tisch hinaus, also zähl mit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niebla sobre los Grandes Bancos y la sirena cada dos minutos. No ves más allá de la mesa, así que cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du brouillard sur les Grands Bancs et la corne de brume toutes les deux minutes. On ne voit pas plus loin que la table : comptez."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nebbia sui Grandi Banchi e la sirena ogni due minuti. Non vedi oltre il tavolo, quindi conta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neblina sobre os Grandes Bancos e a buzina a cada dois minutos. Você não enxerga além da mesa, então conte."
+          }
+        }
+      }
+    },
     "For %@ from your spares. They paid their denari when they came in." : {
       "localizations" : {
         "de" : {
@@ -25170,6 +25411,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Para cada carta na sua mão, eu digo o que ela levaria e quanto custaria. Quando Hugo joga, eu conto o que ele acabou de fazer com você."
+          }
+        }
+      }
+    },
+    "For everyone who finished the road: eighteen more tables, from Genova's quay to New York. Aboard, every table is one you have never played: il baro, who sees your hand, Hugo across the table, a ball where the bosses you beat are waiting. Then La Merica, and the road as it always was." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für alle, die die Reise beendet haben: achtzehn weitere Tische, vom Kai in Genova bis nach New York. An Bord ist jeder Tisch einer, den du noch nie gespielt hast: Il baro, der dein Blatt sieht, Hugo dir gegenüber, ein Ball, auf dem die Bosse warten, die du geschlagen hast. Dann La Merica, und die Reise, wie sie immer war."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para todos los que terminaron el camino: dieciocho mesas más, del muelle de Genova a Nueva York. A bordo, cada mesa es una que nunca has jugado: il baro, que ve tu mano, Hugo frente a ti, un baile donde te esperan los jefes que venciste. Después La Merica, y el camino de siempre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour ceux qui ont fini la route : dix-huit tables de plus, du quai de Gênes jusqu'à New York. À bord, chaque table est inédite : il baro, qui voit votre main, Hugo en face de vous, un bal où vous attendent les boss déjà battus. Puis La Merica, et la route comme elle l'a toujours été."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per chi ha finito la strada: diciotto tavoli in più, dal molo di Genova fino a New York. A bordo, ogni tavolo è uno che non hai mai giocato: il baro, che vede la tua mano, Hugo di fronte a te, un ballo dove ti aspettano i boss che hai battuto. Poi La Merica, e la strada di sempre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para quem terminou a estrada: mais dezoito mesas, do cais de Genova até Nova York. A bordo, cada mesa é uma que você nunca jogou: il baro, que vê a sua mão, Hugo à sua frente, um baile onde esperam os chefões que você venceu. Depois La Merica, e a estrada de sempre."
           }
         }
       }
@@ -28056,6 +28332,41 @@
         }
       }
     },
+    "Half the ship is seasick. The doctor plays face up, so nobody has to think too hard." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das halbe Schiff ist seekrank. Der Doktor spielt mit offenen Karten, damit keiner zu viel nachdenken muss."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medio barco está mareado. El doctor juega con las cartas boca arriba, para que nadie tenga que pensar mucho."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La moitié du navire a le mal de mer. Le docteur joue cartes sur table, pour que personne n'ait trop à réfléchir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mezza nave ha il mal di mare. Il dottore gioca a carte scoperte, così nessuno deve pensare troppo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metade do navio está enjoada. O doutor joga de cartas abertas, para ninguém precisar pensar muito."
+          }
+        }
+      }
+    },
     "Hand %lld" : {
       "localizations" : {
         "de" : {
@@ -28257,6 +28568,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tem um código?"
+          }
+        }
+      }
+    },
+    "He never looks at his own cards. He does not need to." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er schaut nie in seine eigenen Karten. Muss er auch nicht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nunca mira sus propias cartas. No le hace falta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il ne regarde jamais ses propres cartes. Il n'en a pas besoin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non guarda mai le sue carte. Non ne ha bisogno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ele nunca olha as próprias cartas. Nem precisa."
           }
         }
       }
@@ -29046,6 +29392,76 @@
         }
       }
     },
+    "Hugo found a café on Mulberry Street before you had found a room." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo hatte ein Café in der Mulberry Street gefunden, bevor du ein Zimmer hattest."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo encontró un café en Mulberry Street antes de que tú encontraras habitación."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo avait trouvé un café sur Mulberry Street avant que vous ayez trouvé une chambre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo ha trovato un caffè in Mulberry Street prima che tu trovassi una stanza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo achou um café na Mulberry Street antes de você achar um quarto."
+          }
+        }
+      }
+    },
+    "Hugo is staying ashore. One last game on the quay, and for once he sits across from you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo bleibt an Land. Eine letzte Partie auf dem Kai, und ausnahmsweise sitzt er dir gegenüber."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo se queda en tierra. Una última partida en el muelle y, por una vez, se sienta frente a ti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo reste à terre. Une dernière partie sur le quai, et pour une fois il s'assoit en face de vous."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo resta a terra. Un'ultima partita sul molo, e per una volta si siede di fronte a te."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hugo fica em terra. Uma última partida no cais e, pela primeira vez, ele se senta à sua frente."
+          }
+        }
+      }
+    },
     "Hugo now" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -29555,6 +29971,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se a sua carta pode levar, ela tem que levar."
+          }
+        }
+      }
+    },
+    "Il baro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro"
+          }
+        }
+      }
+    },
+    "Il Baro again, in a back room, for one round. He has seen your hand already." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wieder Il Baro, in einem Hinterzimmer, für eine einzige Runde. Dein Blatt hat er schon gesehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otra vez Il Baro, en una trastienda, a una sola ronda. Ya ha visto tu mano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore Il Baro, dans une arrière-salle, pour une seule manche. Il a déjà vu votre main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora Il Baro, in una stanza sul retro, per una sola smazzata. Le tue carte le ha già viste."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il Baro de novo, num quarto dos fundos, por uma rodada só. Ele já viu a sua mão."
           }
         }
       }
@@ -32496,6 +32981,41 @@
         }
       }
     },
+    "Lights out, and the sea standing up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht aus, und die See bäumt sich auf"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luces apagadas y el mar que se levanta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lumières éteintes, et la mer qui se dresse"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luci spente, e il mare che si alza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luzes apagadas, e o mar se levantando"
+          }
+        }
+      }
+    },
     "Like the settebello, it is a point of its own. There it is, on the table." : {
       "localizations" : {
         "de" : {
@@ -33249,6 +33769,40 @@
         }
       }
     },
+    "Made it. Now to find a room" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angekommen. Jetzt noch ein Zimmer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegaste. Ahora, a buscar habitación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrivé. Reste à trouver une chambre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrivato. Ora una stanza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegou. Agora, achar um quarto"
+          }
+        }
+      }
+    },
     "Maestro" : {
       "localizations" : {
         "de" : {
@@ -33997,6 +34551,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        }
+      }
+    },
+    "Name, age, trade, and can you play Scopa. Here they only check the last one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name, Alter, Beruf und ob du Scopa spielen kannst. Hier prüfen sie nur das Letzte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre, edad, oficio y si sabes jugar a la Scopa. Aquí solo comprueban lo último."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom, âge, métier, et savez-vous jouer à la Scopa. Ici, on ne vérifie que la dernière question."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome, età, mestiere, e sai giocare a Scopa. Qui controllano solo l'ultima."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome, idade, profissão e se você sabe jogar Scopa. Aqui só conferem a última."
           }
         }
       }
@@ -36192,6 +36781,40 @@
         }
       }
     },
+    "Nobody knows how, but every card you hold is known. Theirs stay face down, as always." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niemand weiß, wie, aber jede deiner Karten ist bekannt. Die gegnerischen bleiben verdeckt, wie immer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie sabe cómo, pero cada carta que tienes es conocida. Las suyas siguen boca abajo, como siempre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne ne sait comment, mais chacune de vos cartes est connue. Les siennes restent face cachée, comme toujours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno sa come, ma ogni carta che hai è nota. Le sue restano coperte, come sempre."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguém sabe como, mas cada carta sua é conhecida. As do outro lado continuam viradas para baixo, como sempre."
+          }
+        }
+      }
+    },
     "Nobody played yesterday" : {
       "localizations" : {
         "de" : {
@@ -37694,6 +38317,41 @@
         }
       }
     },
+    "Off the boat, with cards in your pocket" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runter vom Schiff, die Karten in der Tasche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuera del barco, con las cartas en el bolsillo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débarqué, les cartes en poche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giù dalla nave, con le carte in tasca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora do navio, com as cartas no bolso"
+          }
+        }
+      }
+    },
     "Off the ladder: somebody left early" : {
       "localizations" : {
         "de" : {
@@ -39028,6 +39686,41 @@
         }
       }
     },
+    "One round, then the Cyclone. Or the Cyclone, then one round." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Runde, dann der Cyclone. Oder der Cyclone, dann eine Runde."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una ronda y luego el Cyclone. O el Cyclone y luego una ronda."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une manche, puis le Cyclone. Ou le Cyclone, puis une manche."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una smazzata, poi il Cyclone. O il Cyclone, poi una smazzata."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma rodada, depois o Cyclone. Ou o Cyclone, depois uma rodada."
+          }
+        }
+      }
+    },
     "One task left before the laurel." : {
       "localizations" : {
         "de" : {
@@ -40014,6 +40707,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vantagem sobre Hugo"
+          }
+        }
+      }
+    },
+    "Over the sea" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übers Meer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al otro lado del mar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par-delà la mer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oltre il mare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Além-mar"
           }
         }
       }
@@ -47831,6 +48559,74 @@
         }
       }
     },
+    "Skyline" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skyline"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rascacielos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratte-ciel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grattacieli"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arranha-céus"
+          }
+        }
+      }
+    },
+    "So no sweep your cards could make will ever be left for you. Count what is left in the deck, and play the card that hurts most." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Scopa, die deine Karten machen könnten, bekommst du also nie hingelegt. Zähl, was noch im Stapel ist, und spiel die Karte, die am meisten wehtut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Así que nunca te quedará una scopa que tus cartas puedan hacer. Cuenta lo que queda en el mazo y juega la carta que más duela."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune scopa que vos cartes pourraient faire ne vous sera donc laissée. Comptez ce qui reste dans la pioche, et jouez la carte qui fait le plus mal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quindi non ti resterà mai una scopa che le tue carte possono fare. Conta cosa resta nel mazzo e gioca la carta che fa più male."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Então nunca vão deixar para você uma scopa que suas cartas possam fazer. Conte o que falta sair do baralho e jogue a carta que mais dói."
+          }
+        }
+      }
+    },
     "Soft guitar and bass. Thinking music" : {
       "localizations" : {
         "de" : {
@@ -47895,6 +48691,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solo"
+          }
+        }
+      }
+    },
+    "Somebody has been eating the biscuits in lifeboat four. The cabin boy helps you find out who." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemand isst den Zwieback aus Rettungsboot vier. Der Schiffsjunge hilft dir herauszufinden, wer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguien se está comiendo las galletas del bote salvavidas número cuatro. El grumete te ayuda a averiguar quién."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelqu'un mange les biscuits du canot numéro quatre. Le mousse vous aide à trouver qui."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualcuno mangia le gallette della scialuppa numero quattro. Il mozzo ti aiuta a scoprire chi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguém anda comendo os biscoitos do bote salva-vidas número quatro. O grumete ajuda você a descobrir quem."
           }
         }
       }
@@ -48615,6 +49446,40 @@
         }
       }
     },
+    "Steamer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dampfer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vapor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquebot"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piroscafo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vapor"
+          }
+        }
+      }
+    },
     "Steel edged in gold. Very mysterious" : {
       "localizations" : {
         "de" : {
@@ -48815,6 +49680,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parar"
+          }
+        }
+      }
+    },
+    "Storm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sturm"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tormenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempête"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempesta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempestade"
           }
         }
       }
@@ -52318,6 +53217,41 @@
         }
       }
     },
+    "The cabin boy has played every passenger since Genova, and he is four points up on all of them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schiffsjunge hat seit Genova gegen jeden Passagier gespielt und liegt bei allen vier Punkte vorn."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El grumete ha jugado contra todos los pasajeros desde Genova y les saca cuatro puntos a todos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mousse a joué contre tous les passagers depuis Gênes, et il mène de quatre points contre chacun."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il mozzo ha giocato con tutti i passeggeri da Genova, ed è avanti di quattro punti con ognuno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O grumete jogou com todos os passageiros desde Genova e está quatro pontos à frente de todos."
+          }
+        }
+      }
+    },
     "The campaign teaches one as you travel: the Napola in Napoli, Asso piglia tutto in Sicily, Re bello in Venice and the Scopone in Rome. Each comes with a short lesson the first time." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52451,6 +53385,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "As cartas estão viradas para baixo de novo, e cada partida paga o que deve. Digite o código de novo para trazer de volta."
+          }
+        }
+      }
+    },
+    "The cardsharp sees your hand." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Falschspieler sieht dein Blatt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El tahúr ve tu mano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tricheur voit votre main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il baro vede la tua mano."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O trapaceiro vê a sua mão."
           }
         }
       }
@@ -52968,6 +53936,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O baralho na sua mão e na mesa."
+          }
+        }
+      }
+    },
+    "The deck tips one way, then the other. Hold your cards down and play quickly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Deck kippt erst zur einen Seite, dann zur anderen. Halt deine Karten fest und spiel schnell."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cubierta se inclina hacia un lado y luego hacia el otro. Sujeta bien tus cartas y juega rápido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pont penche d'un côté, puis de l'autre. Tenez bien vos cartes et jouez vite."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il ponte si inclina da una parte, poi dall'altra. Tieni ferme le carte e gioca in fretta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O convés pende para um lado, depois para o outro. Segure bem suas cartas e jogue rápido."
           }
         }
       }
@@ -56132,6 +57135,41 @@
         }
       }
     },
+    "The stoker feeds the boilers every fifteen seconds. He plays at the same speed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Heizer füttert die Kessel alle fünfzehn Sekunden. Er spielt im selben Tempo."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El fogonero alimenta las calderas cada quince segundos. Juega a la misma velocidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chauffeur nourrit les chaudières toutes les quinze secondes. Il joue au même rythme."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il fuochista carica le caldaie ogni quindici secondi. E gioca alla stessa velocità."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O foguista alimenta as caldeiras a cada quinze segundos. E joga na mesma velocidade."
+          }
+        }
+      }
+    },
     "The table" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -58288,6 +59326,41 @@
         }
       }
     },
+    "Three officers, three games, the captain last. Lose one and it is back to the bosun." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drei Offiziere, drei Partien, der Kapitän zuletzt. Verlierst du eine, geht es zurück zum Bootsmann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tres oficiales, tres partidas, el capitán el último. Pierde una y vuelves con el contramaestre."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trois officiers, trois parties, le capitaine en dernier. Perdez-en une et vous revoilà face au maître d'équipage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tre ufficiali, tre partite, il capitano per ultimo. Perdine una e si torna dal nostromo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Três oficiais, três partidas, o capitão por último. Perca uma e você volta para o contramestre."
+          }
+        }
+      }
+    },
     "Three players" : {
       "localizations" : {
         "de" : {
@@ -60060,6 +61133,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutto pulito!"
+          }
+        }
+      }
+    },
+    "Twelve days at sea and one deck of cards" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwölf Tage auf See und ein einziges Kartenspiel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doce días de mar y una sola baraja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Douze jours en mer et un seul jeu de cartes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodici giorni di mare e un solo mazzo di carte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doze dias de mar e um só baralho"
+          }
+        }
+      }
+    },
+    "Twelve days to New York. Bring cards" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwölf Tage bis New York. Karten nicht vergessen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doce días hasta Nueva York. Trae cartas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Douze jours jusqu'à New York. Prenez des cartes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodici giorni fino a New York. Porta le carte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doze dias até Nova York. Leve cartas"
           }
         }
       }
@@ -78679,6 +79821,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sistema"
+          }
+        }
+      }
+    },
+    "Zio Sal has fried zeppole at the feast since 1926, and never lost a game in its eleven days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Sal frittiert seit 1926 Zeppole auf dem Fest und hat in seinen elf Tagen nie eine Partie verloren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Sal fríe zeppole en la fiesta desde 1926 y nunca ha perdido una partida en sus once días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Sal fait frire des zeppole à la fête depuis 1926, et n'a jamais perdu une partie pendant ses onze jours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Sal frigge zeppole alla festa dal 1926, e non ha mai perso una partita nei suoi undici giorni."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zio Sal frita zeppole na festa desde 1926 e nunca perdeu uma partida em seus onze dias."
           }
         }
       }
