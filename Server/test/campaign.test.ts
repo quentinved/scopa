@@ -195,7 +195,7 @@ test("an app counting thirty-six is unchanged, and reads the second road as Trev
   assert.equal(invalidProgress({ road: 36, stage: 37, stars: 0 }), "bad stage");
   assert.equal(invalidProgress({ road: 36, stage: 36, stars: 109 }), "bad stars");
   assert.equal(progressOf({ road: 36, stage: 36, stars: 108 }).stage, 36);
-  assert.deepEqual(rowsForRoad([row(9), row(36), row(45), row(60), row(114), row(120)], 36).map((r) => r.stage), [9, 36, 36, 36, 36, 36]);
+  assert.deepEqual(rowsForRoad([row(9), row(36), row(45), row(60), row(114), row(120), row(138)], 36).map((r) => r.stage), [9, 36, 36, 36, 36, 36, 36]);
   const folded = stagesForRoad([
     { stage: 35, count: 1, faces: [face("a")] },
     { stage: 40, count: 2, faces: [face("b"), face("c")] },
@@ -206,16 +206,16 @@ test("an app counting thirty-six is unchanged, and reads the second road as Trev
 });
 
 test("an app without a road reads the second road as its own last table", () => {
-  assert.deepEqual(rowsForRoad([row(36), row(45), row(60), row(114), row(120)], 30).map((r) => r.stage), [30, 30, 30, 30, 30]);
+  assert.deepEqual(rowsForRoad([row(36), row(45), row(60), row(114), row(120), row(138)], 30).map((r) => r.stage), [30, 30, 30, 30, 30, 30]);
   assert.equal(invalidProgress({ stage: 31, stars: 0 }), "bad stage");
 });
 
 test("a fresh board takes the whole road and no further", async () => {
   const db = await database("anna");
-  await recordProgress(db, "G:anna", progress(120, 360), DAY);
-  assert.deepEqual([(await campaignBoard(db, null)).top[0].stage, (await campaignBoard(db, null)).top[0].stars], [120, 360]);
-  await assert.rejects(recordProgress(db, "G:anna", progress(121, 360), later(1)));
-  await assert.rejects(recordProgress(db, "G:anna", progress(120, 361), later(1)));
+  await recordProgress(db, "G:anna", progress(138, 414), DAY);
+  assert.deepEqual([(await campaignBoard(db, null)).top[0].stage, (await campaignBoard(db, null)).top[0].stars], [138, 414]);
+  await assert.rejects(recordProgress(db, "G:anna", progress(139, 414), later(1)));
+  await assert.rejects(recordProgress(db, "G:anna", progress(138, 415), later(1)));
 });
 
 test("015 widens a board counted in thirty-six to sixty, every table where it was", async () => {
@@ -249,7 +249,7 @@ test("an app on the second road still counts sixty, and reads the third road as 
   assert.equal(invalidProgress({ road: 60, stage: 61, stars: 0 }), "bad stage");
   assert.equal(invalidProgress({ road: 60, stage: 60, stars: 181 }), "bad stars");
   assert.equal(progressOf({ road: 60, stage: 60, stars: 180 }).stage, 60);
-  assert.deepEqual(rowsForRoad([row(9), row(60), row(61), row(90), row(114), row(120)], 60).map((r) => r.stage), [9, 60, 60, 60, 60, 60]);
+  assert.deepEqual(rowsForRoad([row(9), row(60), row(61), row(90), row(114), row(120), row(138)], 60).map((r) => r.stage), [9, 60, 60, 60, 60, 60, 60]);
   const folded = stagesForRoad([
     { stage: 59, count: 1, faces: [face("a")] },
     { stage: 60, count: 1, faces: [face("b")] },
@@ -263,7 +263,7 @@ test("016 widens a board counted in sixty to a hundred and fourteen, every table
   const db = await database("anna", "bruno");
   // The board as 015 left it, checks of sixty and all.
   await migrate(db, "migrations/015-campaign-second-road.sql");
-  await db.prepare(`DELETE FROM campaign_road WHERE tables IN (114, 120)`).run();
+  await db.prepare(`DELETE FROM campaign_road WHERE tables IN (114, 120, 138)`).run();
   await recordProgress(db, "G:anna", progress(13, 30), DAY);
   await recordProgress(db, "G:bruno", progress(60, 180, "crown"), DAY);
   await assert.rejects(recordProgress(db, "G:bruno", progress(61, 181), later(1)));
@@ -278,8 +278,7 @@ test("016 widens a board counted in sixty to a hundred and fourteen, every table
   assert.deepEqual(results.map((road) => road.tables), [36, 60, 114]);
 });
 
-test("an app on the road's end posts and reads in a hundred and twenty, every table as it is", () => {
-  assert.deepEqual([STAGES, MAX_STARS], [120, 360]);
+test("an app on La Superba posts and reads in a hundred and twenty, every table as it is", () => {
   assert.equal(invalidProgress({ road: 120, stage: 120, stars: 360 }), null);
   assert.equal(invalidProgress({ road: 120, stage: 121, stars: 0 }), "bad stage");
   assert.equal(invalidProgress({ road: 120, stage: 120, stars: 361 }), "bad stars");
@@ -294,7 +293,7 @@ test("an app on the third road still counts 114, and reads La Superba as its 114
   assert.equal(invalidProgress({ road: 114, stage: 115, stars: 0 }), "bad stage");
   assert.equal(invalidProgress({ road: 114, stage: 114, stars: 343 }), "bad stars");
   assert.equal(progressOf({ road: 114, stage: 114, stars: 342 }).stage, 114);
-  assert.deepEqual(rowsForRoad([row(9), row(113), row(114), row(115), row(120)], 114).map((r) => r.stage), [9, 113, 114, 114, 114]);
+  assert.deepEqual(rowsForRoad([row(9), row(113), row(114), row(115), row(120), row(138)], 114).map((r) => r.stage), [9, 113, 114, 114, 114, 114]);
   const folded = stagesForRoad([
     { stage: 113, count: 1, faces: [face("a")] },
     { stage: 114, count: 1, faces: [face("b")] },
@@ -308,7 +307,7 @@ test("017 widens a board counted in 114 to a hundred and twenty, every table whe
   const db = await database("anna", "bruno");
   // The board as 016 left it, checks of 114 and all.
   await migrate(db, "migrations/016-campaign-third-road.sql");
-  await db.prepare(`DELETE FROM campaign_road WHERE tables = 120`).run();
+  await db.prepare(`DELETE FROM campaign_road WHERE tables IN (120, 138)`).run();
   await recordProgress(db, "G:anna", progress(13, 30), DAY);
   await recordProgress(db, "G:bruno", progress(114, 342, "crown"), DAY);
   await assert.rejects(recordProgress(db, "G:bruno", progress(115, 343), later(1)));
@@ -321,4 +320,50 @@ test("017 widens a board counted in 114 to a hundred and twenty, every table whe
   assert.deepEqual([top[0].name, top[0].stage, top[0].stars], ["bruno", 118, 350]);
   const { results } = await db.prepare(`SELECT tables FROM campaign_road ORDER BY tables`).all<{ tables: number }>();
   assert.deepEqual(results.map((road) => road.tables), [36, 60, 114, 120]);
+});
+
+test("an app on the road's end posts and reads in a hundred and thirty-eight, every table as it is", () => {
+  assert.deepEqual([STAGES, MAX_STARS], [138, 414]);
+  assert.equal(invalidProgress({ road: 138, stage: 138, stars: 414 }), null);
+  assert.equal(invalidProgress({ road: 138, stage: 139, stars: 0 }), "bad stage");
+  assert.equal(invalidProgress({ road: 138, stage: 138, stars: 415 }), "bad stars");
+  assert.equal(invalidProgress({ road: 138, stage: 125, stars: 376 }), "more stars than tables");
+  assert.equal(progressOf({ road: 138, stage: 130, stars: 380 }).stage, 130);
+  assert.deepEqual(rowsForRoad([row(9), row(120), row(121), row(138)], 138).map((r) => r.stage), [9, 120, 121, 138]);
+  const tables = [{ stage: 130, count: 2, faces: [face("a"), face("b")] }];
+  assert.deepEqual(stagesForRoad(tables, 138), tables);
+});
+
+test("an app on La Superba still counts a hundred and twenty, and reads the fourth road as its 120th", () => {
+  assert.equal(invalidProgress({ road: 120, stage: 120, stars: 360 }), null);
+  assert.equal(invalidProgress({ road: 120, stage: 121, stars: 0 }), "bad stage");
+  assert.equal(invalidProgress({ road: 120, stage: 120, stars: 361 }), "bad stars");
+  assert.equal(progressOf({ road: 120, stage: 120, stars: 360 }).stage, 120);
+  assert.deepEqual(rowsForRoad([row(9), row(119), row(120), row(121), row(138)], 120).map((r) => r.stage), [9, 119, 120, 120, 120]);
+  const folded = stagesForRoad([
+    { stage: 119, count: 1, faces: [face("a")] },
+    { stage: 120, count: 1, faces: [face("b")] },
+    { stage: 121, count: 2, faces: [face("c"), face("d")] },
+    { stage: 138, count: 5, faces: [face("e"), face("f"), face("g")] },
+  ], 120);
+  assert.deepEqual(folded.map((t) => [t.stage, t.count, t.faces.map((f) => f.id)]), [[119, 1, ["a"]], [120, 8, ["b", "c", "d"]]]);
+});
+
+test("018 widens a board counted in a hundred and twenty to a hundred and thirty-eight, every table where it was", async () => {
+  const db = await database("anna", "bruno");
+  // The board as 017 left it, checks of 120 and all.
+  await migrate(db, "migrations/017-campaign-superba.sql");
+  await db.prepare(`DELETE FROM campaign_road WHERE tables = 138`).run();
+  await recordProgress(db, "G:anna", progress(13, 30), DAY);
+  await recordProgress(db, "G:bruno", progress(120, 360, "crown"), DAY);
+  await assert.rejects(recordProgress(db, "G:bruno", progress(121, 361), later(1)));
+  await migrate(db, "migrations/018-campaign-fourth-road.sql");
+  await migrate(db, "migrations/018-campaign-fourth-road.sql");
+  assert.deepEqual(await stagesOf(db), { "G:anna": 13, "G:bruno": 120 });
+  assert.equal((await campaignBoard(db, null)).top[0].mark, "crown");
+  await recordProgress(db, "G:bruno", progress(138, 414), later(2));
+  const { top } = await campaignBoard(db, null);
+  assert.deepEqual([top[0].name, top[0].stage, top[0].stars], ["bruno", 138, 414]);
+  const { results } = await db.prepare(`SELECT tables FROM campaign_road ORDER BY tables`).all<{ tables: number }>();
+  assert.deepEqual(results.map((road) => road.tables), [36, 60, 114, 120, 138]);
 });

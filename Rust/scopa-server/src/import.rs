@@ -7,9 +7,10 @@
 //! a campaign board still counted in thirty, and 015 only on one still checked at thirty-six,
 //! in that order, because 012 run after 015 would put the old checks back. Those two are the
 //! Worker's own files, copied into `legacy/`. The third road's widening (the Worker's 016) is
-//! migration 0003 here, and La Superba's (the Worker's 017) is 0004, so they run with the
-//! rest, on a board D1 widened already or not; La Superba's rows wait outside the board while
-//! 0003, whose checks stop at 114, runs. Cloudflare's `_cf_*` tables are dropped.
+//! migration 0003 here, La Superba's (the Worker's 017) is 0004 and the fourth road's (the
+//! Worker's 018) is 0005, so they run with the rest, on a board D1 widened already or not; the
+//! rows past 114 wait outside the board while 0003 and 0004, whose checks stop at 114 and 120,
+//! run. Cloudflare's `_cf_*` tables are dropped.
 //!
 //! The target is written beside itself and renamed into place at the end, and an existing file
 //! is never overwritten without `--force`, so a live database cannot be clobbered by mistake.
@@ -220,9 +221,10 @@ pub async fn level(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Re
 }
 
 /// 012 for a board still counted in thirty, then 015 for one still checked at thirty-six. A
-/// board checked at sixty, at 114 because D1 ran 016, or at 120 because it ran 017 too, is left
-/// alone (015 would narrow it back, or fail on its rows past sixty); migrations 0003 and 0004
-/// take any of them to 120, once La Superba's rows are set aside from 0003's narrower checks.
+/// board checked at sixty, at 114 because D1 ran 016, at 120 because it ran 017 too, or at 138
+/// because it ran 018 as well, is left alone (015 would narrow it back, or fail on its rows past
+/// sixty); migrations 0003, 0004 and 0005 take any of them to 138, once the rows past 114 are
+/// set aside from 0003's and 0004's narrower checks.
 pub async fn level_campaign(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Result<()> {
     if !table_exists(conn, "campaign_progress").await? {
         return Ok(());
@@ -237,22 +239,24 @@ pub async fn level_campaign(conn: &mut SqliteConnection, report: &mut Report) ->
         sqlx::query_as("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'campaign_progress'")
             .fetch_one(&mut *conn)
             .await?;
-    let widened =
-        ["BETWEEN 1 AND 60", "BETWEEN 1 AND 114", "BETWEEN 1 AND 120"].iter().any(|checks| shape.contains(checks));
+    let widened = ["BETWEEN 1 AND 60", "BETWEEN 1 AND 114", "BETWEEN 1 AND 120", "BETWEEN 1 AND 138"]
+        .iter()
+        .any(|checks| shape.contains(checks));
     if !widened {
         run_legacy(conn, LEGACY_015).await?;
         report.notes.push("campaign: ran 015 (the second road's sixty tables)".into());
     }
-    if shape.contains("BETWEEN 1 AND 120") {
+    if ["BETWEEN 1 AND 120", "BETWEEN 1 AND 138"].iter().any(|checks| shape.contains(checks)) {
         set_superba_aside(conn, report).await?;
     }
     Ok(())
 }
 
-/// Where La Superba's rows wait while migration 0003, which checks the board at 114, runs.
+/// Where La Superba's rows and the fourth road's wait while migrations 0003 and 0004, which
+/// check the board at 114 and 120, run.
 const SUPERBA_ASIDE: &str = "campaign_progress_superba";
 
-/// The rows past the third road's 114 tables, out of the board until 0004 has widened it.
+/// The rows past the third road's 114 tables, out of the board until 0005 has widened it.
 async fn set_superba_aside(conn: &mut SqliteConnection, report: &mut Report) -> sqlx::Result<()> {
     sqlx::raw_sql(&format!(
         "CREATE TABLE {SUPERBA_ASIDE} AS SELECT * FROM campaign_progress WHERE stage > 114 OR stars > 342;
@@ -268,7 +272,7 @@ async fn set_superba_aside(conn: &mut SqliteConnection, report: &mut Report) -> 
     Ok(())
 }
 
-/// Back onto the board, now that 0004 checks it at 120.
+/// Back onto the board, now that 0005 checks it at 138.
 async fn put_superba_back(conn: &mut SqliteConnection) -> sqlx::Result<()> {
     if !table_exists(conn, SUPERBA_ASIDE).await? {
         return Ok(());
