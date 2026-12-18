@@ -168,8 +168,8 @@ fall back to their own error handling; the next search starts fresh).
    pointed at this server; HTTP and a relay game through it.
 2. **Bring D1 level.** Compare `npx wrangler@4 d1 execute scopa --remote --command "SELECT
    name, sql FROM sqlite_master"` with `Server/schema.sql`. `import-d1` levels the known
-   gaps itself (001/004/014's columns, 012 then 015 for the campaign, and 016, 017 and 018 as
-   migrations 0003, 0004 and 0005) and refuses an export whose schema it cannot bring level,
+   gaps itself (001/004/014's columns, 012 then 015 for the campaign, and 016, 017, 018 and 019
+   as migrations 0003, 0004, 0005 and 0006) and refuses an export whose schema it cannot bring level,
    so this is a check, not a chore.
 3. **Freeze writes.** Nothing in the old Worker can be paused without deploying it, which
    this plan never does, so the freeze is just speed: steps 4–8 back to back, in minutes.

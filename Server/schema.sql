@@ -212,8 +212,8 @@ CREATE TABLE IF NOT EXISTS coupon_uses (
 -- only climb. The mark, livery and cornice are what the map draws their face with. See campaign.ts.
 CREATE TABLE IF NOT EXISTS campaign_progress (
   player_id  TEXT PRIMARY KEY REFERENCES players(id),
-  stage      INTEGER NOT NULL CHECK (stage BETWEEN 1 AND 138),  -- the table the road has reached
-  stars      INTEGER NOT NULL CHECK (stars BETWEEN 0 AND 414),
+  stage      INTEGER NOT NULL CHECK (stage BETWEEN 1 AND 144),  -- the table the road has reached
+  stars      INTEGER NOT NULL CHECK (stars BETWEEN 0 AND 432),
   mark       TEXT,                                              -- the seat mark worn, null for the initial
   livery     TEXT,                                              -- the seat colour, null for the table's own
   cornice    TEXT,                                              -- the ring round the mark, null for none
@@ -221,15 +221,16 @@ CREATE TABLE IF NOT EXISTS campaign_progress (
 );
 
 -- How many tables the stage numbers above count from, so 012 renumbers a board only once.
--- The second road (015), the third (016), La Superba (017) and the fourth road (018) were
--- added at the end, so sixty is thirty-six with more after it, 114 is sixty with more after it,
--- 120 is 114 with more, and 138 is 120 with more.
+-- The second road (015), the third (016), La Superba (017), the fourth road (018) and Le
+-- Feste (019) were added at the end, so sixty is thirty-six with more after it, 114 is sixty
+-- with more after it, 120 is 114 with more, 138 is 120 with more, and 144 is 138 with more.
 CREATE TABLE IF NOT EXISTS campaign_road (tables INTEGER PRIMARY KEY);
 INSERT OR IGNORE INTO campaign_road (tables) VALUES (36);
 INSERT OR IGNORE INTO campaign_road (tables) VALUES (60);
 INSERT OR IGNORE INTO campaign_road (tables) VALUES (114);
 INSERT OR IGNORE INTO campaign_road (tables) VALUES (120);
 INSERT OR IGNORE INTO campaign_road (tables) VALUES (138);
+INSERT OR IGNORE INTO campaign_road (tables) VALUES (144);
 
 CREATE INDEX IF NOT EXISTS campaign_by_stars ON campaign_progress (stars DESC, stage DESC, updated_at ASC);
 CREATE INDEX IF NOT EXISTS campaign_by_stage ON campaign_progress (stage, updated_at DESC);

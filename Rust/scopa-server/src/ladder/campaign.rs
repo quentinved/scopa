@@ -5,10 +5,11 @@
 //! sender, but the stars are what the app says. Both numbers only climb. A face is the seat
 //! mark, livery and cornice the player wears, checked for shape and never for meaning.
 //!
-//! The road grew five times: 012 put Piemonte's six tables after Liguria's six, 015 added a
-//! second road at the end, 016 a third after it, 017 La Superba after that and 018 a fourth
-//! road after La Superba. Rows are stored on the 138-table road; a build that counts in thirty,
-//! thirty-six, sixty, 114 or 120 reads and writes its own numbering, translated here.
+//! The road grew six times: 012 put Piemonte's six tables after Liguria's six, 015 added a
+//! second road at the end, 016 a third after it, 017 La Superba after that, 018 a fourth road
+//! after La Superba and 019 Le Feste after that. Rows are stored on the 144-table road; a build
+//! that counts in thirty, thirty-six, sixty, 114, 120 or 138 reads and writes its own
+//! numbering, translated here.
 
 use axum::extract::{Query, State};
 use chrono::{DateTime, Utc};
@@ -24,10 +25,10 @@ use crate::presence::invalid_friends;
 use crate::state::Shared;
 use crate::time::iso;
 
-/// A hundred and thirty-eight tables, three stars each: Piemonte in, the second road after
-/// Roma, the third after Lombardia, La Superba after it and the fourth road at the end.
-/// Mirrors Campaign.swift.
-pub const STAGES: i64 = 138;
+/// A hundred and forty-four tables, three stars each: Piemonte in, the second road after
+/// Roma, the third after Lombardia, La Superba after it, the fourth road after that and Le
+/// Feste at the end. Mirrors Campaign.swift.
+pub const STAGES: i64 = 144;
 pub const MAX_STARS: i64 = STAGES * 3;
 /// Faces sent per table; the map shows these and a count of the rest.
 pub const FACES_PER_STAGE: usize = 3;
@@ -42,14 +43,16 @@ pub const SECOND_ROAD_STAGES: i64 = 60;
 pub const THIRD_ROAD_STAGES: i64 = 114;
 /// Tables on the road from 017 to 018: La Superba in, the fourth road not yet.
 pub const SUPERBA_STAGES: i64 = 120;
+/// Tables on the road from 018 to 019: the fourth road in, Le Feste not yet.
+pub const FOURTH_ROAD_STAGES: i64 = 138;
 /// Liguria's tables, numbered alike on every road; Piemonte's six follow them.
 const LIGURIA: i64 = 6;
 const PIEMONTE: i64 = 6;
 
-/// Which road a request counts in: a hundred and thirty-eight, 120, 114, sixty or thirty-six
-/// when the app says so, else thirty.
+/// Which road a request counts in: a hundred and forty-four, 138, 120, 114, sixty or
+/// thirty-six when the app says so, else thirty.
 pub fn road_of(value: Option<f64>) -> i64 {
-    let roads = [STAGES, SUPERBA_STAGES, THIRD_ROAD_STAGES, SECOND_ROAD_STAGES, PIEMONTE_STAGES];
+    let roads = [STAGES, FOURTH_ROAD_STAGES, SUPERBA_STAGES, THIRD_ROAD_STAGES, SECOND_ROAD_STAGES, PIEMONTE_STAGES];
     value.and_then(|road| roads.into_iter().find(|&known| road == known as f64)).unwrap_or(OLD_STAGES)
 }
 
@@ -59,9 +62,9 @@ pub fn from_road(stage: i64, road: i64) -> i64 {
 }
 
 /// A table on the board, as a shorter road numbers it: Piemonte reads as Napoli's first on the
-/// old thirty, and a table past the end of a road as its last, so the fourth road is the 120th
-/// table to a reader on 120, La Superba the 114th to one on 114, and the third road the
-/// sixtieth to one on sixty.
+/// old thirty, and a table past the end of a road as its last, so Le Feste is the 138th table
+/// to a reader on 138, the fourth road the 120th to one on 120, La Superba the 114th to one on
+/// 114, and the third road the sixtieth to one on sixty.
 pub fn to_road(stage: i64, road: i64) -> i64 {
     let counted = if road != OLD_STAGES || stage <= LIGURIA { stage } else { (stage - PIEMONTE).max(LIGURIA + 1) };
     counted.min(road)

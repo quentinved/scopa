@@ -247,7 +247,7 @@ async fn an_export_already_on_la_superba_keeps_every_table_past_the_third_road()
     assert_eq!(stages(ladder.get("/v1/campaign/board?road=60").await), [60, 13]);
     let roads: Vec<(i64,)> =
         sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(ladder.db()).await.unwrap();
-    assert_eq!(roads, [(36,), (60,), (114,), (120,), (138,)]);
+    assert_eq!(roads, [(36,), (60,), (114,), (120,), (138,), (144,)]);
     let written = ladder
         .post("/v1/campaign", json!({ "road": 120, "stage": 120, "stars": 360, "identity": identity("G:bruno") }))
         .await;
@@ -282,9 +282,44 @@ async fn an_export_already_on_the_fourth_road_keeps_every_table_past_la_superba(
     assert_eq!(stages(ladder.get("/v1/campaign/board?road=114").await), [114, 13]);
     let roads: Vec<(i64,)> =
         sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(ladder.db()).await.unwrap();
-    assert_eq!(roads, [(36,), (60,), (114,), (120,), (138,)]);
+    assert_eq!(roads, [(36,), (60,), (114,), (120,), (138,), (144,)]);
     let written = ladder
         .post("/v1/campaign", json!({ "road": 138, "stage": 138, "stars": 414, "identity": identity("G:bruno") }))
+        .await;
+    assert_eq!(written.1["rank"], 1);
+}
+
+/// The same export from a D1 that ran 019 as well: checked at 144, and Anna on Le Feste.
+fn feste_export() -> String {
+    fourth_road_export()
+        .replace("BETWEEN 1 AND 138", "BETWEEN 1 AND 144")
+        .replace("BETWEEN 0 AND 414", "BETWEEN 0 AND 432")
+        .replace("VALUES(138);", "VALUES(138);\nINSERT INTO \"campaign_road\" (\"tables\") VALUES(144);")
+        .replace("'G:anna',130,400", "'G:anna',141,420")
+}
+
+#[tokio::test]
+async fn an_export_already_on_le_feste_keeps_every_table_past_the_fourth_road() {
+    let dir = tempfile::tempdir().unwrap();
+    let export = dir.path().join("scopa-d1.sql");
+    std::fs::write(&export, feste_export()).unwrap();
+    let into = dir.path().join("scopa.db");
+    let report = import(&export, &into, false).await.unwrap();
+    let notes: Vec<&String> = report.notes.iter().filter(|note| note.starts_with("campaign:")).collect();
+    assert_eq!(notes, ["campaign: set 1 rows past 114 aside while 0003 ran"], "{:?}", report.notes);
+
+    let ladder = serving(into).await;
+    let stages = |board: serde_json::Value| -> Vec<i64> {
+        board["top"].as_array().unwrap().iter().map(|row| row["stage"].as_i64().unwrap()).collect()
+    };
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=144").await), [141, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=138").await), [138, 13]);
+    assert_eq!(stages(ladder.get("/v1/campaign/board?road=120").await), [120, 13]);
+    let roads: Vec<(i64,)> =
+        sqlx::query_as("SELECT tables FROM campaign_road ORDER BY tables").fetch_all(ladder.db()).await.unwrap();
+    assert_eq!(roads, [(36,), (60,), (114,), (120,), (138,), (144,)]);
+    let written = ladder
+        .post("/v1/campaign", json!({ "road": 144, "stage": 144, "stars": 432, "identity": identity("G:bruno") }))
         .await;
     assert_eq!(written.1["rank"], 1);
 }
@@ -341,4 +376,22 @@ async fn migration_0005_carries_a_campaign_row_without_its_player_over() {
     let rows: Vec<(String, i64)> =
         sqlx::query_as("SELECT player_id, stage FROM campaign_progress").fetch_all(ladder.db()).await.unwrap();
     assert_eq!(rows, [("G:ghost".to_string(), 130)]);
+}
+
+#[tokio::test]
+async fn migration_0006_carries_a_campaign_row_without_its_player_over() {
+    let ladder = Ladder::new().await;
+    // A row D1 let in without its player, on Le Feste, on a database from before 0006.
+    ladder
+        .sql(
+            "PRAGMA foreign_keys = OFF;
+             INSERT INTO campaign_progress (player_id, stage, stars, updated_at) VALUES ('G:ghost', 141, 420, '2026-12-18');
+             DELETE FROM _sqlx_migrations WHERE version = 6;
+             PRAGMA foreign_keys = ON;",
+        )
+        .await;
+    db::migrate(ladder.db()).await.unwrap();
+    let rows: Vec<(String, i64)> =
+        sqlx::query_as("SELECT player_id, stage FROM campaign_progress").fetch_all(ladder.db()).await.unwrap();
+    assert_eq!(rows, [("G:ghost".to_string(), 141)]);
 }

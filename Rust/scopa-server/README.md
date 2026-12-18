@@ -8,7 +8,7 @@ tell apart from it.
 | Milestone | State |
 |---|---|
 | **M0** groundwork | `scopa-wire` (the wire, held to Swift's own fixtures and to the Worker's answers), this crate (axum, tokio, sqlx with bundled SQLite, migrations built in, `scopa.toml` + `SCOPA_*` env, JSON logs, `/health` and `/v1/health`, `/metrics` on loopback), the privacy, support and invitation pages, the AASA and `assetlinks.json`, the deploy kit in `deploy/` |
-| **M1** ladder parity | every non-room `/v1` route, Game Center verification as `gamecenter.ts` did it, the 125 Worker tests ported, a 166-step replay of the Worker's own answers, `import-d1` |
+| **M1** ladder parity | every non-room `/v1` route, Game Center verification as `gamecenter.ts` did it, the 128 Worker tests ported, a 166-step replay of the Worker's own answers, `import-d1` |
 | **M2** rooms and queue | v1 relay rooms as actors on `room.ts`'s wire, the ranked `Line` and its queue routes, rooms kept across restarts, the proxy Worker in `Server/proxy/`. Not yet done: the spike through Cloudflare and the cutover itself, which are the owner's (see `deploy/README.md`) |
 
 ## Run it here
@@ -105,9 +105,9 @@ value either the rows or `wrangler d1 execute --json`'s answer), drops Cloudflar
 tables, brings an older schema level (001/004/014's columns where missing, then 012 for a
 board still counted in thirty and 015 for one checked at thirty-six, in that order, from the
 Worker's own files in `legacy/`), runs the migrations (0003 widens the board to the third
-road's 114 tables as the Worker's 016 does, 0004 to La Superba's 120 as its 017 does, and
-0005 to the fourth road's 138 as its 018 does, whether D1 ran them or not; rows past 114 wait
-outside the board while 0003 and 0004 run), checks
+road's 114 tables as the Worker's 016 does, 0004 to La Superba's 120 as its 017 does, 0005
+to the fourth road's 138 as its 018 does, and 0006 to Le Feste's 144 as its 019 does, whether
+D1 ran them or not; rows past 114 wait outside the board while 0003, 0004 and 0005 run), checks
 every table against a fresh baseline and `PRAGMA integrity_check`, reports rows per table and
 orphaned rows, and only then renames the file into place. It never overwrites a file without
 `--force`.
@@ -138,11 +138,11 @@ src/
   import.rs      import-d1
 migrations/      0001 = Server/schema.sql verbatim, 0002 = relay_rooms, 0003 = the Worker's 016
                  (the campaign's 114 tables), 0004 = the Worker's 017 (the campaign's 120
-                 tables), 0005 = the Worker's 018 (the campaign's 138 tables); built into the
-                 binary
+                 tables), 0005 = the Worker's 018 (the campaign's 138 tables), 0006 = the
+                 Worker's 019 (the campaign's 144 tables); built into the binary
 legacy/          the Worker's D1 migrations the import (and its tests) still use
 deploy/          systemd, Caddy, deploy.sh, provision.sh, Litestream, backups, README
-tests/           worker/ (the 125), parity.rs, tables.rs, import.rs, parity/record-worker.ts
+tests/           worker/ (the 128), parity.rs, tables.rs, import.rs, parity/record-worker.ts
 ```
 
 Migrations are additive only, and a binary ignores migrations newer than itself, so a

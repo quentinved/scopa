@@ -195,10 +195,10 @@ on trust like the weekly challenge: only the post is signed, and both numbers on
 A face is the seat mark, livery and cornice the player wears, as the app's raw values.
 
 - `POST /v1/campaign` — `{road?, stage, stars, mark?, livery?, cornice?, identity}`. `stage`
-  is the table reached (1–138), `stars` the total (at most three per table reached). Returns
+  is the table reached (1–144), `stars` the total (at most three per table reached). Returns
   the player's place, `{played, rank, percentile}`. `road` is how many tables the app counts
-  (138, 120, 114, 60 or 36; anything else is the old 30), here and on the reads below: rows
-  are kept on the 138 road, and a shorter road reads every table past its end as its last.
+  (144, 138, 120, 114, 60 or 36; anything else is the old 30), here and on the reads below:
+  rows are kept on the 144 road, and a shorter road reads every table past its end as its last.
 - `GET /v1/campaign/board?player=` — `{top, you}`: fifty rows of `{id, name, stage, stars,
   mark, livery, cornice}`, most stars first, then the furthest road, then who got there first.
 - `POST /v1/campaign/board/friends` — `{player, friends}`. The same, among those ids only.
@@ -218,9 +218,9 @@ checks; run it with the app release that brings Piemonte:
 wrangler d1 execute scopa --remote --file migrations/012-campaign-piemonte.sql   # once
 ```
 
-The second road (sixty tables), the third (114), La Superba (120) and the fourth road (138)
-were added at the end, so every table keeps its number and `015`, `016`, `017` and `018` only
-widen the checks. Run each once, in order, before deploying the Worker that counts that far,
+The second road (sixty tables), the third (114), La Superba (120), the fourth road (138) and
+Le Feste (144) were added at the end, so every table keeps its number and `015`, `016`, `017`,
+`018` and `019` only widen the checks. Run each once, in order, before deploying the Worker that counts that far,
 which goes out before the app release that does:
 
 ```sh
@@ -228,6 +228,7 @@ wrangler d1 execute scopa --remote --file migrations/015-campaign-second-road.sq
 wrangler d1 execute scopa --remote --file migrations/016-campaign-third-road.sql    # once, after 015
 wrangler d1 execute scopa --remote --file migrations/017-campaign-superba.sql       # once, after 016
 wrangler d1 execute scopa --remote --file migrations/018-campaign-fourth-road.sql   # once, after 017
+wrangler d1 execute scopa --remote --file migrations/019-campaign-feste.sql         # once, after 018
 ```
 
 ### Tables
