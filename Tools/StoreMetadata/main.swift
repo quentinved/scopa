@@ -223,21 +223,22 @@ for listing in listings {
 let notes = """
 No account, sign-up or demo credentials are needed. Everything opens from the lobby.
 
-Fastest way to see a full game on one device: tap Quick game on the lobby (a game against \
-a bot), open Campaign (solo stages against bots), or Pass the phone, which runs a whole \
-table on a single device. The rules are in Settings, and an optional coach explains every \
-card in hand.
+Fastest way to see a full game on one device: on the lobby, open Friends & bots and tap \
+Quick game (a game against a bot), open Campaign (solo stages against bots), or, in \
+Friends & bots, Pass the phone, which runs a whole table on a single device. The rules \
+are in Settings ("How to play"), and an optional coach explains every card in hand.
 
-Game Center: signing in is optional. It is used for Ranked, for playing strangers online, \
-for inviting a Game Center friend, and to keep progress the same on a player's iPhone and \
-iPad. Quick game, Pass the phone, Nearby and a table code all work signed out. Ranked \
-never leaves a reviewer waiting: five seconds into a search, the player is offered a game \
-against the house (a bot), and can take it at once.
+Game Center: signing in is optional. It is used for ranked and casual games against \
+strangers (the Online door on the lobby), for inviting a Game Center friend, and to keep \
+progress the same on a player's iPhone and iPad. Quick game, Pass the phone, Nearby and a \
+table code all work signed out. Online never leaves a reviewer waiting: a few seconds \
+into a search, the player is offered a game against the house (a bot), and can take it \
+at once.
 
 Playing another person needs a second device. Nearby uses Wi-Fi and Bluetooth directly \
-between devices. A table code ("Meet at a code word" or "Join with a code") connects two \
-devices through our own relay server without any sign-in; the relay passes moves in real \
-time and keeps nothing once the table closes.
+between devices. A table code (in Friends & bots: "Open a table" or "Join a friend's \
+table", then "With a code") connects two devices through our own relay server without any \
+sign-in; the relay passes moves in real time and keeps nothing once the table closes.
 
 Currency: denari are earned by playing, by the daily deal, by the campaign, by one \
 free spin a day of the daily wheel (its odds are listed in the wheel's sheet), and by \
