@@ -45,10 +45,11 @@ extension Ladder {
         var more: Int { max(count - faces.count, 0) }
     }
 
-    /// Tells the Worker this app counts the road in a hundred and thirty-eight: Piemonte in,
-    /// the second road after Roma, the third after Lombardia, La Superba, then the fourth road
-    /// over the sea. A Worker from before 018 reads it as the old thirty, so it goes first.
-    private static let road = 138
+    /// Tells the Worker this app counts the road in a hundred and forty-four: Piemonte in,
+    /// the second road after Roma, the third after Lombardia, La Superba, the fourth road
+    /// over the sea, then Le Feste. A Worker from before 019 reads it as the old thirty, so it
+    /// goes first.
+    private static let road = 144
 
     private struct CampaignPost: Encodable {
         let road = Ladder.road

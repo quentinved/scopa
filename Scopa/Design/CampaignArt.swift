@@ -59,6 +59,7 @@ struct RegionEngraving: Shape {
         case .tempesta: Engraving.thunderheads(rect) + Engraving.lightning(rect) + Engraving.rain(rect)
             + Engraving.crests(rect, from: 0.6)
         case .merica: Engraving.liberty(rect) + Engraving.skyline(rect) + Engraving.waves(rect, from: 0.68)
+        case .feste: Engraving.comet(rect) + Engraving.befana(rect) + Engraving.snow(rect) + Engraving.rooftops(rect)
         }
     }
 }
@@ -73,7 +74,8 @@ private extension Path {
 
 /// The plates' drawings, each a pure function of the rect it is laid in. The second road's
 /// are in `CampaignArtSecondRoad.swift`, the third's in `CampaignArtThirdRoad.swift`, La
-/// Superba's in `CampaignArtSuperba.swift` and the fourth road's in `CampaignArtOltremare.swift`.
+/// Superba's in `CampaignArtSuperba.swift`, the fourth road's in `CampaignArtOltremare.swift`
+/// and Le Feste's in `CampaignArtFeste.swift`.
 enum Engraving {
     /// Rows of gentle swell, the sea every region but Rome looks out on.
     static func waves(_ rect: CGRect, from start: CGFloat) -> Path {

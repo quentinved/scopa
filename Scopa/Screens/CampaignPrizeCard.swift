@@ -42,13 +42,15 @@ struct CampaignPrizeCard: View {
     }
 
     /// Roma ends the first road, Lombardia the second, La Superba, back in Genova, the road
-    /// round Italy, and La Merica, over the sea, the whole of it; every other region is a stop.
+    /// round Italy, La Merica the one over the sea, and Le Feste, home again, the whole of it;
+    /// every other region is a stop.
     private var headline: LocalizedStringKey {
         switch region {
         case .roma: "The first road is yours"
         case .lombardia: "The second road is yours"
         case .superba: "The road is yours"
         case .merica: "Every road is yours"
+        case .feste: "Home, and every table won"
         default: "Region complete"
         }
     }

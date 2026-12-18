@@ -227,6 +227,7 @@ extension TableFelt {
         case .notte: "Deep blue, for after closing time"
         case .vigna: "Wine red. Somebody tipped the bottle"
         case .pietra: "Grey stone. Serious players only"
+        case .carbone: "Coal black. Somebody wasn't good this year"
         case .festa: "Deep teal, earned over seven evenings"
         }
     }

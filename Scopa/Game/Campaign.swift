@@ -2,15 +2,16 @@ import SwiftUI
 import ScopaCore
 import ScopaRewards
 
-/// The solo campaign: a hundred and thirty-eight tables, across Italy region by region and then
-/// over the sea. The first
+/// The solo campaign: a hundred and forty-four tables, across Italy region by region, over the
+/// sea and home again. The first
 /// road's thirty-six climb to the hard bot; the second road's twenty-four keep it and change the
 /// game instead, each region bringing in a mode of its own (see `CampaignMode`); the third road's
 /// fifty-four mix every rule and mode, and end each region at a boss of its own; and La Superba,
 /// goes back to Genova for Cirulla, the city's own game. The fourth road, for whoever got home,
 /// sails from Genova's quay to New York: two regions aboard where every table is strange, the
 /// cardsharp and Hugo across the table among them, then La Merica, played as the road always
-/// was. Every region after the first road asks for stars before it opens.
+/// was. Le Feste, last, is home for the holidays: one region at the family's table, from
+/// Christmas Eve to the Epifania. Every region after the first road asks for stars before it opens.
 ///
 /// Every stage is a table the engine already deals — a seat count, a target, a clock, a
 /// primiera, the house rules of the region, a head start, open hands — against bots whose
@@ -42,6 +43,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     case emilia, umbria, abruzzo, molise, basilicata, calabria, friuli, dolomiti, aosta
     case superba
     case traversata, tempesta, merica
+    case feste
 
     var id: String { rawValue }
 
@@ -51,7 +53,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
     var numeral: String {
         ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
          "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX",
-         "XXI", "XXII", "XXIII"][index]
+         "XXI", "XXII", "XXIII", "XXIV"][index]
     }
 
     var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
@@ -97,6 +99,7 @@ enum CampaignRegion: String, CaseIterable, Identifiable {
         case .traversata: (Color(red: 0.22, green: 0.33, blue: 0.42), Color(red: 0.09, green: 0.15, blue: 0.22))
         case .tempesta: (Color(red: 0.21, green: 0.22, blue: 0.31), Color(red: 0.06, green: 0.07, blue: 0.12))
         case .merica: (Color(red: 0.27, green: 0.47, blue: 0.42), Color(red: 0.11, green: 0.25, blue: 0.22))
+        case .feste: (Color(red: 0.46, green: 0.13, blue: 0.20), Color(red: 0.22, green: 0.04, blue: 0.09))
         }
     }
 

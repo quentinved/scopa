@@ -61,7 +61,7 @@ extension CampaignRegion {
     /// "da"; a region takes the article its name does, read off how the name is spelt.
     var saluti: String {
         switch self {
-        case .napoli, .venezia, .roma, .superba, .traversata, .tempesta, .merica: return "Saluti da"
+        case .napoli, .venezia, .roma, .superba, .traversata, .tempesta, .merica, .feste: return "Saluti da"
         default:
             if title == "Marche" { return "Saluti dalle" }
             if "AEIOU".contains(title.prefix(1)) { return "Saluti dall'" }

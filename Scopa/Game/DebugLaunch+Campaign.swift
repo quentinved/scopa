@@ -29,7 +29,9 @@ import ScopaCore
 /// `-campaignReturn 120` the road round Italy's end. The fourth road: `-campaignStage 121` opens
 /// La Traversata on Hugo across the table, `-campaignPlay 123` deals il baro's table and
 /// `-houseLesson baro` opens its page, `-campaignCard 132` shows the five-game ball, and
-/// `-campaignReturn 138` is the road's end.
+/// `-campaignReturn 138` is that road's end. Le Feste: `-campaignStage 139` opens it,
+/// `-campaignCard 144` shows La Befana's table, `-campaignPlay 144` deals it, and
+/// `-campaignReturn 144` is the road's end, with the coal felt for a prize.
 ///
 /// Lives (`DebugLaunch+Lives`). `-lives 2` leaves two, the next twelve and a half minutes off,
 /// in memory only; `-lives 0` with `-campaignCard 7` shows a table's card out of lives. Out of

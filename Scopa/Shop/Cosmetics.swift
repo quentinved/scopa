@@ -101,6 +101,7 @@ enum Cosmetics {
         case .notte: 120
         case .vigna: 150
         case .pietra: 120
+        case .carbone: 150
         // Earned through a streak, not bought. `Streaks` hands it over, the shop only
         // shows it, and the zero price lets the ledger record it as owned.
         case .festa: nil

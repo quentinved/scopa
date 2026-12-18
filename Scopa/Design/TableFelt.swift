@@ -14,6 +14,8 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
     case vigna
     /// Grey stone.
     case pietra
+    /// Coal black, what the Befana leaves. Le Feste's prize.
+    case carbone
     /// Deep teal. Not for sale: earned with seven daily deals in a row.
     case festa
 
@@ -27,6 +29,7 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
         case .notte: "Notte"
         case .vigna: "Vigna"
         case .pietra: "Pietra"
+        case .carbone: "Carbone"
         case .festa: "Festa"
         }
     }
@@ -38,6 +41,7 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
         case .notte: "Deep blue, after closing"
         case .vigna: "Wine, poured on the cloth"
         case .pietra: "Grey stone, for a quiet room"
+        case .carbone: "Coal black, left by the Befana"
         case .festa: "Deep teal, seven evenings in a row"
         }
     }
@@ -49,6 +53,7 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
         case .notte: Color(red: 0.239, green: 0.361, blue: 0.514)
         case .vigna: Color(red: 0.478, green: 0.263, blue: 0.310)
         case .pietra: Color(red: 0.400, green: 0.412, blue: 0.427)
+        case .carbone: Color(red: 0.235, green: 0.227, blue: 0.251)
         case .festa: Color(red: 0.231, green: 0.490, blue: 0.482)
         }
     }
@@ -60,6 +65,7 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
         case .notte: Color(red: 0.129, green: 0.231, blue: 0.365)
         case .vigna: Color(red: 0.337, green: 0.153, blue: 0.204)
         case .pietra: Color(red: 0.267, green: 0.278, blue: 0.298)
+        case .carbone: Color(red: 0.118, green: 0.114, blue: 0.129)
         case .festa: Color(red: 0.125, green: 0.349, blue: 0.353)
         }
     }
@@ -71,6 +77,7 @@ enum TableFelt: String, CaseIterable, Codable, Sendable, Identifiable {
         case .notte: Color(red: 0.047, green: 0.114, blue: 0.216)
         case .vigna: Color(red: 0.196, green: 0.063, blue: 0.098)
         case .pietra: Color(red: 0.137, green: 0.145, blue: 0.161)
+        case .carbone: Color(red: 0.035, green: 0.035, blue: 0.047)
         case .festa: Color(red: 0.047, green: 0.200, blue: 0.212)
         }
     }
@@ -82,7 +89,7 @@ extension TableFelt {
     /// neither a warning nor a prize.
     ///
     /// Hand-picked rather than derived from `light`, which is the cloth's own lighting and
-    /// disappears against it. All five stay clear of terracotta, which is what the same
+    /// disappears against it. All six stay clear of terracotta, which is what the same
     /// controls turn when something is going wrong.
     var accent: Color {
         switch self {
@@ -90,6 +97,8 @@ extension TableFelt {
         case .notte: Color(red: 0.376, green: 0.643, blue: 0.918)
         case .vigna: Color(red: 0.882, green: 0.435, blue: 0.576)
         case .pietra: Color(red: 0.741, green: 0.769, blue: 0.800)
+        // The violet sheen a lump of anthracite has.
+        case .carbone: Color(red: 0.722, green: 0.698, blue: 0.902)
         case .festa: Color(red: 0.310, green: 0.812, blue: 0.769)
         }
     }

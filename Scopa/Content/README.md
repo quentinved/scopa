@@ -48,7 +48,7 @@ Ids are written down against players' stars: never change or reuse a shipped sta
   3. Code on both platforms, because a region is drawn: a case in `CampaignRegion` (`Campaign.swift`,
      `Campaign.kt`) with its ground colours, and its engravings on the map screens.
   4. The server: the board's road length (`Ladder.road` in `Ladder+Campaign.swift`, a hundred and
-     thirty-eight today), the Worker's and the Rust server's `STAGES`, and a migration widening their checks.
+     forty-four today), the Worker's and the Rust server's `STAGES`, and a migration widening their checks.
      The Worker goes out before the app, or it misreads the new road.
   5. The prize card's headline (`CampaignPrizeCard`, both platforms) if the new region is the road's end.
 - **Check it**: `./Tools/android.sh test 'com.quentinvedrenne.scopa.game.campaign.*'` reads the file

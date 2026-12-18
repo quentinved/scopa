@@ -390,6 +390,23 @@
         { "id": "brooklyn", "place": "Brooklyn Bridge", "opponent": "Loïc", "difficulty": 5, "target": 7, "seating": "three", "primiera": "classic" },
         { "id": "sangennaro", "place": "Festa di San Gennaro", "opponent": "Zio Sal", "difficulty": 5, "target": 8, "house": ["napola", "reBello"], "line": "Zio Sal has fried zeppole at the feast since 1926, and never lost a game in its eleven days." }
       ]
+    },
+    {
+      "id": "feste",
+      "title": "Le Feste",
+      "note": "A coda for whoever crossed the sea: home for the holidays, from Christmas Eve to the Epifania, at the family's own table. The people met on the road are the family: Zia Rosetta at the cenone, four at the table; Nonna Pina calling the tombola face up, for a breather; Zio Peppino's rematch in teams; a quick clock before midnight; one round on New Year's morning; and La Befana for a boss, who sees your hand as il baro does. Its prize is what she leaves: the coal felt.",
+      "tagline": "Home for the holidays, cards on the table",
+      "starsToOpen": 276,
+      "pack": "forziere",
+      "prize": { "felt": "carbone" },
+      "stages": [
+        { "id": "cenone", "place": "Il Cenone", "opponent": "Zia Rosetta", "difficulty": 4, "target": 6, "seating": "four", "hour": "evening", "line": "Christmas Eve. Seven kinds of fish, and Zia Rosetta deals before the plates are cleared." },
+        { "id": "tombola", "place": "La Tombola", "opponent": "Nonna Pina", "difficulty": 3, "target": 6, "openHands": true, "hour": "day", "line": "Nonna Pina calls the tombola with one hand and plays with the other. Face up, so the little ones can follow." },
+        { "id": "santostefano", "place": "Santo Stefano", "opponent": "Zio Peppino", "difficulty": 4, "target": 7, "seating": "teams", "house": ["napola"], "hour": "golden", "line": "The day of leftovers and rematches. Zio Peppino wants his, and Hugo is on your side." },
+        { "id": "sansilvestro", "place": "San Silvestro", "opponent": "Camille", "difficulty": 5, "target": 6, "seating": "three", "clock": "brisk", "house": ["assoPigliaTutto"], "hour": "night", "line": "Ten minutes to midnight and the lentils are on the stove. Play fast, or finish next year." },
+        { "id": "capodanno", "place": "Capodanno", "opponent": "Arthur", "difficulty": 5, "target": 1, "hour": "morning", "line": "New Year's morning. One round is all anybody at this table can manage." },
+        { "id": "epifania", "place": "L'Epifania", "opponent": "La Befana", "difficulty": 4, "target": 6, "baro": true, "hour": "night", "line": "La Befana flies in on a broom: a scopa, in Italian. She knows who was good this year, and she knows your hand." }
+      ]
     }
   ]
 }

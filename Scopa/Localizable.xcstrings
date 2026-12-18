@@ -79859,6 +79859,493 @@
           }
         }
       }
+    },
+    "Christmas Eve. Seven kinds of fish, and Zia Rosetta deals before the plates are cleared." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heiligabend. Sieben Sorten Fisch, und Zia Rosetta gibt, bevor die Teller abgeräumt sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nochebuena. Siete clases de pescado, y Zia Rosetta reparte antes de que se recojan los platos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le réveillon de Noël. Sept sortes de poisson, et Zia Rosetta distribue avant qu'on ait débarrassé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Vigilia. Sette portate di pesce, e Zia Rosetta dà le carte prima che si sparecchi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Véspera de Natal. Sete tipos de peixe, e Zia Rosetta dá as cartas antes de tirarem os pratos."
+          }
+        }
+      }
+    },
+    "Nonna Pina calls the tombola with one hand and plays with the other. Face up, so the little ones can follow." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina ruft mit einer Hand die Tombola aus und spielt mit der anderen. Mit offenen Karten, damit die Kleinen mitkommen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina canta la tombola con una mano y juega con la otra. Con las cartas boca arriba, para que los pequeños puedan seguir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina annonce la tombola d'une main et joue de l'autre. Cartes sur table, pour que les petits puissent suivre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina chiama i numeri della tombola con una mano e gioca con l'altra. A carte scoperte, così i piccoli possono seguire."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nonna Pina canta a tombola com uma mão e joga com a outra. De cartas abertas, para os pequenos acompanharem."
+          }
+        }
+      }
+    },
+    "The day of leftovers and rematches. Zio Peppino wants his, and Hugo is on your side." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Tag der Reste und der Revanchen. Zio Peppino will seine, und Hugo ist auf deiner Seite."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El día de las sobras y las revanchas. Zio Peppino quiere la suya, y Hugo está de tu lado."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le jour des restes et des revanches. Zio Peppino veut la sienne, et Hugo est de votre côté."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il giorno degli avanzi e delle rivincite. Zio Peppino vuole la sua, e Hugo sta dalla tua parte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O dia das sobras e das revanches. Zio Peppino quer a dele, e Hugo está do seu lado."
+          }
+        }
+      }
+    },
+    "Ten minutes to midnight and the lentils are on the stove. Play fast, or finish next year." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zehn vor Mitternacht, und die Linsen stehen auf dem Herd. Spiel schnell, oder mach nächstes Jahr fertig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diez minutos para la medianoche y las lentejas están en el fuego. Juega rápido, o termina el año que viene."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuit moins dix et les lentilles sont sur le feu. Jouez vite, ou finissez l'an prochain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieci minuti a mezzanotte e le lenticchie sono sul fuoco. Gioca in fretta, o finisci l'anno prossimo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dez minutos para a meia-noite e as lentilhas estão no fogo. Jogue rápido, ou termine no ano que vem."
+          }
+        }
+      }
+    },
+    "New Year's morning. One round is all anybody at this table can manage." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neujahrsmorgen. Eine Runde ist alles, was an diesem Tisch noch geht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mañana de Año Nuevo. Una ronda es todo lo que esta mesa puede aguantar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le matin du Nouvel An. Une manche, c'est tout ce dont cette table est capable."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mattina di Capodanno. Una smazzata è tutto quello che questo tavolo riesce a fare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manhã de Ano-Novo. Uma rodada é tudo o que esta mesa aguenta."
+          }
+        }
+      }
+    },
+    "La Befana flies in on a broom: a scopa, in Italian. She knows who was good this year, and she knows your hand." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Befana kommt auf einem Besen angeflogen, und Besen heißt auf Italienisch Scopa. Sie weiß, wer dieses Jahr brav war, und sie kennt dein Blatt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Befana llega volando en una escoba: una scopa, en italiano. Sabe quién se ha portado bien este año, y conoce tu mano."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Befana arrive sur un balai : une scopa, en italien. Elle sait qui a été sage cette année, et elle connaît votre main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Befana arriva a cavallo di una scopa, e ti pareva. Sa chi è stato buono quest'anno, e conosce le tue carte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La Befana chega voando numa vassoura: uma scopa, em italiano. Ela sabe quem se comportou este ano, e conhece a sua mão."
+          }
+        }
+      }
+    },
+    "Home for the holidays" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die Feiertage zu Hause"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En casa por las fiestas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la maison pour les fêtes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A casa per le feste"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em casa para as festas"
+          }
+        }
+      }
+    },
+    "A new region closes the road: Le Feste, six tables from Christmas Eve to the Epifania. Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine neue Region schließt die Reise ab: Le Feste, sechs Tische von Heiligabend bis zur Epifania. Zia Rosettas Festessen, Nonna Pinas Tombola, die Revanche für Zio Peppino, zehn vor Mitternacht an San Silvestro und zuletzt La Befana, die dein Blatt kennt. Sie öffnet sich mit 276 Sternen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nueva región cierra el camino: Le Feste, seis mesas de Nochebuena a la Epifania. La cena de Zia Rosetta, la tombola de Nonna Pina, la revancha de Zio Peppino, diez minutos para la medianoche en San Silvestro y, por último, La Befana, que conoce tu mano. Se abre con 276 estrellas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une nouvelle région termine la route : Le Feste, six tables du réveillon de Noël à l'Epifania. Le dîner de Zia Rosetta, la tombola de Nonna Pina, la revanche de Zio Peppino, minuit moins dix à San Silvestro et, pour finir, La Befana, qui connaît votre main. Elle s'ouvre avec 276 étoiles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nuova regione chiude la strada: Le Feste, sei tavoli dalla Vigilia all'Epifania. Il cenone di Zia Rosetta, la tombola di Nonna Pina, la rivincita di Zio Peppino, dieci minuti a mezzanotte a San Silvestro e, per ultima, La Befana, che conosce le tue carte. Si apre con 276 stelle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma nova região fecha a estrada: Le Feste, seis mesas da véspera de Natal à Epifania. A ceia de Zia Rosetta, a tombola de Nonna Pina, a revanche de Zio Peppino, dez minutos para a meia-noite em San Silvestro e, por último, La Befana, que conhece a sua mão. Ela se abre com 276 estrelas."
+          }
+        }
+      }
+    },
+    "A table in coal black" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Tisch in Kohlschwarz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una mesa negro carbón"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une table noir charbon"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tavolo nero carbone"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma mesa preto carvão"
+          }
+        }
+      }
+    },
+    "Carbone is a new table colour in the shop: coal black, which is what La Befana leaves. Buy it for 150 denari, or win it from her at the last table of Le Feste." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbone ist eine neue Tischfarbe im Laden: kohlschwarz, genau das, was La Befana dalässt. Kauf sie für 150 Denari, oder gewinn sie am letzten Tisch von Le Feste gegen La Befana selbst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbone es un nuevo color de mesa en la tienda: negro carbón, lo que deja La Befana. Cómpralo por 150 denari, o gánaselo a ella en la última mesa de Le Feste."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbone est une nouvelle couleur de table en boutique : noir charbon, ce que laisse La Befana. Achetez-la pour 150 deniers, ou gagnez-la face à elle, à la dernière table de Le Feste."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbone è un nuovo colore del tavolo in negozio: nero carbone, quello che lascia La Befana. Compralo per 150 denari, o vincilo contro di lei all'ultimo tavolo de Le Feste."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbone é uma nova cor de mesa na loja: preto carvão, o que La Befana deixa. Compre por 150 denari, ou ganhe dela na última mesa de Le Feste."
+          }
+        }
+      }
+    },
+    "Home, and every table won" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu Hause, und jeder Tisch gewonnen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En casa, y todas las mesas ganadas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De retour, et toutes les tables gagnées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A casa, e ogni tavolo vinto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em casa, e todas as mesas vencidas"
+          }
+        }
+      }
+    },
+    "A hundred and forty-four tables, across Italy, over the sea and home again. Win one to open the road to the next." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hundertvierundvierzig Tische, quer durch Italien, übers Meer und wieder nach Hause. Gewinne einen, um den Weg zum nächsten freizumachen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciento cuarenta y cuatro mesas, por toda Italia, al otro lado del mar y de vuelta a casa. Gana una para abrir el camino a la siguiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cent quarante-quatre tables, à travers l'Italie, par-delà la mer et retour. Gagnez-en une pour ouvrir la route de la suivante."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Centoquarantaquattro tavoli, in giro per l'Italia, oltre il mare e di nuovo a casa. Vincine uno per aprire la strada al prossimo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cento e quarenta e quatro mesas, pela Itália, além-mar e de volta para casa. Vença uma para abrir o caminho até a próxima."
+          }
+        }
+      }
+    },
+    "Coal black. Somebody wasn't good this year" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohlschwarz. Da war jemand dieses Jahr nicht brav"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negro carbón. Alguien no se ha portado bien este año"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir charbon. Quelqu'un n'a pas été sage cette année"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nero carbone. Qualcuno non è stato buono quest'anno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preto carvão. Alguém não se comportou este ano"
+          }
+        }
+      }
+    },
+    "Home for the holidays, cards on the table" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die Feiertage zu Hause, Karten auf dem Tisch"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En casa por las fiestas, cartas sobre la mesa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la maison pour les fêtes, cartes sur table"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A casa per le feste, con le carte in tavola"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em casa para as festas, cartas na mesa"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

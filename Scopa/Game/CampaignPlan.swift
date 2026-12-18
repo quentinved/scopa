@@ -42,6 +42,10 @@ import ScopaRewards
 /// regions at sea deal tables the road never has, Hugo across the table with somebody else
 /// beside you, il baro who sees your hand, a torneo of five, each lit at an hour of its own;
 /// La Merica, on land, goes back to the third road's way of mixing what is taught.
+///
+/// Le Feste is a coda of one region: the holidays at home, where the people met on the road
+/// are the family. It teaches nothing new and mixes what the fourth road did, down to a boss
+/// who sees your hand.
 extension CampaignRegion {
     typealias Plan = CampaignStage.Plan
     typealias Rival = CampaignStage.Rival
