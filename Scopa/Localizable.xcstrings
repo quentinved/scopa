@@ -80283,31 +80283,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kohlschwarz. Da war jemand dieses Jahr nicht brav"
+            "value" : "Kohlschwarz. Da war jemand nicht brav"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Negro carbón. Alguien no se ha portado bien este año"
+            "value" : "Negro carbón. Alguien se ha portado mal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noir charbon. Quelqu'un n'a pas été sage cette année"
+            "value" : "Noir charbon. On n'a pas été sage"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nero carbone. Qualcuno non è stato buono quest'anno"
+            "value" : "Nero carbone. Qualcuno non è stato buono"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preto carvão. Alguém não se comportou este ano"
+            "value" : "Preto carvão. Alguém não se comportou"
           }
         }
       }
