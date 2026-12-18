@@ -3,6 +3,23 @@
   "welcome": { "key": "gift/welcome", "packs": ["reliquia", "reliquia", "forziere", "forziere"] },
   "releases": [
     {
+      "version": "1.8",
+      "notes": [
+        {
+          "art": "journey",
+          "only": "ios",
+          "title": "Home for the holidays",
+          "body": "A new region closes the road: Le Feste, six tables from Christmas Eve to the Epifania. Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars."
+        },
+        {
+          "art": "cloths",
+          "only": "ios",
+          "title": "A table in coal black",
+          "body": "Carbone is a new table colour in the shop: coal black, which is what La Befana leaves. Buy it for 150 denari, or win it from her at the last table of Le Feste."
+        }
+      ]
+    },
+    {
       "version": "1.7",
       "notes": [
         {

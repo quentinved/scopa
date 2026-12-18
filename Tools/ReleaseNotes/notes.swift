@@ -10,6 +10,85 @@ import Foundation
 // Never mention the passphrases, and leave the rating prompt out.
 
 let releaseNotes: [String: [String: String]] = [
+    "1.8": [
+        "en-US": """
+        Thank you for playing Scopa Bella! Home for the holidays: a new region at the end of the road, and a coal-black table in the shop.
+
+        • Le Feste, six new tables from Christmas Eve to the Epifania: Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars.
+        • Carbone, a new table in coal black: buy it in the shop for 150 denari, or win it from La Befana herself.
+        """,
+
+        "en-GB": """
+        Thank you for playing Scopa Bella! Home for the holidays: a new region at the end of the road, and a coal-black table in the shop.
+
+        • Le Feste, six new tables from Christmas Eve to the Epifania: Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars.
+        • Carbone, a new table in coal black: buy it in the shop for 150 denari, or win it from La Befana herself.
+        """,
+
+        "fr-FR": """
+        Merci de jouer à Scopa Bella ! À la maison pour les fêtes : une nouvelle région au bout de la route, et une table noir charbon en boutique.
+
+        • Le Feste, six nouvelles tables du réveillon de Noël à l'Epifania : le dîner de Zia Rosetta, la tombola de Nonna Pina, la revanche de Zio Peppino, minuit moins dix à San Silvestro et, pour finir, La Befana, qui connaît votre main. La région s'ouvre avec 276 étoiles.
+        • Carbone, une nouvelle table noir charbon : achetez-la en boutique pour 150 deniers, ou gagnez-la face à La Befana en personne.
+        """,
+
+        "it": """
+        Grazie di giocare a Scopa Bella! A casa per le feste: una nuova regione in fondo alla strada, e un tavolo nero carbone in negozio.
+
+        • Le Feste, sei nuovi tavoli dalla Vigilia all'Epifania: il cenone di Zia Rosetta, la tombola di Nonna Pina, la rivincita di Zio Peppino, dieci minuti a mezzanotte a San Silvestro e, per ultima, La Befana, che conosce le tue carte. Si apre con 276 stelle.
+        • Carbone, un nuovo tavolo nero carbone: compralo in negozio per 150 denari, o vincilo contro La Befana in persona.
+        """,
+
+        "en-AU": """
+        Thank you for playing Scopa Bella! Home for the holidays: a new region at the end of the road, and a coal-black table in the shop.
+
+        • Le Feste, six new tables from Christmas Eve to the Epifania: Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars.
+        • Carbone, a new table in coal black: buy it in the shop for 150 denari, or win it from La Befana herself.
+        """,
+
+        "en-CA": """
+        Thank you for playing Scopa Bella! Home for the holidays: a new region at the end of the road, and a coal-black table in the shop.
+
+        • Le Feste, six new tables from Christmas Eve to the Epifania: Zia Rosetta's dinner, Nonna Pina's tombola, a rematch for Zio Peppino, ten minutes to midnight on San Silvestro, and last of all La Befana, who knows your hand. It opens with 276 stars.
+        • Carbone, a new table in coal black: buy it in the shop for 150 denari, or win it from La Befana herself.
+        """,
+
+        "fr-CA": """
+        Merci de jouer à Scopa Bella ! À la maison pour les fêtes : une nouvelle région au bout de la route, et une table noir charbon en boutique.
+
+        • Le Feste, six nouvelles tables du réveillon de Noël à l'Epifania : le dîner de Zia Rosetta, la tombola de Nonna Pina, la revanche de Zio Peppino, minuit moins dix à San Silvestro et, pour finir, La Befana, qui connaît votre main. La région s'ouvre avec 276 étoiles.
+        • Carbone, une nouvelle table noir charbon : achetez-la en boutique pour 150 deniers, ou gagnez-la face à La Befana en personne.
+        """,
+
+        "es-ES": """
+        ¡Gracias por jugar a Scopa Bella! En casa por las fiestas: una nueva región al final del camino, y una mesa negro carbón en la tienda.
+
+        • Le Feste, seis mesas nuevas de Nochebuena a la Epifania: la cena de Zia Rosetta, la tombola de Nonna Pina, la revancha de Zio Peppino, diez minutos para la medianoche en San Silvestro y, por último, La Befana, que conoce tu mano. Se abre con 276 estrellas.
+        • Carbone, una nueva mesa negro carbón: cómprala en la tienda por 150 denari, o gánasela a La Befana en persona.
+        """,
+
+        "es-MX": """
+        ¡Gracias por jugar a Scopa Bella! En casa por las fiestas: una nueva región al final del camino, y una mesa negro carbón en la tienda.
+
+        • Le Feste, seis mesas nuevas de Nochebuena a la Epifania: la cena de Zia Rosetta, la tombola de Nonna Pina, la revancha de Zio Peppino, diez minutos para la medianoche en San Silvestro y, por último, La Befana, que conoce tu mano. Se abre con 276 estrellas.
+        • Carbone, una nueva mesa negro carbón: cómprala en la tienda por 150 denari, o gánasela a La Befana en persona.
+        """,
+
+        "de-DE": """
+        Danke, dass du Scopa Bella spielst! Über die Feiertage zu Hause: eine neue Region am Ende der Reise und ein kohlschwarzer Tisch im Laden.
+
+        • Le Feste, sechs neue Tische von Heiligabend bis zur Epifania: Zia Rosettas Festessen, Nonna Pinas Tombola, die Revanche für Zio Peppino, zehn vor Mitternacht an San Silvestro und zuletzt La Befana, die dein Blatt kennt. Die Region öffnet sich mit 276 Sternen.
+        • Carbone, ein neuer Tisch in Kohlschwarz: Kauf ihn im Laden für 150 Denari, oder gewinn ihn gegen La Befana persönlich.
+        """,
+
+        "pt-BR": """
+        Obrigado por jogar Scopa Bella! Em casa para as festas: uma nova região no fim da estrada, e uma mesa preto carvão na loja.
+
+        • Le Feste, seis mesas novas da véspera de Natal à Epifania: a ceia de Zia Rosetta, a tombola de Nonna Pina, a revanche de Zio Peppino, dez minutos para a meia-noite em San Silvestro e, por último, La Befana, que conhece a sua mão. A região se abre com 276 estrelas.
+        • Carbone, uma nova mesa preto carvão: compre na loja por 150 denari, ou ganhe da própria La Befana.
+        """,
+    ],
+
     "1.7": [
         "en-US": """
         Thank you for playing Scopa Bella! A fourth road over the sea, wins in a row against the bots, and two new albums.
