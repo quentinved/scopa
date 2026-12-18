@@ -241,18 +241,26 @@ time and keeps nothing once the table closes.
 
 Currency: denari are earned by playing, by the daily deal, by the campaign, by one \
 free spin a day of the daily wheel (its odds are listed in the wheel's sheet), and by \
-choosing to watch a rewarded ad. They cannot be bought: the app contains no in-app \
-purchase of any kind and no real money can enter the game. Denari buy cosmetics only — \
-felts, card backs, table marks, reaction sets — and card packs for a collectible album. \
-Pack contents are random, the odds are shown before opening ("What is in a pack"), a pack \
-never repeats a card already owned, and a free pack also comes every three games. Nothing \
-bought or won changes how a hand is played or scored.
+choosing to watch a rewarded ad. Denari buy cosmetics only — felts, card backs, table \
+marks, reaction sets — and card packs for a collectible album. Pack contents are random, \
+the odds are shown before opening ("What is in a pack"), a pack never repeats a card \
+already owned, and a free pack also comes every three games. Nothing bought or won \
+changes how a hand is played or scored.
+
+In-app purchases: one is on sale, "Scopa without ads" (the "No ads" button on the lobby, \
+or Settings). It is a non-consumable: it removes the banner and the ad between games for \
+good, and comes with a gift of denari, a card pack, and half as many denari again on \
+every finished game. "Restore purchases" is on its sheet and in Settings. The build can \
+also show three consumable bags of denari ("Buy a bag of denari" in the Shop): they are \
+set up in App Store Connect but are not submitted with this version, so the App Store \
+does not sell them.
 
 No wagering: denari cannot be staked on the result of a game, and nothing can be cashed \
 out or traded.
 
 Ads: Google AdMob — a banner in the lobby, an occasional interstitial at the end of a \
-game, and the optional rewarded ad above. In the EEA, Google's consent form appears \
+game, and the optional rewarded ad above. "Scopa without ads" takes the banner and the \
+interstitials away. In the EEA, Google's consent form appears \
 on first launch and can be reopened from Settings > Your privacy choices. The App Tracking \
 Transparency prompt is shown before any ad request; declining it leaves the game identical.
 
