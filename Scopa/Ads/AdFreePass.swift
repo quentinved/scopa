@@ -49,11 +49,13 @@ final class AdFreePass {
 
     // MARK: Listening
 
-    /// Loads the price, settles what is owned, then follows the App Store for the life of
-    /// the app: an approved Ask to Buy, a purchase on another device, a refund.
+    /// Settles what is owned, loads the price, then follows the App Store for the life of
+    /// the app: an approved Ask to Buy, a purchase on another device, a refund. What is owned
+    /// comes first: it is read on the device, and the price is a trip to the App Store, long
+    /// enough on a reinstall for a banner to reach a player who had paid.
     func watch() async {
-        await loadProduct()
         await refresh()
+        await loadProduct()
         await withTaskGroup(of: Void.self) { group in
             group.addTask { await self.followTransactions() }
             group.addTask { await self.followStorePromotions() }
