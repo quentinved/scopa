@@ -22,11 +22,12 @@ extension Engraving {
         return path
     }
 
-    /// The Befana, top right, flying left to right: the broom with its bristles behind, her
-    /// hunched in a shawl with a headscarf and a hooked nose, and the sack on her back.
+    /// The Befana, flying left to right: the broom with its bristles behind, her hunched in a
+    /// shawl with a headscarf and a hooked nose, and the sack on her back. On the left, where
+    /// the road never comes at that height: on an iPad it sways less and a table sat on her.
     static func befana(_ rect: CGRect) -> Path {
-        let x = rect.minX + rect.width * 0.66
-        let y = rect.minY + rect.height * 0.3
+        let x = rect.minX + rect.width * 0.27
+        let y = rect.minY + rect.height * 0.33
         var path = Path()
         // The broom: the stick, the binding, and the bristles fanning out behind.
         path.move(to: pt(x - 52, y + 10))
@@ -60,7 +61,7 @@ extension Engraving {
     /// Snow coming down between the sky and the roofs: flakes of three crossed strokes.
     static func snow(_ rect: CGRect) -> Path {
         let flakes: [(x: CGFloat, y: CGFloat, size: CGFloat)] = [
-            (0.08, 0.36, 5), (0.3, 0.4, 4), (0.5, 0.2, 4), (0.9, 0.14, 5), (0.44, 0.33, 3), (0.84, 0.42, 4),
+            (0.08, 0.44, 5), (0.3, 0.4, 4), (0.5, 0.2, 4), (0.9, 0.14, 5), (0.7, 0.24, 3), (0.84, 0.42, 4),
             (0.14, 0.5, 4), (0.6, 0.48, 5), (0.36, 0.56, 3), (0.92, 0.55, 4), (0.74, 0.58, 3), (0.06, 0.62, 3),
         ]
         var path = Path()
