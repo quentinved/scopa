@@ -36,6 +36,9 @@ struct ShopTable: View {
             }
         }
         .reactsToPick(store.tableFelt)
+        // What `-shelf felt` scrolls to, for a screenshot, run out to its last tile.
+        .defaultScrollAnchor(DebugLaunch.shelf == "felt" ? .trailing : nil)
+        .id("felt")
     }
 
     /// Each cloth is previewed on the felt currently in use.

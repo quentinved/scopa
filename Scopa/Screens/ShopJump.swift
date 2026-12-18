@@ -10,7 +10,7 @@ enum ShopJump: String, CaseIterable, Identifiable {
     /// The section a `-shelf` name lies in. A shelf inside a section is only there to scroll
     /// to once the lazy page has built its section. A song's name is its row.
     static func holding(_ shelf: String) -> ShopJump? {
-        ShopJump(rawValue: shelf) ?? ["tapis": .table, "cardEdge": .cards][shelf]
+        ShopJump(rawValue: shelf) ?? ["tapis": .table, "felt": .table, "cardEdge": .cards][shelf]
             ?? Song(rawValue: shelf).map { _ in .songs }
     }
 
